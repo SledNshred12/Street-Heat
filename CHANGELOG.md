@@ -1,0 +1,41 @@
+# Street Heat changelog
+
+Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
+and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
+`const VERSION` near the top of the main script in index.html.
+
+## v1.6.0 (2026-11-27)
+- Accounts with email sign-in and cloud save, rename, admin tools
+- Settings: steering buttons/wheel/mouse, minimap options, key binds
+- Host custom rules for online parties (head start, damage, collisions, catch-up, nitro, upgrades)
+- Custom decal and wrap upload
+- Fixes: drift button now really drifts, economy rebalance, crowd lag on GP
+
+## v1.5.0 (2026-11-27)
+- Online mode picker: play Derby, Elimination and other modes with your party
+
+## v1.4.2 (2026-11-27)
+- Fixed downhill bounce
+
+## v1.4.1 (2026-11-27)
+- Online races now start at the same time for everyone
+
+## v1.4.0 (2026-11-25)
+- Christmas season challenges: sleigh, holiday decal, snow smoke, presents on track
+
+## v1.3.0 (2026-11-25)
+- Bedrock Excavator Pack
+
+## v1.2.0 (2026-11-25)
+- Homeroom Bus Pack
+
+## v1.1.0
+- Bulwark Tank bundle with moving treads
+
+## v1.0.0
+The base game:
+- Career events (Harbor, Coast, Canyon, Alpine, Neon, GP) and cups
+- Modes: Derby, Elimination, Cops, Free Ride, Stunt
+- Garage, shop, upgrades, suspension tuning, try-on, replays, first-person cockpits
+- Bundles: Street Starter, Gold Rush, Night Runner, Formula Pack, Stiletto, Orbiter, Lowrider, Kaze Drift, Rally Legend, Rust Bucket, Sandstorm
+- Online parties (up to 4) and friends

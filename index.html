@@ -424,7 +424,7 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
   <h1>STREET<span>HEAT</span></h1>
   <p>Build it. Tune it. Drift it.</p>
   <button class="btn" id="playBtn" style="font-size:20px;padding:14px 40px">PLAY</button>
-  <div class="studio">AXIOM GAMES<span class="ver">v0.0.0</span></div>
+  <div class="studio">AXIOM GAMES<span class="ver" id="verTxt"></span></div>
 </section>
 
 <section id="garage" class="screen">
@@ -608,6 +608,9 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
+// Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
+const VERSION='1.6.0';
+document.getElementById('verTxt').textContent='v'+VERSION;
 (function(){
 if(typeof THREE==='undefined'){document.body.innerHTML='<div class="err">Couldn\'t load the 3D engine. Check your connection and reload.</div>';return;}
 const $=s=>document.querySelector(s);
