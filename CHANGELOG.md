@@ -4,6 +4,15 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.10.0 (2026-11-28)
+- Free Ride car grime: R.dirt builds as you drive; overlay meshes (dirt/soap/wet) with box-projected UVs
+- Suds Car Wash rebuilt with a drive-in cutscene: letterbox, 4 camera shots, pre-soak, side + top bottle brushes (instanced foam fingers), rinse, dryer blow-off; tap to skip; +3 coins (once a minute)
+- Hideout lot (Old Town): Street Eats food truck + picnic tables + string lights, container yard, covered project car, back parking lot, graffiti wall with up-lights
+- Camp under Freeway 12 (block 1,4): tents, tarp shelter, carts, barrel fire, people, trash, mud puddles on faded dirt, bushes around it
+- Rusty's Salvage junkyard (block 0,3): wrecks, crushed cubes, tyre pile, swinging crane with magnet, car crusher
+- Starlight Drive-In (block 3,1): 7 original canvas movies, a different one each in-game night; marquee, snack bar, projector beam
+- Night Market under Freeway 12 (block 3,4): 4 food trucks, tables, string lights, crowd
+
 ## v1.9.3 (2026-11-28)
 - "Name is taken" in Pick Your Racer Name now offers THAT'S ME · SIGN IN (opens account sign-in), for players whose device got signed out
 
