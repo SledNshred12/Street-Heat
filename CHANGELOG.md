@@ -4,6 +4,13 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.9.0 (2026-11-28)
+- Account avatar opens a player profile: car render + 12 stats (race wins, cups won, coins earned, times busted, races played, podiums, derby wins, cop escapes, best drift, top speed, distance, online wins); tracking starts now, wins/cups seeded from old progress
+- View other racers' profiles from Friends, the party lobby, or the new Top Racers board (sort by wins, level, cups, coins)
+- Supabase: streetheat_profiles.stats jsonb (+ generated lb_cups/lb_coins, indexes); custom decal/wrap images stay private
+- Car presets: name and save the current look (+ suspension tune), load/rename/delete, up to 24, saved with the account
+- Garage item cards are 3D renders (wheel close-ups, soft smoke clouds) with an All / Owned filter
+
 ## v1.8.1 (2026-11-28)
 - Garage: Account button (racer initial + level badge) opens the Account page
 - Sound toggle moved into a gear menu with Settings
