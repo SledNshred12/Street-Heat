@@ -217,7 +217,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .invToast .j{background:var(--acc2);color:#1a1200;font-weight:900;border-radius:9px;padding:7px 12px;font-size:13px}
 .invToast .n{background:rgba(255,255,255,.1);border-radius:9px;padding:7px 10px;font-weight:900;font-size:13px}
 #netName.on,#netSet.on,#netJoin.on,#setM.on,#acctM.on,#admM.on,#newsM.on{display:grid}
-#acctM,#admM,#newsM{z-index:42}.card img.shot{width:100%;height:52px;object-fit:contain;border-radius:8px;display:block;background:radial-gradient(110% 90% at 50% 70%,#262d3d,#12151d 75%);opacity:0;transition:opacity .25s}.card img.shot.ok{opacity:1}
+#acctM,#admM,#newsM{z-index:42}.sitem .tag{z-index:2}.sitem img.shot{width:100%;height:66px;object-fit:contain;border-radius:9px;display:block;background:radial-gradient(110% 90% at 50% 70%,#262d3d,#12151d 75%);opacity:0;transition:opacity .25s}.sitem img.shot.ok,.bchip img.shot.ok,#tryList img.shot.ok{opacity:1}
+.bchip img.shot{width:38px;height:24px;object-fit:contain;border-radius:5px;display:block;background:#1a1f2b;opacity:0}
+#tryList .ti img.shot{width:56px;height:30px;object-fit:contain;border-radius:6px;flex:none;background:#1a1f2b;opacity:0}
+.card img.shot{width:100%;height:52px;object-fit:contain;border-radius:8px;display:block;background:radial-gradient(110% 90% at 50% 70%,#262d3d,#12151d 75%);opacity:0;transition:opacity .25s}.card img.shot.ok{opacity:1}
 .gfilt{grid-column:1/-1;display:flex;gap:6px}.gfilt span{font:900 11px Inter,Arial;letter-spacing:.05em;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);cursor:pointer}.gfilt span.on{background:var(--acc);border-color:var(--acc);color:#fff}.gfilt i{font-style:normal;opacity:.75;margin-left:3px}
 
 #profM.on,#preM.on{display:grid}#profM,#preM{z-index:43}
@@ -255,7 +258,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .lbr b{font:900 12px Inter,Arial;color:var(--acc2);white-space:nowrap}.lbr .go{color:var(--mut);font-weight:900}
 #frPanel .fr[data-pid]{cursor:pointer}#lbTags .tag[data-pid]{cursor:pointer;pointer-events:auto}
 #presetBtn{position:absolute;right:6px;top:48px;font-size:12px;padding:7px 12px;z-index:2}
-.preadd{display:flex;gap:8px;flex:none}.preadd input{flex:1;background:#0b0e14;border:1.5px solid var(--line);border-radius:10px;color:#fff;font:800 15px Inter,Arial;padding:9px 12px;outline:none;min-width:0}.preadd input:focus{border-color:var(--acc)}.preadd .btn{white-space:nowrap}
+.preadd{display:flex;gap:8px;flex:none}.preadd input{flex:1;background:#0b0e14;border:1.5px solid var(--line);border-radius:10px;color:#fff;font:800 16px Inter,Arial;padding:9px 12px;outline:none;min-width:0}.preadd input:focus{border-color:var(--acc)}.preadd .btn{white-space:nowrap}
 #preList{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;align-content:start}
 .prc{background:rgba(255,255,255,.045);border:1.5px solid var(--line);border-radius:13px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:3px;min-width:0}.prc.on{border-color:var(--good);background:rgba(61,220,132,.07)}
 .prc img{width:100%;aspect-ratio:2/1;object-fit:contain;background:radial-gradient(100% 80% at 50% 65%,#252c3c,#11141c 75%);border-radius:9px}
@@ -265,6 +268,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pra{display:flex;gap:6px;margin-top:3px}
 .pb{display:grid;place-items:center;border-radius:9px;font:900 12px Inter,Arial;letter-spacing:.04em;padding:6px 10px;cursor:pointer;background:rgba(255,255,255,.08)}.pb .ic{width:15px;height:15px}
 .pra .pb:first-child{flex:1}.pb.y{background:var(--acc);color:#fff}.pb.eq{background:rgba(61,220,132,.15);color:var(--good);cursor:default}.pb.red{background:#e5383b;color:#fff}.pb.ok{background:var(--good);color:#06240f;padding:5px 9px}.pb.gh{color:#cfd5e2}
+.prc.ren{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(255,210,63,.35)}#preM.renaming .preadd input{border-color:var(--acc2)}
 .pre0{grid-column:1/-1;color:var(--mut);font-weight:800;font-size:13px;text-align:center;padding:30px 10px;border:1.5px dashed var(--line);border-radius:13px}
 @media (max-height:430px){.pbox{padding:9px 11px;gap:7px}.pst b{font-size:16px}.pfn b{font-size:16px}.pav{width:34px;height:34px;font-size:16px}}
 
@@ -658,7 +662,7 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
  <div class="nr"><button class="btn sm" id="newsOk">COOL</button></div></div></div>
 <div class="nmodal" id="profM"><div class="pbox"><div class="pfh"><span class="pav" id="pfAv">?</span><div class="pfn"><b><span id="pfName"></span><em id="pfLv"></em></b><small id="pfSub"></small></div><div class="pftabs" id="pfTabs"></div><span class="x" id="pfX">✕</span></div><div id="pfBody"></div></div></div>
 <div class="nmodal" id="preM"><div class="pbox"><div class="pfh"><svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px;color:var(--acc2)"><path d="M6 3h12v18l-6-4-6 4z"/></svg><div class="pfn"><b>CAR PRESETS <em id="preCount" style="background:rgba(255,255,255,.1);color:var(--mut)"></em></b><small>Save the car you're driving now and load it again any time</small></div><span class="x" id="preX">✕</span></div>
- <div class="preadd"><input id="preIn" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm" id="preAdd">+ ADD PRESET</button></div><div id="preList"></div></div></div>
+ <div class="preadd"><input id="preIn" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn ghost sm" id="preCancel" style="display:none">CANCEL</button><button class="btn sm" id="preAdd">+ ADD PRESET</button></div><div id="preList"></div></div></div>
 <div class="nmodal" id="acctM"><div class="nbox"><h3>ACCOUNT</h3><div id="acBody"></div><div class="nerr" id="acErr"></div>
  <div class="nr"><button class="btn ghost sm" id="acClose">CLOSE</button></div></div></div>
 <div class="nmodal" id="admM"><div class="nbox"><h3>ADMIN · PASSWORD HELP</h3><p>Give a player a temporary password. They sign in with their account email and this password, then change it in Settings › Account.</p>
@@ -675,10 +679,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.9.0';
+const VERSION='1.9.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.9.1','Nov 28, 2026',['Shop items now show real 3D pictures too','Renaming a car preset now happens in the box at the top, so the keyboard never covers what you type']],
  ['1.9.0','Nov 28, 2026',['Your Account now has a profile: your car plus stats like coins earned, wins, cups won and times busted','Tap a friend, a party member or anyone on the new Top Racers board to see their profile, stats and car','Car presets: save a car you love with a name, then load it again in one tap (saved to your account)','Garage items now show real 3D pictures, plus an All / Owned filter']],
  ['1.8.1','Nov 28, 2026',['New Account button in the garage: tap your racer badge to sign in or manage your account','Sound on/off moved into the gear menu']],
  ['1.8.0','Nov 28, 2026',['Free Ride cops are way harder to shake and set up roadblocks ahead of you','Cops now chase down speeders and pull drivers over, then walk up to talk to them','Freeway ramps no longer block the city streets','Removed the neon blocks stuck on buildings']],
@@ -1733,17 +1738,17 @@ function renderShop(){
  h+=`<div class="sec"><b>BUNDLES</b><small>Swipe · tap the car to try it on</small></div><div class="bscroll">`;
  BUNDLES.forEach(b=>{const{left,price}=bundlePrice(b),full=b.items.reduce((t,[ty,id])=>t+find(ty,id).cost,0),own=!left.length,col=b.col||'#ff6b1a';
   h+=`<div class="bcard" style="--bc:${col}"><div class="bhero" data-trybund="${b.id}"><img data-bimg="${b.id}" alt="">${own?'<span class="bown">OWNED ✓</span>':''}<span class="bsave">SAVE 30%</span></div>
-  <div class="bbody"><div class="bname">${b.name}</div><div class="bchips">${b.items.map(([t,id])=>`<span class="bchip ${owns(t,id)?'ok':''}">${iconFor(t,find(t,id))}${find(t,id).name}</span>`).join('')}${b.extra?`<span class="bchip"><span class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff;font-size:12px">♪</span>${b.extra}</span>`:''}</div>
+  <div class="bbody"><div class="bname">${b.name}</div><div class="bchips">${b.items.map(([t,id])=>`<span class="bchip ${owns(t,id)?'ok':''}">${find(t,id).custom?iconFor(t,find(t,id)):`<img class="shot" data-shot="${t}:${id}" alt="">`}${find(t,id).name}</span>`).join('')}${b.extra?`<span class="bchip"><span class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff;font-size:12px">♪</span>${b.extra}</span>`:''}</div>
   <div class="bfoot"><button class="tryb" data-trybund="${b.id}">${TRY_IC} TRY ON</button>${own?'<span class="sbuy own" style="margin-left:auto">OWNED <svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></span>':`${left.length===b.items.length?`<s style="margin-left:auto">${full}</s>`:''}<button class="sbuy ${S.coins<price?'no':''}" data-bund="${b.id}" ${left.length===b.items.length?'style="margin-left:0"':''}><span class="coin"><i></i>${price}</span></button>`}</div></div></div>`;});
  h+=`</div><div class="sec"><b>FEATURED</b><small>Refreshes in ${timeLeft()}</small></div><div class="row3">`;
  FEAT.forEach((f,i)=>{const own=owns(f.type,f.it.id);
-  h+=`<div class="sitem ${f.it.shop?'ex':''}">${f.type!=='smoke'?`<button class="tryb" data-tryfeat="${i}">${TRY_IC}</button>`:''}${f.it.shop?'<span class="tag ex"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></svg> EXCLUSIVE</span>':f.sale?'<span class="tag">-25%</span>':''}${iconFor(f.type,f.it)}<div class="ty">${TYPE_NAME[f.type]}</div><div class="nm">${f.it.name}</div>
+  h+=`<div class="sitem ${f.it.shop?'ex':''}">${f.type!=='smoke'?`<button class="tryb" data-tryfeat="${i}">${TRY_IC}</button>`:''}${f.it.shop?'<span class="tag ex"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></svg> EXCLUSIVE</span>':f.sale?'<span class="tag">-25%</span>':''}<img class="shot" data-shot="${f.type}:${f.it.id}" alt=""><div class="ty">${TYPE_NAME[f.type]}</div><div class="nm">${f.it.name}</div>
   <div class="pr">${f.sale&&!own?`<s>${f.it.cost}</s>`:'<span></span>'}${own?'<span class="sbuy own">OWNED <svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></span>':`<button class="sbuy ${S.coins<f.price?'no':''}" data-feat="${i}"><span class="coin"><i></i>${f.price}</span></button>`}</div></div>`;});
  h+=`</div><div class="sec"><b>CRATES</b><small>Duplicates refund coins</small></div><div class="row3">`;
  CRATES.forEach(c=>{h+=`<div class="sitem crate ${c.id==='prem'?'ex':''}"><div class="cbox" style="background:${c.col}"></div><div class="nm">${c.name}</div><div style="font-size:11px;color:var(--mut);font-weight:600">${c.desc}</div><button class="sbuy ${S.coins<c.cost?'no':''}" data-crate="${c.id}"><span class="coin"><i></i>${c.cost}</span></button></div>`;});
  h+='</div>';
  $('#shopBody').innerHTML=h;drawIcons($('#shopBody'));coinsUI();
- requestAnimationFrame(()=>document.querySelectorAll('[data-bimg]').forEach(im=>{const b=BUNDLES.find(x=>x.id===im.dataset.bimg);im.src=bundleShot(b);}));
+ queueShots($('#shopBody'));requestAnimationFrame(()=>document.querySelectorAll('[data-bimg]').forEach(im=>{const b=BUNDLES.find(x=>x.id===im.dataset.bimg);im.src=bundleShot(b);}));
 }
 const _bshot={};let _bRT=null,_bSc=null,_bCam=null;
 function bundleShot(b){const cfg=Object.assign({num:7},S.equip);b.items.forEach(([t,id])=>cfg[t]=id);const key=JSON.stringify(cfg);if(_bshot[key])return _bshot[key];
@@ -1772,10 +1777,10 @@ function renderTry(){
  const T=TRY,own=T.items.every(([t,id])=>owns(t,id));
  $('#tryTag').textContent=T.b?'BUNDLE':(T.f.it.shop?'EXCLUSIVE ':'')+TYPE_NAME[T.f.type].toUpperCase();
  $('#tryName').textContent=T.b?T.b.name:T.f.it.name;
- let h=T.items.map(([t,id])=>{const it=find(t,id);return `<div class="ti">${iconFor(t,it)}<div>${it.name}<small>${TYPE_NAME[t].toUpperCase()}</small></div>${owns(t,id)?'<span class="ok">OWNED</span>':''}</div>`;}).join('');
+ let h=T.items.map(([t,id])=>{const it=find(t,id);return `<div class="ti">${it.custom?iconFor(t,it):`<img class="shot" data-shot="${t}:${it.id}" alt="">`}<div>${it.name}<small>${TYPE_NAME[t].toUpperCase()}</small></div>${owns(t,id)?'<span class="ok">OWNED</span>':''}</div>`;}).join('');
  const bod=T.items.find(([t])=>t==='body');
  if(bod&&ENG[bod[1]])h+=`<div class="ti"><div class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><div>${ENG[bod[1]].name}<small>ENGINE SOUND</small></div></div>`;
- $('#tryList').innerHTML=h;drawIcons($('#tryList'));
+ $('#tryList').innerHTML=h;drawIcons($('#tryList'));queueShots($('#tryList'));
  let price=0;if(T.b)price=bundlePrice(T.b).price;else price=T.f.price;
  $('#tryBtns').innerHTML=(bod?`<button class="tryb" id="tryRev"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg> REV ENGINE</button>`:'')+
   (own?'<button class="sbuy own">OWNED <svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></button>':`<button class="sbuy ${S.coins<price?'no':''}" id="tryBuy">BUY <span class="coin"><i></i>${price}</span></button>`);
@@ -4711,8 +4716,8 @@ function smokePuffs(id,B){const g=new THREE.Group(),it=SMOKES.find(x=>x.id===id)
 // garage cards: 3D renders, a few per frame so the list never stalls
 const SHOTQ=[];let shotBusy=false;
 function shotView(t){return t==='wheel'?'wheel':t==='smoke'?'smoke':'card';}
-function queueShots(root){root.querySelectorAll('img[data-shot]').forEach(im=>SHOTQ.push(im));if(!shotBusy){shotBusy=true;requestAnimationFrame(shotPump);}}
-function shotPump(){const t0=performance.now();while(SHOTQ.length&&performance.now()-t0<14){const im=SHOTQ.shift();if(!im.isConnected)continue;const[t,id]=im.dataset.shot.split(':');const cfg=Object.assign({},S.equip,{[t]:id});
+function queueShots(root){SHOTQ.unshift(...root.querySelectorAll('img[data-shot]'));if(!shotBusy){shotBusy=true;requestAnimationFrame(shotPump);}}
+function shotPump(){const t0=performance.now();while(SHOTQ.length&&performance.now()-t0<14){const im=SHOTQ.shift();if(!im.isConnected||im.classList.contains('ok')||im.offsetParent===null)continue;const[t,id]=im.dataset.shot.split(':');const cfg=Object.assign({},S.equip,{[t]:id});
   try{im.src=carShot(cfg,260,124,shotView(t));im.classList.add('ok');}catch(e){console.warn(e);}}
  if(SHOTQ.length)requestAnimationFrame(shotPump);else shotBusy=false;}
 function gFilt(){return(S.prefs&&S.prefs.gf)||'all';}
@@ -4769,16 +4774,18 @@ $('#profM').addEventListener('click',async e=>{
 const PRESET_MAX=24;let PRE={edit:null,del:null};
 function preCfg(){const e=S.equip;return{body:e.body,paint:e.paint,decal:e.decal,wheel:e.wheel,smoke:e.smoke};}
 function preSame(p){const c=preCfg();return['body','paint','decal','wheel','smoke'].every(k=>p.c[k]===c[k]);}
-function openPresets(){PRE={edit:null,del:null};if(!Array.isArray(S.presets))S.presets=[];renderPresets();$('#preM').classList.add('on');setTimeout(()=>{const i=$('#preIn');if(i&&matchMedia('(pointer:fine)').matches)i.focus();},60);}
+function openPresets(){PRE={edit:null,del:null};if($('#preIn'))$('#preIn').value='';if(!Array.isArray(S.presets))S.presets=[];renderPresets();$('#preM').classList.add('on');setTimeout(()=>{const i=$('#preIn');if(i&&matchMedia('(pointer:fine)').matches)i.focus();},60);}
 function renderPresets(){const L=S.presets||[],keep=$('#preIn')?$('#preIn').value:'';
  $('#preCount').textContent=`${L.length}/${PRESET_MAX}`;
  const B=find('body',S.equip.body);$('#preIn').placeholder=`Name this car… (${B.name})`;
  $('#preList').innerHTML=L.length?L.map((p,i)=>{const on=preSame(p),Bp=find('body',p.c.body)||{name:''};
-  const nm=PRE.edit===i?`<input class="pren" id="preRn" maxlength="20" value="${esc(p.n)}"><span class="pb ok" data-pre="rnOk" data-i="${i}">✓</span>`:`<b>${esc(p.n)}</b><span class="pb gh" data-pre="rn" data-i="${i}" title="Rename"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>`;
-  return `<div class="prc${on?' on':''}"><img data-preimg="${i}" alt=""><div class="prn">${nm}</div><small>${esc(Bp.name)} · ${esc(carLine(p.c))}</small><div class="pra">${on?'<span class="pb eq">EQUIPPED</span>':`<span class="pb y" data-pre="load" data-i="${i}">LOAD</span>`}${PRE.del===i?`<span class="pb red" data-pre="delOk" data-i="${i}">DELETE?</span>`:`<span class="pb gh" data-pre="del" data-i="${i}" title="Delete"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>`}</div></div>`;}).join('')
+  const nm=`<b>${esc(p.n)}</b><span class="pb ${PRE.edit===i?'y':'gh'}" data-pre="rn" data-i="${i}" title="Rename"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>`;
+  return `<div class="prc${on?' on':''}${PRE.edit===i?' ren':''}"><img data-preimg="${i}" alt=""><div class="prn">${nm}</div><small>${esc(Bp.name)} · ${esc(carLine(p.c))}</small><div class="pra">${on?'<span class="pb eq">EQUIPPED</span>':`<span class="pb y" data-pre="load" data-i="${i}">LOAD</span>`}${PRE.del===i?`<span class="pb red" data-pre="delOk" data-i="${i}">DELETE?</span>`:`<span class="pb gh" data-pre="del" data-i="${i}" title="Delete"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>`}</div></div>`;}).join('')
   :'<div class="pre0">No presets yet. Make a cool car in the garage, then name it above and tap ADD PRESET.</div>';
  requestAnimationFrame(()=>document.querySelectorAll('[data-preimg]').forEach(im=>{const p=(S.presets||[])[+im.dataset.preimg];if(p)im.src=carShot(p.c,400,200);}));
- if(PRE.edit!=null){const r=$('#preRn');if(r){r.focus();r.select();r.onkeydown=e=>{if(e.key==='Enter')$('#preList').querySelector('[data-pre="rnOk"]').click();};}}}
+ const ed=PRE.edit!=null&&L[PRE.edit];$('#preAdd').textContent=ed?'SAVE NAME':'+ ADD PRESET';$('#preCancel').style.display=ed?'':'none';$('#preM').classList.toggle('renaming',!!ed);
+ if(ed){$('#preIn').placeholder='New name';}}
+function preRename(){const i=PRE.edit,p=(S.presets||[])[i];if(!p)return;const v=($('#preIn').value||'').trim().slice(0,20);if(v){p.n=v;save();toast(`Renamed to “${esc(v)}”`);}PRE.edit=null;$('#preIn').value='';$('#preIn').blur();renderPresets();}
 function preAdd(){const L=S.presets||(S.presets=[]);if(L.length>=PRESET_MAX){toast(`You can save up to ${PRESET_MAX} presets — delete one first`);return;}
  let n=($('#preIn').value||'').trim().slice(0,20);if(!n)n=find('body',S.equip.body).name+' '+(L.length+1);
  L.unshift({n,c:preCfg(),t:Object.assign({},S.tune||{h:0,k:.5}),at:Date.now()});$('#preIn').value='';save();sfx('buy');toast(`Saved preset “${esc(n)}”`);renderPresets();}
@@ -4788,15 +4795,16 @@ function preLoad(i){const p=S.presets[i];if(!p)return;const miss=[];
  try{if(mode==='garage'){refreshCar();renderItems();}}catch(e){}try{netPresence(true);}catch(e){}
  toast(miss.length?`Loaded “${esc(p.n)}” (you don't own its ${miss.join(', ')} any more)`:`Loaded “${esc(p.n)}”`);const bd=p.c.body;if(bd&&!miss.includes('body'))setTimeout(()=>{try{engineRev(bd)}catch(e){}},150);renderPresets();}
 $('#preM').addEventListener('click',e=>{if(e.target.closest('#preX')||e.target===$('#preM')){$('#preM').classList.remove('on');return;}
- if(e.target.closest('#preAdd')){preAdd();return;}
- const t=e.target.closest('[data-pre]');if(!t){if(PRE.del!=null||PRE.edit!=null){if(!e.target.closest('.pren')){PRE.del=null;PRE.edit=null;renderPresets();}}return;}
+ if(e.target.closest('#preAdd')){if(PRE.edit!=null)preRename();else preAdd();return;}
+ if(e.target.closest('#preCancel')){PRE.edit=null;$('#preIn').value='';$('#preIn').blur();renderPresets();return;}
+ const t=e.target.closest('[data-pre]');if(!t){if(PRE.del!=null&&!e.target.closest('.preadd')){PRE.del=null;renderPresets();}return;}
  const i=+t.dataset.i,a=t.dataset.pre;
  if(a==='load'){PRE.del=PRE.edit=null;preLoad(i);}
- else if(a==='rn'){PRE.edit=i;PRE.del=null;renderPresets();}
- else if(a==='rnOk'){const v=($('#preRn').value||'').trim().slice(0,20);if(v){S.presets[i].n=v;save();}PRE.edit=null;renderPresets();}
+ else if(a==='rn'){if(PRE.edit===i){PRE.edit=null;$('#preIn').value='';renderPresets();return;}PRE.edit=i;PRE.del=null;$('#preIn').value=S.presets[i].n;renderPresets();const inp=$('#preIn');inp.focus();try{inp.setSelectionRange(0,inp.value.length);}catch(_){}}
  else if(a==='del'){PRE.del=i;PRE.edit=null;renderPresets();}
  else if(a==='delOk'){const p=S.presets.splice(i,1)[0];PRE.del=null;save();toast(`Deleted “${esc(p.n)}”`);renderPresets();}});
-$('#preIn').addEventListener('keydown',e=>{if(e.key==='Enter')preAdd();});
+$('#preIn').addEventListener('keydown',e=>{if(e.key==='Enter'){if(PRE.edit!=null)preRename();else preAdd();}});
+$('#preIn').addEventListener('focus',()=>{setTimeout(()=>{try{window.scrollTo(0,0);$('#preM').scrollTop=0;}catch(_){}},60);});
 $('#presetBtn').onclick=()=>openPresets();
 stInit();
 

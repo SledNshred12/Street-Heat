@@ -4,6 +4,10 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.9.1 (2026-11-28)
+- Shop featured items, bundle item chips and the try-on list use 3D renders (pictures for the open screen render first)
+- Preset rename moved into the top input (SAVE NAME / CANCEL) so the iPhone landscape keyboard doesn't cover it; inputs 16px to stop iOS zoom
+
 ## v1.9.0 (2026-11-28)
 - Account avatar opens a player profile: car render + 12 stats (race wins, cups won, coins earned, times busted, races played, podiums, derby wins, cop escapes, best drift, top speed, distance, online wins); tracking starts now, wins/cups seeded from old progress
 - View other racers' profiles from Friends, the party lobby, or the new Top Racers board (sort by wins, level, cups, coins)
