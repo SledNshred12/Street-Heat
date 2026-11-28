@@ -4,6 +4,17 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.8.0 (2026-11-28)
+- Free Ride cops: wider sight range, radio each other your position, much harder to lose
+- Cops set up roadblocks (two cruisers plus breakable barriers) ahead of you while wanted
+- Ambient cop life: cops chase down speeding NPCs and pull drivers over, officer walks up and talks to the driver
+- Freeway ramps shortened so they no longer block the last cross street
+- Removed the neon sign blocks from the Neon District buildings
+
+## v1.7.0 (2026-11-28)
+- What's New button in Settings
+- Version number on the title screen
+
 ## v1.6.0 (2026-11-27)
 - Accounts with email sign-in and cloud save, rename, admin tools
 - Settings: steering buttons/wheel/mouse, minimap options, key binds
