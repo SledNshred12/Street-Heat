@@ -4,6 +4,10 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.8.1 (2026-11-28)
+- Garage: Account button (racer initial + level badge) opens the Account page
+- Sound toggle moved into a gear menu with Settings
+
 ## v1.8.0 (2026-11-28)
 - Free Ride cops: wider sight range, radio each other your position, much harder to lose
 - Cops set up roadblocks (two cruisers plus breakable barriers) ahead of you while wanted

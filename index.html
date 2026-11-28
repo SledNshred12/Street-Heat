@@ -41,6 +41,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #gtop{grid-column:1/3}
 .topbar .disp{font-size:20px}
+#gtop{position:relative}#setBtn.on{background:#232838}
+#gtop .avb{padding:3px;position:relative;border-radius:50%}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff7a2f,#ff3b6b);display:grid;place-items:center;font:400 14px "Russo One";color:#fff;box-shadow:0 0 0 2px #fff3}
+#gtop .avb em{position:absolute;bottom:-4px;right:-6px;font:900 8.5px Inter;font-style:normal;background:#ffd23f;color:#2a1a00;border-radius:6px;padding:0 3px;line-height:12px;box-shadow:0 0 0 1.5px #12141c}
+#gmenu{position:absolute;z-index:30;background:#171a24;border:1px solid var(--line);border-radius:14px;padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;box-shadow:0 10px 30px #000a}#gmenu.on{display:flex}
+#gmenu button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;font:800 13px Inter;color:inherit;background:none;border:0;text-align:left}#gmenu button:active,#gmenu button:hover{background:#232838}
 .topbar .r{display:flex;gap:8px;align-items:center}
 .pill{background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:14px;font-weight:800}
 .pill.shop{background:linear-gradient(180deg,#9b4dff,#6a1fd6);border-color:#b98bff;font-family:'Russo One';font-weight:400;letter-spacing:.04em;position:relative}
@@ -433,7 +439,7 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
     <div class="disp">GARAGE</div>
     <div class="r">
       <button class="pill" id="setBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg></button>
-      <button class="pill" id="muteBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      <button class="pill avb" id="acctBtn" aria-label="Account"><span class="av" id="avIn">?</span><em id="avLv">1</em></button>
       <button class="pill" id="friendsBtn"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6"/></svg> FRIENDS<span class="bd frBd"></span></button>
       <button class="pill" id="onlineBtn" style="background:linear-gradient(135deg,#2a6bff,#6f3bff);border-color:transparent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg> ONLINE</button>
       <button class="pill xmas" id="chalBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.4l3.4-.9-.9-3.4M20.4 13.6l-3.4.9.9 3.4M3.6 13.6l3.4.9-.9 3.4M20.4 10.4l-3.4-.9.9-3.4"/></svg> CHALLENGES<span class="cdot" id="chalDot"></span></button>
@@ -441,6 +447,7 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
       <div class="pill coin"><i></i><span class="coinsTxt">0</span></div>
     </div>
   </div>
+  <div id="gmenu"><button id="gmSet"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg> Settings</button><button id="muteBtn"></button></div>
   <div id="gview">
     <div id="carName"><b id="cn">Street Coupe</b><small>Drag to spin</small></div>
     <button class="pill" id="statsBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M6 21v-8M11 21V5M16 21v-11M21 21v-5"/></svg> STATS</button>
@@ -614,10 +621,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.8.0';
+const VERSION='1.8.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.8.1','Nov 28, 2026',['New Account button in the garage: tap your racer badge to sign in or manage your account','Sound on/off moved into the gear menu']],
  ['1.8.0','Nov 28, 2026',['Free Ride cops are way harder to shake and set up roadblocks ahead of you','Cops now chase down speeders and pull drivers over, then walk up to talk to them','Freeway ramps no longer block the city streets','Removed the neon blocks stuck on buildings']],
  ['1.7.0','Nov 28, 2026',['What\'s New button in Settings (you\'re looking at it!)','Version number on the title screen']],
  ['1.6.0','Nov 27, 2026',['Accounts: sign in with email and your save follows you to any device','New Settings: steering buttons, wheel or mouse, minimap options, custom keys','Party hosts can set custom rules: head start, damage, collisions, catch-up, nitro, upgrades','Upload your own decal or full car wrap','Drift button now really drifts, coin rewards rebalanced, less lag on the GP track']],
@@ -1519,7 +1527,7 @@ addEventListener('resize',()=>resize());
 let mode='title',tab='body',preview=null,selected=null;
 function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2000);}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const cb=document.getElementById('cityBack'),ab=document.getElementById('actBtn');if(cb)cb.style.display=(R.cityVisit&&(id==='garage'||id==='shop'))?'block':'none';if(ab&&id!=='hud')ab.style.display='none';}
-function coinsUI(){document.querySelectorAll('.coinsTxt').forEach(e=>e.textContent=S.coins.toLocaleString());$('#shopDot').classList.toggle('on',S.gift!==today());}
+function coinsUI(){if(typeof avatarUI==='function')avatarUI();document.querySelectorAll('.coinsTxt').forEach(e=>e.textContent=S.coins.toLocaleString());$('#shopDot').classList.toggle('on',S.gift!==today());}
 function iconFor(type,it,cls){
  if(type==='paint')return `<div class="sw" style="background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,${it.m>.8?.85:.45}),transparent 45%),linear-gradient(160deg,${it.c},${it.c} 55%,rgba(0,0,0,.5))"></div>`;
  if(type==='smoke'){const bgs={quarrydust:'radial-gradient(circle at 40% 45%,#e8d2ac 0,#b8946a 38%,#8a6a45 56%,transparent 72%)',chalk:'radial-gradient(circle at 35% 40%,#fff 0,#ffd6e7 22%,#cfe8ff 42%,#fff3b0 58%,transparent 72%)',rainbow:'conic-gradient(#ff3b3b,#ffd23f,#59ff6a,#3fa9ff,#b45cff,#ff3b3b)',fire:'radial-gradient(circle at 50% 70%,#ffd000,#ff7a00 40%,#ff3b00 65%,transparent 75%)',galaxy:'radial-gradient(circle at 40% 40%,#fff 0,#ff4fd8 12%,#6a3dff 40%,#2f8bff 60%,transparent 75%)'};
@@ -1963,7 +1971,7 @@ function sfx(kind){if(!AC||S.muted)return;try{const o=AC.createOscillator(),g=AC
  else if(kind==='thunk'){o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(60,t+.1);dur=.12;g.gain.setValueAtTime(.04,t);}
  else if(kind==='land'){o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.2);}
  if(kind!=='coin')g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur+.05);}catch(e){}}
-function setMuteIcon(){$('#muteBtn').innerHTML=S.muted?'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>':'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>';}
+function setMuteIcon(){$('#muteBtn').innerHTML=(S.muted?'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>':'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>')+(S.muted?' Sound: OFF':' Sound: ON');}
 $('#muteBtn').onclick=()=>{S.muted=!S.muted;save();setMuteIcon();if(S.muted&&eng){eng.g.gain.value=0;eng.ng.gain.value=0;eng.cg.gain.value=0;}};
 setMuteIcon();
 
@@ -2559,7 +2567,13 @@ $('#setM').addEventListener('click',e=>{const p=prefs();const t=e.target.closest
  if(e.target.closest('#stAcBtn')){openAcct();return;}if(e.target.closest('#stNews')){openNews();return;}if(e.target.closest('#stAdmBtn')){openAdmin();return;}
  if(e.target.closest('#stOk')){keyWait=null;$('#setM').classList.remove('on');}});
 addEventListener('keydown',e=>{if(!keyWait)return;e.preventDefault();e.stopPropagation();const p=prefs();if(e.code!=='Escape'){for(const x in p.keys)if(x!==keyWait&&p.keys[x]===e.code)p.keys[x]=p.keys[keyWait];p.keys[keyWait]=e.code;save();buildKM();}keyWait=null;renderSet();},true);
-$('#setBtn').onclick=openSettings;
+function gmClose(){$('#gmenu').classList.remove('on');$('#setBtn').classList.remove('on');}
+$('#setBtn').onclick=e=>{e.stopPropagation();const m=$('#gmenu'),b=$('#setBtn');if(m.classList.contains('on')){gmClose();return;}
+ const r=b.getBoundingClientRect(),g=$('#gtop').getBoundingClientRect();m.style.left=(r.left-g.left)+'px';m.style.top=(r.bottom-g.top+6)+'px';m.classList.add('on');b.classList.add('on');};
+$('#gmSet').onclick=()=>{gmClose();openSettings();};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gmenu,#setBtn'))gmClose();});
+function avatarUI(){const a=$('#avIn');if(!a)return;let n=S.netName||'';try{if(NET.prof&&NET.prof.name)n=NET.prof.name;}catch(e){}a.textContent=n?n[0].toUpperCase():'?';try{$('#avLv').textContent=netLevel();}catch(e){}}
+$('#acctBtn').onclick=()=>{gmClose();openAcct();};
 // thumb wheel: slide your thumb left/right, the wheel turns and springs back when you let go
 (()=>{const w=$('#bWheel'),sv=w.querySelector('svg');let pid=null,x0=0;const setV=v=>{keys.left=Math.max(0,-v);keys.right=Math.max(0,v);sv.style.transform=`rotate(${(v*120).toFixed(1)}deg)`;};
  w.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;x0=e.clientX;try{w.setPointerCapture(pid);}catch(_){}w.classList.add('dn');});
@@ -4593,7 +4607,7 @@ async function netInit(){
   let{data:{session}}=await NET.sb.auth.getSession();
   if(!session){const r=await NET.sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session;}
   NET.me=session.user.id;if(NET.sb.realtime&&NET.sb.realtime.setAuth)await NET.sb.realtime.setAuth(session.access_token);
-  const{data,error}=await NET.sb.from('streetheat_profiles').select('*').eq('id',NET.me).maybeSingle();if(error)throw error;NET.prof=data;return true;}
+  const{data,error}=await NET.sb.from('streetheat_profiles').select('*').eq('id',NET.me).maybeSingle();if(error)throw error;NET.prof=data;try{avatarUI()}catch(e){}return true;}
  catch(e){console.error(e);toast('Could not connect — try again');NET.me=null;return false;}}
 function netAskName(){return new Promise(res=>{const m=$('#netName'),inp=$('#nnIn'),err=$('#nnErr');err.textContent='';inp.value=(S.netName||'');m.classList.add('on');setTimeout(()=>inp.focus(),50);
  const done=v=>{m.classList.remove('on');$('#nnOk').onclick=$('#nnCancel').onclick=null;res(v);};
@@ -4601,7 +4615,7 @@ function netAskName(){return new Promise(res=>{const m=$('#netName'),inp=$('#nnI
  $('#nnOk').onclick=async()=>{const n=inp.value.trim();if(!NAME_RE.test(n)){err.textContent='3–16 letters, numbers or _ only';return;}
   $('#nnOk').disabled=true;const{error}=await NET.sb.from('streetheat_profiles').insert({id:NET.me,name:n,level:netLevel(),car:netCar()});$('#nnOk').disabled=false;
   if(error){err.textContent=error.code==='23505'?'That name is taken — try another':'Could not save — try again';return;}
-  S.netName=n;save();NET.prof={id:NET.me,name:n,level:netLevel(),car:netCar()};done(n);};});}
+  S.netName=n;save();NET.prof={id:NET.me,name:n,level:netLevel(),car:netCar()};try{avatarUI()}catch(e){}done(n);};});}
 async function netEnsure(){if(NET.busy)return false;NET.busy=true;try{
  if(!await netInit())return false;
  if(!NET.prof&&!await netAskName())return false;
