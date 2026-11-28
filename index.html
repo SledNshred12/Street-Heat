@@ -679,10 +679,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.9.1';
+const VERSION='1.9.2';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.9.2','Nov 28, 2026',['Replay TV camera no longer drops under the road on hilly tracks like Alpine Pass']],
  ['1.9.1','Nov 28, 2026',['Shop items now show real 3D pictures too','Renaming a car preset now happens in the box at the top, so the keyboard never covers what you type']],
  ['1.9.0','Nov 28, 2026',['Your Account now has a profile: your car plus stats like coins earned, wins, cups won and times busted','Tap a friend, a party member or anyone on the new Top Racers board to see their profile, stats and car','Car presets: save a car you love with a name, then load it again in one tap (saved to your account)','Garage items now show real 3D pictures, plus an All / Owned filter']],
  ['1.8.1','Nov 28, 2026',['New Account button in the garage: tap your racer badge to sign in or manage your account','Sound on/off moved into the gear menu']],
@@ -4198,6 +4199,8 @@ function updateReplay(dt){const P=R.replay;if(!P)return;
  replayCam(dt);
  if(P.bg)return;$('#rpSeek').value=Math.round(P.t/P.dur*1000);$('#rpTime').textContent=`${fmt(P.t)} / ${fmt(P.dur)}`;
 }
+function rpGround(x,z){try{if(R.T&&R.T.tf){const v=R.T.tf(x,z);return typeof v==='number'?v:v.h;}if(R.groundFn){const g=R.groundFn(x,z,{x,z,y:0,idx:0});if(isFinite(g))return g;}}catch(e){}return null;}
+function rpClear(pos,look){if(!(R.T&&R.T.tf))return pos;for(let it=0;it<6;it++){let worst=0;for(let k=1;k<=8;k++){const s=k/9,x=lerp(pos.x,look.x,s),z=lerp(pos.z,look.z,s),ly=lerp(pos.y,look.y,s),g=rpGround(x,z)+.8;if(g>ly)worst=Math.max(worst,(g-ly)/(1-s));}if(!worst)break;pos.y+=Math.min(worst+.5,12);}return pos;}
 function replayCam(dt){const P=R.replay,c=P.cars[P.ti];if(!c)return;const cam=R.cam,B=c.mesh.userData.B;
  let mode=P.cam;if(mode==='auto'){P.camT-=dt;if(P.camT<=0||P.snapAuto){const opts=['tv','orbit','low','wheel','heli','chase','tv','hood'].filter(m=>m!==P.autoCam);P.autoCam=pick(opts);P.camT=rnd(3.5,5.5);P.snap=true;P.tv=null;P.snapAuto=false;}mode=P.autoCam;}
  const f=new THREE.Vector3(Math.sin(c.h),0,Math.cos(c.h)),r=new THREE.Vector3(Math.cos(c.h),0,-Math.sin(c.h)),car=new THREE.Vector3(c.x,c.y,c.z);
@@ -4207,8 +4210,9 @@ function replayCam(dt){const P=R.replay,c=P.cars[P.ti];if(!c)return;const cam=R.
  else if(mode==='wheel'){pos=car.clone().addScaledVector(r,B.w/2+.6).addScaledVector(f,-B.l*.32).add(new THREE.Vector3(0,.5,0));look=car.clone().addScaledVector(f,22).add(new THREE.Vector3(0,.4,0));smooth=false;fov=58;}
  else if(mode==='heli'){pos=car.clone().addScaledVector(f,-24).add(new THREE.Vector3(0,30,0));look=car.clone();fov=50;}
  else if(mode==='orbit'){P.orb+=dt*.4;pos=car.clone().add(new THREE.Vector3(Math.cos(P.orb)*10,3+Math.sin(P.orb*.7),Math.sin(P.orb)*10));look=car.clone().add(new THREE.Vector3(0,.8,0));smooth=false;fov=55;}
- else if(mode==='low'){if(!P.low||P.low.distanceTo(car)>45||P.snap){P.low=car.clone().addScaledVector(f,Math.max(14,c.spd*.9)).addScaledVector(r,(Math.random()<.5?-1:1)*rnd(1.5,3.5)).setY(c.y+.45);}pos=P.low.clone();look=car.clone().add(new THREE.Vector3(0,.7,0));smooth=false;const d=pos.distanceTo(car);fov=clamp(2*Math.atan(4.5/Math.max(1,d))*57.3,14,62);}
- else if(mode==='tv'){if(!P.tv||P.tv.distanceTo(car)>80||P.snap){const side=Math.random()<.5?-1:1;P.tv=car.clone().addScaledVector(f,Math.max(30,c.spd*2.2)).addScaledVector(r,side*rnd(12,18)).setY(c.y+rnd(2.5,6));}pos=P.tv.clone();look=car.clone().add(new THREE.Vector3(0,.9,0));smooth=false;const d=pos.distanceTo(car);fov=clamp(2*Math.atan(5.5/Math.max(1,d))*57.3,9,55);}
+ else if(mode==='low'){if(!P.low||P.low.distanceTo(car)>45||P.snap){P.low=car.clone().addScaledVector(f,Math.max(14,c.spd*.9)).addScaledVector(r,(Math.random()<.5?-1:1)*rnd(1.5,3.5)).setY(c.y+.45);const g=rpGround(P.low.x,P.low.z);if(g!=null)P.low.y=Math.max(P.low.y,g+.45);rpClear(P.low,car.clone().add(new THREE.Vector3(0,.7,0)));}pos=P.low.clone();look=car.clone().add(new THREE.Vector3(0,.7,0));smooth=false;const d=pos.distanceTo(car);fov=clamp(2*Math.atan(4.5/Math.max(1,d))*57.3,14,62);}
+ else if(mode==='tv'){if(!P.tv||P.tv.distanceTo(car)>80||P.snap){const side=Math.random()<.5?-1:1;P.tv=car.clone().addScaledVector(f,Math.max(30,c.spd*2.2)).addScaledVector(r,side*rnd(12,18)).setY(c.y+rnd(2.5,6));const g=rpGround(P.tv.x,P.tv.z);if(g!=null)P.tv.y=Math.max(P.tv.y,g+rnd(3,5));rpClear(P.tv,car.clone().add(new THREE.Vector3(0,.9,0)));}pos=P.tv.clone();look=car.clone().add(new THREE.Vector3(0,.9,0));smooth=false;const d=pos.distanceTo(car);fov=clamp(2*Math.atan(5.5/Math.max(1,d))*57.3,9,55);}
+ if(mode!=='hood'&&mode!=='wheel'){const g=rpGround(pos.x,pos.z);if(g!=null&&pos.y<g+.5)pos.y=g+.5;}
  if(P.snap||!smooth){P.cp.copy(pos);P.cl.copy(look);P.snap=false;}else{P.cp.lerp(pos,1-Math.exp(-6*dt));P.cl.lerp(look,1-Math.exp(-10*dt));}
  cam.position.copy(P.cp);cam.lookAt(P.cl);cam.fov=lerp(cam.fov,fov,smooth?.1:1);cam.updateProjectionMatrix();
  if(!P.bg)$('#replay').classList.toggle('cine',CINE.has(P.cam));
