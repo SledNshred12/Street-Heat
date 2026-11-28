@@ -4,6 +4,9 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.9.3 (2026-11-28)
+- "Name is taken" in Pick Your Racer Name now offers THAT'S ME · SIGN IN (opens account sign-in), for players whose device got signed out
+
 ## v1.9.2 (2026-11-28)
 - Replay TV/low cameras no longer spawn under the road on hilly tracks (Alpine Pass): placed above the terrain and raised until the car is in clear view; all replay cams floored above the ground
 

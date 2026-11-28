@@ -625,6 +625,7 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 </div></div>
 <div class="nmodal" id="netName"><div class="nbox"><h3>PICK YOUR RACER NAME</h3><p>Friends add you with this name. 3–16 letters, numbers or _</p>
  <input id="nnIn" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. SledNshred12"><div class="nerr" id="nnErr"></div>
+ <button class="btn ghost sm" id="nnMe" style="display:none;align-self:flex-start">THAT'S ME · SIGN IN</button>
  <div class="nr"><button class="btn ghost sm" id="nnCancel">CANCEL</button><button class="btn sm" id="nnOk">GO ONLINE</button></div></div></div>
 <div class="nmodal" id="netJoin"><div class="nbox"><h3>JOIN A PARTY</h3><p>Type the party code your friend sees at the top of their lobby.</p>
  <input id="njIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HEAT-XXXX"><div class="nerr" id="njErr"></div>
@@ -679,10 +680,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.9.2';
+const VERSION='1.9.3';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.9.3','Nov 28, 2026',['If the racer name you pick is already yours, tap THAT&#39;S ME · SIGN IN to get your racer back']],
  ['1.9.2','Nov 28, 2026',['Replay TV camera no longer drops under the road on hilly tracks like Alpine Pass']],
  ['1.9.1','Nov 28, 2026',['Shop items now show real 3D pictures too','Renaming a car preset now happens in the box at the top, so the keyboard never covers what you type']],
  ['1.9.0','Nov 28, 2026',['Your Account now has a profile: your car plus stats like coins earned, wins, cups won and times busted','Tap a friend, a party member or anyone on the new Top Racers board to see their profile, stats and car','Car presets: save a car you love with a name, then load it again in one tap (saved to your account)','Garage items now show real 3D pictures, plus an All / Owned filter']],
@@ -4827,12 +4829,13 @@ async function netInit(){
   NET.me=session.user.id;if(NET.sb.realtime&&NET.sb.realtime.setAuth)await NET.sb.realtime.setAuth(session.access_token);
   const{data,error}=await NET.sb.from('streetheat_profiles').select('*').eq('id',NET.me).maybeSingle();if(error)throw error;NET.prof=data;try{avatarUI()}catch(e){}return true;}
  catch(e){console.error(e);toast('Could not connect — try again');NET.me=null;return false;}}
-function netAskName(){return new Promise(res=>{const m=$('#netName'),inp=$('#nnIn'),err=$('#nnErr');err.textContent='';inp.value=(S.netName||'');m.classList.add('on');setTimeout(()=>inp.focus(),50);
+function netAskName(){return new Promise(res=>{const m=$('#netName'),inp=$('#nnIn'),err=$('#nnErr');err.textContent='';$('#nnMe').style.display='none';inp.value=(S.netName||'');m.classList.add('on');setTimeout(()=>inp.focus(),50);
  const done=v=>{m.classList.remove('on');$('#nnOk').onclick=$('#nnCancel').onclick=null;res(v);};
  $('#nnCancel').onclick=()=>done(null);
+ $('#nnMe').onclick=()=>{done(null);setTimeout(()=>{ACC.back=false;$('#acErr').textContent='';$('#acctM').classList.add('on');renderAcct('signin');},0);};
  $('#nnOk').onclick=async()=>{const n=inp.value.trim();if(!NAME_RE.test(n)){err.textContent='3–16 letters, numbers or _ only';return;}
   $('#nnOk').disabled=true;const{error}=await NET.sb.from('streetheat_profiles').insert({id:NET.me,name:n,level:netLevel(),car:netCar(),stats:netStats(),wins:stInit().wins,races:stInit().races});$('#nnOk').disabled=false;
-  if(error){err.textContent=error.code==='23505'?'That name is taken — try another':'Could not save — try again';return;}
+  if(error){const tk=error.code==='23505';err.textContent=tk?"That name is taken. If it's yours, sign in to get your racer back":'Could not save — try again';$('#nnMe').style.display=tk?'':'none';return;}
   S.netName=n;save();NET.prof={id:NET.me,name:n,level:netLevel(),car:netCar()};try{avatarUI()}catch(e){}done(n);};});}
 async function netEnsure(){if(NET.busy)return false;NET.busy=true;try{
  if(!await netInit())return false;
@@ -4858,7 +4861,7 @@ async function openAcct(){ACC.back=$('#setM').classList.contains('on');$('#setM'
  if(!await netInit()){m.classList.remove('on');if(ACC.back){ACC.back=false;$('#setM').classList.add('on');}return;}
  if(!NET.prof){m.classList.remove('on');if(!await netAskName())return;m.classList.add('on');}
  await acctState();renderAcct('main');}
-function renderAcct(v){const b=$('#acBody'),nm=esc(NET.prof.name);$('#acErr').textContent='';
+function renderAcct(v){const b=$('#acBody'),nm=esc(NET.prof?NET.prof.name:(S.netName||''));$('#acErr').textContent='';
  const nameRow=`<div class="acrow"><div><small>RACER NAME</small><b>${nm}</b></div><button class="btn ghost sm" data-ac="rename">CHANGE</button></div>`;
  if(v==='rename')b.innerHTML=`<p>Your friends keep you — they're linked to your account, not your name.</p><input id="acName" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" value="${nm}"><p>3–16 letters, numbers or _</p><div class="nr"><button class="btn ghost sm" data-ac="main">BACK</button><button class="btn sm" data-ac="doRename">SAVE NAME</button></div>`;
  else if(v==='pw')b.innerHTML=`<input id="acPw" type="password" autocomplete="new-password" placeholder="New password (6+ characters)"><div class="nr"><button class="btn ghost sm" data-ac="main">BACK</button><button class="btn sm" data-ac="doPw">SAVE PASSWORD</button></div>`;
