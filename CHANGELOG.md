@@ -4,6 +4,11 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.11.0 (2026-11-28)
+- Free Ride full-screen map: tap the minimap (or press M); districts, roads, freeways, monorail, all places with non-overlapping labels; +/- zoom and drag; game pauses while open
+- Place cards with a 3D picture rendered from the nearest road, area name and distance
+- Directions: road-grid route (R.nav), blue chevron ribbon on the road, route on minimap + map, turn-by-turn box (#frNav), auto re-route when off route, arrival message
+
 ## v1.10.0 (2026-11-28)
 - Free Ride car grime: R.dirt builds as you drive; overlay meshes (dirt/soap/wet) with box-projected UVs
 - Suds Car Wash rebuilt with a drive-in cutscene: letterbox, 4 camera shots, pre-soak, side + top bottle brushes (instanced foam fingers), rinse, dryer blow-off; tap to skip; +3 coins (once a minute)
