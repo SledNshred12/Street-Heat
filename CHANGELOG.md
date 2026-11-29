@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.13.0 (2026-11-28)
+- Phoenix upgrade: tail-feather rear wing (7 fanned feathers with glowing edges), side scoops, front splitter with glow edge, slanted fire headlights + front glow strip
+- Ember trail (SMOKE_MIX.ember) while driving; rebirth fire ring + phoenixCry() synth on nitro start (rising edge in fxTick)
+- New engine sound 'Phoenix Scream V12'
+- Phoenix Fire paint (anim flamegrad: red->gold gradient mapped along car length), granted with the Phoenix; migration grants it to existing Phoenix owners
+
 ## v1.12.1 (2026-11-28)
 - Fix: Phoenix front wheels poked through the hood and black wheel liners showed (raised front profile, wz 1.5, wr .37); glowing side stripes and vents moved between the wheels
 
