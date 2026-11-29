@@ -4,6 +4,16 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.12.0 (2026-11-28)
+- New track Gold Rush (event goldrush, env canyon + gold:1): gold-tinted terrain, gold ore boulders, timber mine headframes; unlocks after Neon City
+- Golden crates: 8 per Gold Rush race (makeCrate, light beacon), HUD #crateBox, results row; opened after the race in #crateFx (own WebGLRenderer)
+- Crate opening: common/uncommon hop + lid pop; rare/epic/legendary float, shake, seams glow blue->purple->gold, then burst into planks + golden flakes; "You Found <name>!"
+- Crate-only rewards (season:1,crate:1, GOLDEN CRATE label on garage cards); no duplicates (crRoll picks unowned, falls back a tier; coins never run out); odds 52/26/13/7/2
+- New equip slots + garage tabs: Underglow (4 neon colours), Nitro (flame colours), Trails (Light Trails, Lightning Trail, Ghost Mode)
+- Prism (hue-cycling) and Lava (pulsing crack glow) paints, Flame Wheels, Phoenix hypercar (glowing panels, flame wings on nitro, Inferno V12)
+- Every car now shows nitro flames when boosting (fxBuild/fxTick/fxCar)
+- Crate-only items kept off bot cars
+
 ## v1.11.1 (2026-11-28)
 - Fix: nav ribbon chevrons pointed backwards (frNavMesh plane rotated +PI so arrows and scroll face the travel direction)
 
