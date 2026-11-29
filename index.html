@@ -680,10 +680,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.11.0';
+const VERSION='1.11.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.11.1','Nov 28, 2026',['The arrows on the blue directions line now point the way you need to go']],
  ['1.11.0','Nov 28, 2026',['Free Ride map: tap the corner map to open the full city map','Tap a place to see a picture of it, then press DIRECTIONS','Follow the blue arrows on the road and the turn-by-turn box at the top']],
  ['1.10.0','Nov 28, 2026',['New car wash cutscene: your car gets muddy as you drive, roll through the Suds Car Wash to get soaped, scrubbed and dried','Starlight Drive-In in Old Town plays a different movie every night','Rusty&#39;s Salvage junkyard with a swinging crane and a car crusher','Night Market food trucks under Freeway 12','The Hideout lot now has a food truck, container yard, parking lot and graffiti wall','A camp under Freeway 12 next to Old Town']],
  ['1.9.3','Nov 28, 2026',['If the racer name you pick is already yours, tap THAT&#39;S ME · SIGN IN to get your racer back']],
@@ -3133,7 +3134,7 @@ function frNavStop(quiet){if(R.navMesh){R.sc.remove(R.navMesh);R.navMesh.travers
 function frNavMesh(){if(R.navMesh){R.sc.remove(R.navMesh);R.navMesh=null;}const N=R.nav;if(!N)return;const g=new THREE.Group();
  if(!R.navTex){const c=canvasEl(64,128),x=c.getContext('2d');x.clearRect(0,0,64,128);x.fillStyle='rgba(46,139,255,.55)';x.fillRect(0,0,64,128);x.strokeStyle='#e8f2ff';x.lineWidth=9;x.lineJoin='round';x.beginPath();x.moveTo(12,84);x.lineTo(32,58);x.lineTo(52,84);x.stroke();R.navTex=texFrom(c);R.navTex.wrapT=THREE.RepeatWrapping;}
  R.navMats=[];for(let k=1;k<N.pts.length;k++){const a=N.pts[k-1],b=N.pts[k],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.5)continue;const t=R.navTex.clone();t.needsUpdate=true;t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,L/4);
-  const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});R.navMats.push(m);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,L+2.6),m);pl.rotation.order='YXZ';pl.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);pl.rotation.x=-Math.PI/2;pl.position.set((a[0]+b[0])/2,.12,(a[1]+b[1])/2);pl.renderOrder=2;g.add(pl);}
+  const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});R.navMats.push(m);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,L+2.6),m);pl.rotation.order='YXZ';pl.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI;pl.rotation.x=-Math.PI/2;pl.position.set((a[0]+b[0])/2,.12,(a[1]+b[1])/2);pl.renderOrder=2;g.add(pl);}
  R.sc.add(g);R.navMesh=g;}
 function frNavTick(dt){const N=R.nav,me=R.me;if(!N||!me)return;for(const m of R.navMats||[])m.map.offset.y-=dt*.9;
  const P=N.pts;let bk=0,bd=1e9,bt=0;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1,t=clamp(((me.x-a[0])*dx+(me.z-a[1])*dz)/L2,0,1),d=Math.hypot(a[0]+dx*t-me.x,a[1]+dz*t-me.z);if(d<bd){bd=d;bk=k;bt=t;}}
