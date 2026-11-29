@@ -720,10 +720,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.17.0';
+const VERSION='1.17.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.17.1','Nov 29, 2026',['Fixed the track picture not showing on the loading screen on iPhone']],
  ['1.17.0','Nov 29, 2026',['New loading screen before every race: track name, a picture of the track, a track map and handy tips','The countdown now waits until the loading screen is gone','Demolition Derby dirt no longer flickers into grass']],
  ['1.16.0','Nov 29, 2026',['Tap any track to see its world leaderboard with everyone\'s best times','Race the #1 player\'s ghost: a see-through copy of their best run, or tap the ghost on any row to race that racer','Beat a ghost for bonus coins: big bonus the first time you beat a run, double for beating the #1 ghost','Live ghost gap timer shows how far ahead or behind the ghost you are','Your best times now upload with a ghost of your run so others can race you']],
  ['1.15.0','Nov 29, 2026',['New godly crate opening sounds: a rising charge-up that whooshes with every spin and speeds up as the crate spins faster','Rare crates hum like crystal, Epic crates get a choir, Legendary crates get a huge choir, organ and drum roll','Big chord hits when the crate glow changes color','Heavenly boom with falling bells when it explodes (thunder for Legendary)','New pop and chime sounds for Common and Uncommon crates']],
@@ -2741,10 +2742,13 @@ function ldShow(o){const L=$('#loading');clearInterval(LD.iv);LD.iv=0;L.classLis
  const pic=$('#ldPic');pic.style.backgroundImage='';pic.classList.remove('on');
  const bar=$('#ldBar i');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition=`width ${LD.min/1000}s cubic-bezier(.3,.6,.4,1)`;bar.style.width='100%';
  ldTip();LD.iv=setInterval(ldTip,2700);LD.t0=performance.now();LD.until=1e15;L.classList.add('on');}
-function ldSnap(key){if(!key||!R.sc||!R.me)return;try{const c=R.me,f={x:Math.sin(c.h),z:Math.cos(c.h)},sx=Math.cos(c.h),sz=-Math.sin(c.h);
- const cam=new THREE.PerspectiveCamera(52,canvas.width/canvas.height||16/9,2,1600);cam.position.set(c.x-f.x*17+sx*7,c.y+7.5,c.z-f.z*17+sz*7);cam.lookAt(c.x+f.x*26,c.y+1,c.z+f.z*26);
- renderer.render(R.sc,cam);const W=Math.min(1280,canvas.width),H=Math.round(W*canvas.height/canvas.width)||360,cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(canvas,0,0,W,H);
- const u=cv.toDataURL('image/jpeg',.85);const pic=$('#ldPic');pic.style.animation='none';void pic.offsetWidth;pic.style.animation='';pic.style.backgroundImage=`url(${u})`;pic.classList.add('on');}catch(e){console.warn('ld snap',e);}}
+function ldSnap(key){if(!key||!R.sc||!R.me)return;let rt=null;try{const c=R.me,f={x:Math.sin(c.h),z:Math.cos(c.h)},sx=Math.cos(c.h),sz=-Math.sin(c.h);
+ const W=960,H=Math.max(300,Math.min(720,Math.round(W*(innerHeight/innerWidth||.5625))));
+ const cam=new THREE.PerspectiveCamera(52,W/H,2,1600);cam.position.set(c.x-f.x*17+sx*7,c.y+7.5,c.z-f.z*17+sz*7);cam.lookAt(c.x+f.x*26,c.y+1,c.z+f.z*26);
+ const r=renderer;rt=new THREE.WebGLRenderTarget(W,H);rt.texture.encoding=r.outputEncoding;const pr=r.getRenderTarget();r.setRenderTarget(rt);r.clear();r.render(R.sc,cam);
+ const px=new Uint8Array(W*H*4);r.readRenderTargetPixels(rt,0,0,W,H,px);r.setRenderTarget(pr);
+ const cv=canvasEl(W,H),g=cv.getContext('2d'),im=g.createImageData(W,H);for(let y=0;y<H;y++)im.data.set(px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);g.putImageData(im,0,0);
+ const u=cv.toDataURL('image/jpeg',.85);const pic=$('#ldPic');pic.style.animation='none';void pic.offsetWidth;pic.style.animation='';pic.style.backgroundImage=`url(${u})`;pic.classList.add('on');}catch(e){console.warn('ld snap',e);}finally{if(rt)rt.dispose();}}
 function ldDone(key){const L=$('#loading');if(key==null){clearInterval(LD.iv);LD.until=0;L.classList.remove('on');return;}{const f0=R.fr||0,t0=performance.now(),go=()=>{if((R.fr||0)>=f0+4||performance.now()-t0>700)ldSnap(key);else requestAnimationFrame(go);};requestAnimationFrame(go);}
  const fx=[R.night?'Night':'',R.rain?'Rain':''].filter(Boolean);if(fx.length){const sb=$('#ldSub');sb.textContent=[sb.textContent,...fx].filter(Boolean).join(' · ');}
  const wait=Math.max(900,LD.min-(performance.now()-LD.t0));LD.until=performance.now()+wait+400;

@@ -4,6 +4,9 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.17.1 (2026-11-29)
+- Loading screen picture now renders into a WebGLRenderTarget + readRenderTargetPixels (same as frPlacePic) instead of drawImage on the WebGL canvas, which came back blank on iPhone Safari
+
 ## v1.17.0 (2026-11-29)
 - Loading screen replaces the "BUILDING TRACK…" overlay (#loading): track name top-left (kind, difficulty, laps, Night/Rain), full-bleed snapshot of the built track (ldSnap renders the scene from behind the grid after ~4 frames), track outline map top-right, 18 rotating tips + loading bar
 - Shown for startRace, startMode and replays (ldRun); stays up ~2.6s then fades; countdown frozen while ldHold()
