@@ -696,10 +696,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.12.0';
+const VERSION='1.12.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.12.1','Nov 28, 2026',['Phoenix: the hood now covers the front wheels and the glowing stripes no longer cross the tires']],
  ['1.12.0','Nov 28, 2026',['New track: Gold Rush, a gold mine canyon that unlocks after Neon City','Grab golden crates on Gold Rush and open them after the race','Rare crates shake, glow and explode into golden flakes','Crate-only rewards: neon underglow, nitro flame colors, Light Trails, Flame Wheels, Prism and Lava paint, Lightning Trail, Ghost Mode','Legendary: the Phoenix, a new hypercar with flame wings on nitro','Every car now shoots nitro flames when you boost','New garage tabs: Underglow, Nitro and Trails']],
  ['1.11.1','Nov 28, 2026',['The arrows on the blue directions line now point the way you need to go']],
  ['1.11.0','Nov 28, 2026',['Free Ride map: tap the corner map to open the full city map','Tap a place to see a picture of it, then press DIRECTIONS','Follow the blue arrows on the road and the turn-by-turn box at the top']],
@@ -770,8 +771,8 @@ const BODIES=[
   top:[[2.2,.6],[2.12,1.3],[1.5,1.22],[1.0,1.04],[.3,.96],[-.4,.99],[-.85,1.15],[-1.2,1.5],[-1.6,1.72],[-2.1,1.7],[-2.2,.6]],cab:[[.55,1.02],[-.05,2.1],[-.55,2.1],[-.85,1.02]]},
  {id:'hyper',name:'Hypercar',cost:3500,l:4.6,w:2.16,cw:1.5,yb:.22,wr:.34,wz:1.5,spoiler:'wing',
   top:[[2.3,.32],[2.28,.6],[1.9,.8],[.95,.86],[-1.6,.88],[-2.1,.88],[-2.3,.8],[-2.32,.42]],cab:[[1.0,.78],[.1,1.12],[-.6,1.13],[-1.7,.86]]},
- {id:'phoenix',name:'Phoenix',cost:12000,l:4.9,w:2.24,cw:1.4,yb:.2,wr:.38,wz:1.55,exotic:1,phoenix:1,spoiler:'lip',season:1,crate:1,
-  top:[[2.5,.32],[2.45,.5],[2.0,.66],[1.0,.8],[.3,.86],[-1.4,.92],[-2.3,.94],[-2.48,.8],[-2.5,.38]],cab:[[.9,.82],[0,1.1],[-.85,1.12],[-1.9,.9]]}
+ {id:'phoenix',name:'Phoenix',cost:12000,l:4.9,w:2.24,cw:1.4,yb:.2,wr:.37,wz:1.5,exotic:1,phoenix:1,spoiler:'lip',season:1,crate:1,
+  top:[[2.45,.36],[2.43,.6],[2.05,.8],[1.4,.9],[.6,.92],[-1.3,.96],[-2.3,.98],[-2.45,.88],[-2.47,.42]],cab:[[.62,.92],[-.15,1.2],[-.95,1.21],[-1.85,.97]]}
 ];
 const PAINTS=[
  {id:'red',name:'Race Red',c:'#e5383b',cost:0},{id:'white',name:'Pearl',c:'#eef1f5',cost:0},
@@ -872,8 +873,8 @@ function fxBuild(root,cfg,B,W,Pt,paintMat,bodyG,inner,P){const L=B.l/2,fx={t:Mat
    pv.add(r);fx.fw.push(r);}}
  if(B.phoenix){const PM=new THREE.MeshStandardMaterial({color:0xff6a00,emissive:0xff5000,emissiveIntensity:1.4,roughness:.4});fx.pan=[PM];
   const Bx=(w,h,d,x,y,z,ry,rz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),PM);o.position.set(x,y,z);if(ry)o.rotation.y=ry;if(rz)o.rotation.z=rz;bodyG.add(o);return o;};
-  for(const s of[-1,1]){Bx(.03,.05,B.l*.62,s*(B.w/2+.012),P.belt-.12,-.1);Bx(.03,.04,B.l*.38,s*(B.w/2+.012),B.yb+.18,.6);
-   for(let i=0;i<3;i++)Bx(.03,.035,.42,s*(B.w/2+.012),B.yb+.32+i*.09,-1.05-i*.12,0,0);
+  for(const s of[-1,1]){Bx(.03,.05,2.0,s*(B.w/2+.012),P.belt-.12,0);Bx(.03,.04,1.7,s*(B.w/2+.012),B.yb+.18,0);
+   for(let i=0;i<3;i++)Bx(.03,.035,.4,s*(B.w/2+.012),B.yb+.32+i*.09,-.45-i*.12,0,0);
    Bx(.42,.03,.06,s*.45,P.topY(1.6)+.02,1.6,s*.5);}
   Bx(B.w*.78,.05,.04,0,P.topY(-L+.1)-.12,-L-.02);
   if(!_featT)_featT=featherTex();fx.wings=[];

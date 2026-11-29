@@ -4,6 +4,9 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.12.1 (2026-11-28)
+- Fix: Phoenix front wheels poked through the hood and black wheel liners showed (raised front profile, wz 1.5, wr .37); glowing side stripes and vents moved between the wheels
+
 ## v1.12.0 (2026-11-28)
 - New track Gold Rush (event goldrush, env canyon + gold:1): gold-tinted terrain, gold ore boulders, timber mine headframes; unlocks after Neon City
 - Golden crates: 8 per Gold Rush race (makeCrate, light beacon), HUD #crateBox, results row; opened after the race in #crateFx (own WebGLRenderer)
