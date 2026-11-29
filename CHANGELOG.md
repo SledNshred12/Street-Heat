@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.17.0 (2026-11-29)
+- Loading screen replaces the "BUILDING TRACK…" overlay (#loading): track name top-left (kind, difficulty, laps, Night/Rain), full-bleed snapshot of the built track (ldSnap renders the scene from behind the grid after ~4 frames), track outline map top-right, 18 rotating tips + loading bar
+- Shown for startRace, startMode and replays (ldRun); stays up ~2.6s then fades; countdown frozen while ldHold()
+- Online races keep their own sync wait screen
+- Derby dirt floor gets polygonOffset so it never z-fights with the grass plane
+
 ## v1.16.0 (2026-11-29)
 - Per-track world leaderboards: tapping a track opens a sheet (#tdM) with your best, world rank, START RACE, RACE #1 GHOST and the top 25 times
 - New Supabase table streetheat_times + RPC streetheat_submit_time (keeps only the faster time); best runs upload with a 10Hz ghost path (~30KB)
