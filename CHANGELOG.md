@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.16.0 (2026-11-29)
+- Per-track world leaderboards: tapping a track opens a sheet (#tdM) with your best, world rank, START RACE, RACE #1 GHOST and the top 25 times
+- New Supabase table streetheat_times + RPC streetheat_submit_time (keeps only the faster time); best runs upload with a 10Hz ghost path (~30KB)
+- Ghost races: just you vs a translucent blue ghost of a leaderboard run (tap a row to pick whose), live ghost gap timer, ghost dot on the minimap; no unlocks, prize x0.6
+- Ghost bonus coins: +300 first time beating a ghost run, +75 repeats, double for the #1 ghost
+
 ## v1.15.0 (2026-11-29)
 - Godly crate opening sounds (crSndX, all Web Audio synth with a reverb/compressor bus): rising detuned drone with opening filter, a whoosh synced to the crate spin speed, accelerating heartbeat thumps, climbing sparkle pings
 - Per-rarity layers: Rare crystal pad, Epic choir (formant-filtered saws), Legendary double choir + organ sub + timpani roll
