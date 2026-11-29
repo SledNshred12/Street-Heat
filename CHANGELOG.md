@@ -4,6 +4,11 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.14.0 (2026-11-28)
+- Golden Gold Rush map: gold brick road (goldRoadTex), gold/brown curbs, gold walls, stronger gold terrain tint, gold rocks and shoulder
+- Floating gold dust particles and a big golden sun sprite; warmer sun light and sky
+- Gold Rush always runs in daylight with no rain; 170 gold ore boulders (was 80)
+
 ## v1.13.0 (2026-11-28)
 - Phoenix upgrade: tail-feather rear wing (7 fanned feathers with glowing edges), side scoops, front splitter with glow edge, slanted fire headlights + front glow strip
 - Ember trail (SMOKE_MIX.ember) while driving; rebirth fire ring + phoenixCry() synth on nitro start (rising edge in fxTick)
