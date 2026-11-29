@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.15.0 (2026-11-29)
+- Godly crate opening sounds (crSndX, all Web Audio synth with a reverb/compressor bus): rising detuned drone with opening filter, a whoosh synced to the crate spin speed, accelerating heartbeat thumps, climbing sparkle pings
+- Per-rarity layers: Rare crystal pad, Epic choir (formant-filtered saws), Legendary double choir + organ sub + timpani roll
+- Colour-change chord stabs; explosion = noise sweep, crack, sub drop, choir hit, bell cascade (thunder for Legendary)
+- New pop/chime sounds for Common and Uncommon
+
 ## v1.14.0 (2026-11-28)
 - Golden Gold Rush map: gold brick road (goldRoadTex), gold/brown curbs, gold walls, stronger gold terrain tint, gold rocks and shoulder
 - Floating gold dust particles and a big golden sun sprite; warmer sun light and sky

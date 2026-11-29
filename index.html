@@ -696,10 +696,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.14.0';
+const VERSION='1.15.0';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.15.0','Nov 29, 2026',['New godly crate opening sounds: a rising charge-up that whooshes with every spin and speeds up as the crate spins faster','Rare crates hum like crystal, Epic crates get a choir, Legendary crates get a huge choir, organ and drum roll','Big chord hits when the crate glow changes color','Heavenly boom with falling bells when it explodes (thunder for Legendary)','New pop and chime sounds for Common and Uncommon crates']],
  ['1.14.0','Nov 28, 2026',['Gold Rush is now a golden map: gold brick road, gold curbs, walls, ground and rocks','Gold dust floats in the air under a big golden sun','Gold Rush is always sunny golden hour','More gold ore boulders along the track']],
  ['1.13.0','Nov 28, 2026',['Phoenix upgrade: tail-feather rear wing, side scoops, pointed nose and fire headlights','Embers fly off the Phoenix as you drive','A ring of fire bursts out and the Phoenix cries when you hit nitro','New screaming Phoenix engine sound','New Phoenix Fire paint (red to gold) comes free with the Phoenix']],
  ['1.12.1','Nov 28, 2026',['Phoenix: the hood now covers the front wheels and the glowing stripes no longer cross the tires']],
@@ -2535,12 +2536,71 @@ function crTick(dt){if(!CX.on)return;CX.t+=dt;const t=CX.t,c=CX.crate,ud=c&&c.us
  let shx=0,shy=0;if(CX.shake>0){CX.shake-=dt;const a=CX.shake*.5;shx=rnd(-a,a);shy=rnd(-a,a);}
  cam.position.set(shx,camY+shy,camZ);cam.lookAt(0,look,0);
  CX.r.render(CX.sc,cam);}
-function crSnd(kind){if(!AC||S.muted)return;try{const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination);
- if(kind==='charge'){const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(880,t+CX.D);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+CX.D*.9);g.gain.exponentialRampToValueAtTime(.0001,t+CX.D+.05);o.connect(g);o.start(t);o.stop(t+CX.D+.1);}
- else if(kind==='tier'){const o=AC.createOscillator();o.type='triangle';o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(1320,t+.15);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);o.start(t);o.stop(t+.32);}
- else{const big=kind==='boom',len=big?1.2:.35,b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,big?2.2:4);
-  const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=big?2400:3800;s.connect(f);f.connect(g);g.gain.value=big?.5:.25;s.start(t);
-  [880,1320,1760,2637].forEach((fr,i)=>{const o=AC.createOscillator(),gg=AC.createGain();o.type='sine';o.frequency.value=fr*(big?1:1.5);gg.gain.setValueAtTime(.0001,t+i*.07);gg.gain.exponentialRampToValueAtTime(.05,t+i*.07+.02);gg.gain.exponentialRampToValueAtTime(.0001,t+i*.07+.6);o.connect(gg);gg.connect(AC.destination);o.start(t+i*.07);o.stop(t+i*.07+.65);});}}catch(e){}}
+/* ---- crate sounds: charge-up synced to the spin, choir, godly boom (all synthesized) ---- */
+function crBus(ac){if(ac.__crb)return ac.__crb;const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=8;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.25;
+ const mg=ac.createGain();mg.gain.value=.9;comp.connect(mg);mg.connect(ac.destination);
+ const len=Math.floor(ac.sampleRate*3.4),ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
+ const cv=ac.createConvolver();cv.buffer=ir;const wet=ac.createGain();wet.gain.value=.5;cv.connect(wet);wet.connect(comp);
+ const inp=ac.createGain();inp.connect(comp);inp.connect(cv);const big=ac.createGain();big.gain.value=1.6;big.connect(cv);big.connect(comp);
+ return ac.__crb={inp,verb:big,comp};}
+function crNz(ac,len){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;return s;}
+function crEnv(g,t,a,pk,hold,rel){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.setValueAtTime(pk,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel);}
+function crTone(ac,out,type,f,t,a,pk,hold,rel,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+a+hold+rel*.6);crEnv(g,t,a,pk,hold,rel);o.connect(g);g.connect(out);o.start(t);o.stop(t+a+hold+rel+.05);}
+// choir: detuned saws through "aah" formants, with vibrato
+function crChoir(ac,out,notes,t,swell,pk,hold,rel){const sum=ac.createGain();crEnv(sum,t,swell,pk,hold,rel);
+ const F=[[730,1,9],[1090,.55,10],[2440,.28,12]],fl=F.map(([f,gn,q])=>{const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=q;const g=ac.createGain();g.gain.value=gn*3;b.connect(g);g.connect(sum);return b;});
+ sum.connect(out);const end=t+swell+hold+rel+.1,lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=5.3;lg.gain.value=9;lfo.connect(lg);lfo.start(t);lfo.stop(end);
+ for(const f of notes)for(const d of[-9,0,8]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=d;lg.connect(o.detune);const g=ac.createGain();g.gain.value=.1/notes.length;o.connect(g);fl.forEach(b=>g.connect(b));o.start(t);o.stop(end);}}
+function crBell(ac,out,f,t,pk,len){crTone(ac,out,'sine',f,t,.005,pk,0,len);crTone(ac,out,'sine',f*2.76,t,.005,pk*.35,0,len*.5);crTone(ac,out,'sine',f*5.4,t,.005,pk*.15,0,len*.25);}
+const CR_CHORD={rare:[220,277.2,329.6],epic:[233.1,293.7,349.2,466.2],legend:[246.9,311.1,370,493.9,622.3]};
+function crSndX(ac,kind,r,D,t0){const B=crBus(ac),out=B.inp,verb=B.verb,t=t0;
+ if(kind==='charge'){const lv={rare:1,epic:1.25,legend:1.5}[r]||1,ch=CR_CHORD[r]||CR_CHORD.rare;
+  // 1. riser drone: 3 detuned saws sweeping up two octaves, filter opening
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=7;lp.frequency.setValueAtTime(180,t);lp.frequency.exponentialRampToValueAtTime(6500,t+D);
+  const dg=ac.createGain();dg.gain.setValueAtTime(.0001,t);dg.gain.exponentialRampToValueAtTime(.06*lv,t+D-.02);dg.gain.linearRampToValueAtTime(0,t+D+.03);lp.connect(dg);dg.connect(out);
+  for(const d of[-14,0,13]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(ch[0]/4,t);o.frequency.exponentialRampToValueAtTime(ch[0],t+D);o.detune.value=d;o.connect(lp);o.start(t);o.stop(t+D+.06);}
+  // 2. spin whoosh: follows the crate's actual spin speed (1 + k*14 rad/s), 4 faces per turn
+  const N=Math.ceil(D*200),fc=new Float32Array(N),gc=new Float32Array(N);let ph=0;
+  for(let i=0;i<N;i++){const tt=i/200,k=Math.min(1,Math.max(0,(tt-.45)/(D-.45)));ph+=(1+k*14)/200;const w=Math.pow(Math.abs(Math.sin(ph*2)),2);fc[i]=400+w*(1200+k*4200);gc[i]=(.02+.13*k)*w*lv+.003;}
+  const nz=crNz(ac,D+.1),bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=2.2;bp.frequency.setValueCurveAtTime(fc,t,D);const wg=ac.createGain();wg.gain.setValueCurveAtTime(gc,t,D);nz.connect(bp);bp.connect(wg);wg.connect(out);nz.start(t);nz.stop(t+D+.05);
+  // 3. heartbeat thumps speeding up like the crate's pulse
+  for(let tt=.4;tt<D-.05;){const k=Math.min(1,Math.max(0,(tt-.45)/(D-.45)));crTone(ac,out,'sine',95,t+tt,.004,.08+.2*k,0,.2,38);tt+=.5-.4*k;}
+  // 4. rising sparkle pings
+  const pent=[1,1.125,1.25,1.5,1.667];let n=0;for(let tt=.2;tt<D-.05;n++){const k=tt/D;crTone(ac,verb,'triangle',ch[0]*2*pent[n%5]*Math.pow(2,Math.floor(n/5)*.5+k),t+tt,.003,.025+.03*k,0,.18);tt+=.24-.18*k;}
+  // 5. heavenly voices: rare = crystal pad, epic = choir, legend = big choir + organ sub + timpani roll
+  if(r==='rare'){for(const f of ch)crTone(ac,verb,'sine',f*4,t+.3,D-.3,.035,0,.05);}
+  else{crChoir(ac,verb,ch,t+.25,D-.27,r==='legend'?.3:.22,0,.06);
+   if(r==='legend'){crChoir(ac,verb,ch.map(f=>f*2),t+D*.55,D*.45-.02,.16,0,.05);crTone(ac,out,'sine',ch[0]/4,t+.2,D-.2,.22,0,.05);
+    for(let tt=D*.45;tt<D-.04;tt+=.055){const nb=crNz(ac,.12),lf=ac.createBiquadFilter(),g=ac.createGain();lf.type='lowpass';lf.frequency.value=260;crEnv(g,t+tt,.004,.06+.3*(tt/D-.45),0,.1);nb.connect(lf);lf.connect(g);g.connect(out);nb.start(t+tt);nb.stop(t+tt+.13);}}}
+ }
+ else if(kind==='tier'){// colour level-up: bright chord stab + sub hit + bell
+  const up=r==='legend'?1.5:1.26,ch=(CR_CHORD[r]||CR_CHORD.rare).map(f=>f*up);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(5000,t);lp.frequency.exponentialRampToValueAtTime(600,t+.5);lp.connect(verb);
+  for(const f of ch)crTone(ac,lp,'sawtooth',f,t,.01,.05,0,.55);crTone(ac,out,'sine',70,t,.005,.35,0,.35,35);crBell(ac,verb,ch[ch.length-1]*2,t,.07,1.2);
+ }
+ else if(kind==='boom'){const L=r==='legend',E=r==='epic',ch=CR_CHORD[r]||CR_CHORD.rare;
+  // blast: noise sweep + crack + sub drop
+  const nz=crNz(ac,2),lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(5000,t);lp.frequency.exponentialRampToValueAtTime(160,t+1.6);crEnv(g,t,.005,.7,.02,1.6);nz.connect(lp);lp.connect(g);g.connect(out);nz.start(t);nz.stop(t+2);
+  const ck=crNz(ac,.2),hp=ac.createBiquadFilter(),cg=ac.createGain();hp.type='highpass';hp.frequency.value=2500;crEnv(cg,t,.002,.45,0,.14);ck.connect(hp);hp.connect(cg);cg.connect(verb);ck.start(t);ck.stop(t+.2);
+  crTone(ac,out,'sine',110,t,.004,1.2,.08,1.3,26);
+  // the heavenly "AAAH": major chord, louder and longer for higher rarity
+  const chord=ch.concat(ch.map(f=>f*2));crChoir(ac,verb,L?chord:E?ch.concat([ch[0]*2]):ch,t+.02,.08,L?.75:E?.55:.4,L?1.3:.7,L?2.6:1.8);
+  for(const f of(L?chord:ch))crTone(ac,verb,'sine',f*2,t+.02,.05,.04,L?1:.5,1.6);
+  // bell cascade + coin shimmer
+  const arp=[1,1.25,1.5,2,2.5,3,4,5];arp.slice(0,L?8:E?6:5).forEach((m,i)=>crBell(ac,verb,ch[0]*2*m,t+.12+i*.075,.06,1.6));
+  for(let i=0;i<(L?40:22);i++)crTone(ac,verb,'sine',2400+Math.random()*3600,t+.2+Math.random()*(L?2.2:1.4),.002,.02,0,.12);
+  if(L){// thunder roll
+   const th=crNz(ac,3.5),tl=ac.createBiquadFilter(),tg=ac.createGain();tl.type='lowpass';tl.frequency.value=140;tg.gain.setValueAtTime(.0001,t);tg.gain.exponentialRampToValueAtTime(.9,t+.25);tg.gain.exponentialRampToValueAtTime(.0001,t+3.4);th.connect(tl);tl.connect(tg);tg.connect(out);th.start(t);th.stop(t+3.5);}
+ }
+ else if(kind==='pop'){// small crate: wooden knock + quick zing (uncommon goes higher)
+  const u=r==='uncommon',nz=crNz(ac,.15),bp=ac.createBiquadFilter(),g=ac.createGain();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=4;crEnv(g,t,.003,.5,0,.12);nz.connect(bp);bp.connect(g);g.connect(out);nz.start(t);nz.stop(t+.15);
+  crTone(ac,out,'sine',200,t,.003,.4,0,.18,80);crTone(ac,verb,'triangle',u?700:500,t+.05,.02,.05,.1,.2,u?2100:1300);
+ }
+ else{// pop2: lid flies off, chime (common = coins, uncommon = green sparkle chord)
+  const u=r==='uncommon',nz=crNz(ac,.35),lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=3800;crEnv(g,t,.003,.3,0,.3);nz.connect(lp);lp.connect(g);g.connect(out);nz.start(t);nz.stop(t+.35);
+  (u?[784,988,1175,1568,1976]:[1319,1976,2637]).forEach((f,i)=>crBell(ac,verb,f,t+i*.06,u?.06:.05,u?1:.6));
+ }}
+function crSnd(kind){if(!AC||S.muted)return;try{crSndX(AC,kind,CX.loot&&CX.loot.r,CX.D,AC.currentTime+.01);}catch(e){}}
 
 /* ================= STADIUM (GP) ================= */
 function adTex(text,bg,fg){const c=canvasEl(512,96),g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,96);g.fillStyle=fg;g.font='900 54px "Russo One",Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,52);const t=texFrom(c);t.wrapS=THREE.RepeatWrapping;return t;}
