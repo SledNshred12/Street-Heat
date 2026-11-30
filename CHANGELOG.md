@@ -4,6 +4,11 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.20.0 (2026-11-30)
+- Online spectate: in party Race/Elimination, finishing or being eliminated sets R.meDone (race keeps simulating, own car hidden) and starts specBegin(); Derby does the same when wrecked. #specBar cycles remote humans still going (specLeft), camera/HUD follow R.specC.
+- When no humans are left, specEnd shows results to everyone and netBackCount auto-returns to the lobby after 10 s.
+- netRecv applies the remote finished flag (4) and hides finished+out cars (8); a member whose presence drops racing mid-race counts as left. Host bots no longer freeze when the host finishes.
+
 ## v1.19.0 (2026-11-29)
 - 5 real race circuits in the Tracks tab after the regular tracks (always unlocked, REAL CIRCUIT tag): Nordschleife (20.7 km, 1 lap), Spa-Francorchamps, Monza, Suzuka (1 lap), Laguna Seca (2 laps). Events c_nord/c_spa/c_monza/c_suzuka/c_laguna with `circuit` key, pushed to EVENTS after TRACKS (not in cups/unlock chain)
 - Layouts from OpenStreetMap (ODbL, via WebSim de-20832 and opentrackdata, direction/start fixed against f1-circuits), elevation + terrain grid from AWS Terrain Tiles; baked into CIRC_DATA (~87 KB varint strings)
