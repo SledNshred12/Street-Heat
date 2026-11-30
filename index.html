@@ -492,7 +492,8 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 #loading{position:fixed;inset:0;background:#07090d;display:none;z-index:50;overflow:hidden;opacity:1;transition:opacity .45s}
 #loading.on{display:block}#loading.out{opacity:0;pointer-events:none}
 #ldPic{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity .6s;animation:ldZoom 7s ease-out forwards}
-#ldPic.on{opacity:1}#ldBg{position:absolute;inset:0;opacity:.55}
+#ldPic.on{opacity:1}#ldBg{position:absolute;inset:0;opacity:.55;transition:opacity .5s}
+#loading.live{background:transparent}#loading.live #ldBg{opacity:0}body.ldLive #hud,body.ldLive #ctl{visibility:hidden!important}
 @keyframes ldZoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 #ldShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.82) 0%,rgba(5,7,11,.15) 34%,rgba(5,7,11,0) 55%,rgba(5,7,11,.88) 100%),linear-gradient(90deg,rgba(5,7,11,.55),rgba(5,7,11,0) 45%)}
 #ldTop{position:absolute;left:max(22px,env(safe-area-inset-left));top:16px;right:150px}
@@ -720,10 +721,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.18.1';
+const VERSION='1.18.2';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.18.2','Nov 29, 2026',['Loading screens now show the real track behind the name, with a slow camera move (works on every phone)']],
  ['1.18.1','Nov 30, 2026',['Earth races: race walls now block every side street, so the only way through is the race route','Orange arrows on the road show which way to go']],
  ['1.18.0','Nov 29, 2026',['New game mode: EARTH. Drive real places rebuilt from map data','First stop: Buckley, Washington. A 1 mile square around Hwy 410 & Main St with the real streets and buildings','Free roam the town and grab coins, or race the Main Street Loop and the Highway 410 Run','The HUD shows the real name of the street you are on, and Mt. Rainier is on the horizon']],
  ['1.17.1','Nov 29, 2026',['Fixed the track picture not showing on the loading screen on iPhone']],
@@ -2758,23 +2760,22 @@ function ldMapSvg(pts){if(!pts||pts.length<3)return '';let x0=1e9,x1=-1e9,z0=1e9
  const s0=[(P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2];
  return `<path d="${d}Z" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="7" stroke-linejoin="round"/><path d="${d}Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="${s0[0].toFixed(1)}" cy="${s0[1].toFixed(1)}" r="4.2" fill="#ff5a1f" stroke="#fff" stroke-width="1.6"/>`;}
 function ldTip(){const t=$('#ldTip');t.style.opacity=0;setTimeout(()=>{t.textContent=LD_TIPS[LD.tipI++%LD_TIPS.length];t.style.opacity=1;},LD.iv?260:0);}
-function ldShow(o){const L=$('#loading');clearInterval(LD.iv);LD.iv=0;L.classList.remove('out');
+function ldShow(o){const L=$('#loading');clearInterval(LD.iv);clearTimeout(LD.tm);clearTimeout(LD.tm2);ldLiveOff();LD.iv=0;L.classList.remove('out');
  $('#ldKind').textContent=o.kind||'';$('#ldName').textContent=o.name||'';$('#ldSub').textContent=o.sub||'';$('#ldMap').innerHTML=ldMapSvg(o.pts);
  $('#ldBg').style.background=o.bg||'linear-gradient(135deg,#1b2130,#07090d)';
  const pic=$('#ldPic');pic.style.backgroundImage='';pic.classList.remove('on');
  const bar=$('#ldBar i');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition=`width ${LD.min/1000}s cubic-bezier(.3,.6,.4,1)`;bar.style.width='100%';
  ldTip();LD.iv=setInterval(ldTip,2700);LD.t0=performance.now();LD.until=1e15;L.classList.add('on');}
-function ldSnap(key){if(!key||!R.sc||!R.me)return;let rt=null;try{const c=R.me,f={x:Math.sin(c.h),z:Math.cos(c.h)},sx=Math.cos(c.h),sz=-Math.sin(c.h);
- const W=960,H=Math.max(300,Math.min(720,Math.round(W*(innerHeight/innerWidth||.5625))));
- const cam=new THREE.PerspectiveCamera(52,W/H,2,1600);cam.position.set(c.x-f.x*17+sx*7,c.y+7.5,c.z-f.z*17+sz*7);cam.lookAt(c.x+f.x*26,c.y+1,c.z+f.z*26);
- const r=renderer;rt=new THREE.WebGLRenderTarget(W,H);rt.texture.encoding=r.outputEncoding;const pr=r.getRenderTarget();r.setRenderTarget(rt);r.clear();r.render(R.sc,cam);
- const px=new Uint8Array(W*H*4);r.readRenderTargetPixels(rt,0,0,W,H,px);r.setRenderTarget(pr);
- const cv=canvasEl(W,H),g=cv.getContext('2d'),im=g.createImageData(W,H);for(let y=0;y<H;y++)im.data.set(px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);g.putImageData(im,0,0);
- const u=cv.toDataURL('image/jpeg',.85);const pic=$('#ldPic');pic.style.animation='none';void pic.offsetWidth;pic.style.animation='';pic.style.backgroundImage=`url(${u})`;pic.classList.add('on');}catch(e){console.warn('ld snap',e);}finally{if(rt)rt.dispose();}}
-function ldDone(key){const L=$('#loading');if(key==null){clearInterval(LD.iv);LD.until=0;L.classList.remove('on');return;}{const f0=R.fr||0,t0=performance.now(),go=()=>{if((R.fr||0)>=f0+4||performance.now()-t0>700)ldSnap(key);else requestAnimationFrame(go);};requestAnimationFrame(go);}
+function ldLiveCam(){if(!R.me)return null;const c=R.me,f={x:Math.sin(c.h),z:Math.cos(c.h)},sx=Math.cos(c.h),sz=-Math.sin(c.h);
+ const cam=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,1,1800);return{cam,c:{x:c.x,y:c.y,z:c.z},f,s:{x:sx,z:sz},t0:performance.now()};}
+function ldCamTick(){const L=LD.live;if(!L)return;const k=Math.min(1,(performance.now()-L.t0)/4000),e=1-Math.pow(1-k,2),{c,f,s,cam}=L;
+ const back=19-e*5,side=8-e*4,up=8.5-e*2.5;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+ cam.position.set(c.x-f.x*back+s.x*side,c.y+up,c.z-f.z*back+s.z*side);cam.lookAt(c.x+f.x*26,c.y+1,c.z+f.z*26);}
+function ldLiveOff(){LD.live=null;document.body.classList.remove('ldLive');$('#loading').classList.remove('live');}
+function ldDone(key){const L=$('#loading');if(key==null){clearInterval(LD.iv);LD.until=0;L.classList.remove('on');ldLiveOff();return;}try{if(R.sc&&R.me){LD.live=ldLiveCam();ldCamTick();document.body.classList.add('ldLive');L.classList.add('live');}}catch(e){console.warn('ld live',e);ldLiveOff();}
  const fx=[R.night?'Night':'',R.rain?'Rain':''].filter(Boolean);if(fx.length){const sb=$('#ldSub');sb.textContent=[sb.textContent,...fx].filter(Boolean).join(' · ');}
  const wait=Math.max(900,LD.min-(performance.now()-LD.t0));LD.until=performance.now()+wait+400;
- setTimeout(()=>{L.classList.add('out');setTimeout(()=>{clearInterval(LD.iv);L.classList.remove('on','out');},460);},wait);}
+ LD.tm=setTimeout(()=>{L.classList.add('out');LD.tm2=setTimeout(()=>{clearInterval(LD.iv);L.classList.remove('on','out');ldLiveOff();},460);},wait);}
 function ldRun(o,fn){ldShow(o);setTimeout(()=>{let ok=false;try{fn();ok=true;}finally{ldDone(ok?o.key:null);}},60);}
 function ldRaceInfo(ev,opts){opts=opts||{};
  const kind=opts.tour?(opts.cup?opts.cup.name+' · Round '+(opts.tour.round+1):'Cup race'):opts.ghost?'Ghost race':'Race';
@@ -6332,7 +6333,7 @@ function netOpenSet(){const s=Object.assign({},NET.party.settings),m=$('#netSet'
  $('#nsOk').onclick=()=>{m.classList.remove('on');m.onclick=null;netSettings(s);};}
 function loop(now){requestAnimationFrame(loop);musicTick();if(mode!=='race'&&$('#netTags').innerHTML)$('#netTags').innerHTML='';const dt=Math.min(.05,(now-last)/1000);last=now;
  if((mode==='replay'||mode==='titleReplay')&&R.sc&&R.replay){updateReplay(dt);renderer.render(R.sc,R.cam);}
- else if(mode==='race'&&R.sc){if(!R.paused&&R.state!=='done')(R.free?updateFree:updateRace)(dt);else if(R.state==='done'){updSmoke(dt);updDebris(dt);}else if(R.paused&&R.opts&&R.opts.net)(R.free?updateFree:updateRace)(dt);renderer.render(R.sc,R.cam);R.fr=(R.fr||0)+1;try{stTick(dt);}catch(e){}netTick();netNameTags();mmRotate();}
+ else if(mode==='race'&&R.sc){if(!R.paused&&R.state!=='done')(R.free?updateFree:updateRace)(dt);else if(R.state==='done'){updSmoke(dt);updDebris(dt);}else if(R.paused&&R.opts&&R.opts.net)(R.free?updateFree:updateRace)(dt);if(LD.live)ldCamTick();renderer.render(R.sc,(LD.live&&LD.live.cam)||R.cam);R.fr=(R.fr||0)+1;try{stTick(dt);}catch(e){}netTick();netNameTags();mmRotate();}
  else if(mode==='lobby'&&LB.sc){lobbyFrame();}
  else if(mode==='title'){/* static title art (SVG) */}
  else{spin+=spinV;spinV*=.92;if(Math.abs(spinV)<.0005)spin+=dt*.35;turntable.rotation.y=spin;if(gCar){const nt=mode==='garage'&&tab==='nitro';fxTick(gCar,dt,{spd:nt?20:0,boost:nt});if(preview&&preview.trail&&preview.trail!=='none')fxRevealExtras(gCar,{type:'trail',id:preview.trail},dt,gCar.userData.fxs||(gCar.userData.fxs={}));}ringG.material.color.setHSL(.04,1,.5+Math.sin(now/600)*.06);renderer.render(gScene,gCam);}

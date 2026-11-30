@@ -4,6 +4,10 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.18.2 (2026-11-29)
+- Loading screen picture is now a LIVE render instead of a snapshot: once the track is built the main loop renders R.sc with LD.live.cam (slow 4s dolly, ldCamTick) behind a transparent #loading.live, and body.ldLive hides #hud/#ctl. The v1.17.1 render-target snapshot still showed nothing on iPhone.
+- ldShow clears pending hide timers (LD.tm/LD.tm2)
+
 ## v1.18.1 (2026-11-30)
 - Earth races: race walls (red/white barriers + cones) auto-placed where every side street leaves the route (T.bars, solid via W.collide), so the route is the only way through; invisible corridor tightened (wallX 30 -> 6.5)
 - Orange guide arrows painted down the race route
