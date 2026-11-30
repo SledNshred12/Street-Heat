@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.19.0 (2026-11-29)
+- 5 real race circuits in the Tracks tab after the regular tracks (always unlocked, REAL CIRCUIT tag): Nordschleife (20.7 km, 1 lap), Spa-Francorchamps, Monza, Suzuka (1 lap), Laguna Seca (2 laps). Events c_nord/c_spa/c_monza/c_suzuka/c_laguna with `circuit` key, pushed to EVENTS after TRACKS (not in cups/unlock chain)
+- Layouts from OpenStreetMap (ODbL, via WebSim de-20832 and opentrackdata, direction/start fixed against f1-circuits), elevation + terrain grid from AWS Terrain Tiles; baked into CIRC_DATA (~87 KB varint strings)
+- `N` is now `let`: buildRaceScene sets it per circuit (~4.5 m spacing, Nordschleife 4599 points) and dispatches buildCircuitRace (real terrain tiles, tree-line walls + instanced trees, armco, corner curbs/gravel, real corner name boards with sponsor names removed, pit building, start gantry, Suzuka crossover bridge)
+- AI on circuits uses circAiSpeed (curvature grip limit + braking distance) and the earth unstuck reset; circuits are always daytime
+
 ## v1.18.2 (2026-11-29)
 - Loading screen picture is now a LIVE render instead of a snapshot: once the track is built the main loop renders R.sc with LD.live.cam (slow 4s dolly, ldCamTick) behind a transparent #loading.live, and body.ldLive hides #hud/#ctl. The v1.17.1 render-target snapshot still showed nothing on iPhone.
 - ldShow clears pending hide timers (LD.tm/LD.tm2)
