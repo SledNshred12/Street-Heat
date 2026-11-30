@@ -725,10 +725,11 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.20.0';
+const VERSION='1.20.1';
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.20.1','Nov 30, 2026',['Real circuits: the pit building no longer sticks out onto the track at the Nordschleife start']],
  ['1.20.0','Nov 30, 2026',['Online: after you finish, get knocked out or wrecked, you now spectate friends who are still going (tap the arrows to switch)','Online: the whole party sees results at the same time and heads back to the lobby together','Online: bots keep racing when the host finishes first']],
  ['1.19.0','Nov 29, 2026',['5 REAL race circuits in the Tracks tab: the Nordschleife, Spa-Francorchamps, Monza, Suzuka and Laguna Seca','Real track layouts and real hills: Eau Rouge, the Corkscrew drop, the Karussell and the Suzuka bridge','Corner name signs, guardrails, curbs, gravel traps and forests','Every circuit has its own leaderboard and #1 ghost']],
  ['1.18.2','Nov 29, 2026',['Loading screens now show the real track behind the name, with a slow camera move (works on every phone)']],
@@ -1163,7 +1164,8 @@ function buildCircuitRace(ev){const C=circDec(ev.circuit),th=CIRC_TH[ev.theme];
   for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.6,7,.6),new THREE.MeshStandardMaterial({color:0x22252d}));p.position.set(s*(T.hw+2.5),3.5,0);gan.add(p);}
   const bm=new THREE.MeshBasicMaterial({map:bannerTex()});const ban=new THREE.Mesh(new THREE.BoxGeometry((T.hw+2.5)*2+.6,1.6,.4),[darkMat,darkMat,darkMat,darkMat,bm,bm]);ban.position.y=7;gan.add(ban);sc.add(gan);
   const pt=circPitTex(),pm=new THREE.MeshStandardMaterial({map:pt,roughness:.7}),rm=new THREE.MeshStandardMaterial({color:0x8c939c,roughness:.7});
-  for(let i=L-14;i<L+40;i+=9){const k=(i+N)%N,p=T.pts[k],n=T.nor[k],t=T.tan[k],o=-(T.hw+T.wallX+9),len=T.pts[k].distanceTo(T.pts[(k+9)%N])+.3;
+  let bs=L-14,bc=1e9;for(let s0=L-90;s0<=L+10;s0+=2){let cv=0;for(let j=s0;j<s0+54;j+=3){const a=T.tan[(j+N)%N],b=T.tan[(j+3+N)%N];cv+=Math.abs(a.x*b.z-a.z*b.x);}if(cv<bc){bc=cv;bs=s0;}}
+  for(let i=bs;i<bs+54;i+=9){const k=(i+N)%N,p=T.pts[k],n=T.nor[k],t=T.tan[k],o=-(T.hw+T.wallX+11),len=T.pts[k].distanceTo(T.pts[(k+9)%N])+.3;if([[o-6,0],[o+6,0],[o-6,len],[o+6,len],[o+6,len/2]].some(([a,b])=>{const r=W.near(p.x+n.x*a+t.x*b,p.z+n.z*a+t.z*b);return r&&r.d<T.hw+T.wallX+2.5;}))continue;
    const g=new THREE.Group();g.position.set(p.x+n.x*o+t.x*len/2,p.y-.3,p.z+n.z*o+t.z*len/2);g.rotation.y=Math.atan2(t.x,t.z);
    const box=new THREE.Mesh(new THREE.BoxGeometry(12,8,len),rm);box.position.y=4;g.add(box);
    const face=new THREE.Mesh(new THREE.PlaneGeometry(len,8),pm);face.position.set(6.01,4,0);face.rotation.y=Math.PI/2;g.add(face);
