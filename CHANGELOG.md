@@ -4,6 +4,11 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.18.1 (2026-11-30)
+- Earth races: race walls (red/white barriers + cones) auto-placed where every side street leaves the route (T.bars, solid via W.collide), so the route is the only way through; invisible corridor tightened (wallX 30 -> 6.5)
+- Orange guide arrows painted down the race route
+- Player is put back on the route if wedged off-route for 2.2 s with gas held
+
 ## v1.18.0 (2026-11-29)
 - New EARTH game mode (MODES 'earth' -> earthPick tab): real places built from Overture Maps / OpenStreetMap data, baked into EARTH_DATA (~43 KB varint strings)
 - Buckley, WA: 1 mile square centered on Hwy 410 & Main St; 1,671 building footprints with real heights, 397 named streets, streams/ponds, parks/lots; pitched roofs on houses, brick storefronts with awnings and generic signs on downtown Main St (no real business names), trees, street lights, road-closed barriers at the edge, Mt. Rainier in its real direction
