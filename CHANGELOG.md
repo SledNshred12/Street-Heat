@@ -4,6 +4,13 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.18.0 (2026-11-29)
+- New EARTH game mode (MODES 'earth' -> earthPick tab): real places built from Overture Maps / OpenStreetMap data, baked into EARTH_DATA (~43 KB varint strings)
+- Buckley, WA: 1 mile square centered on Hwy 410 & Main St; 1,671 building footprints with real heights, 397 named streets, streams/ponds, parks/lots; pitched roofs on houses, brick storefronts with awnings and generic signs on downtown Main St (no real business names), trees, street lights, road-closed barriers at the edge, Mt. Rainier in its real direction
+- Free roam (setupEarth): street-name HUD, map minimap, coins banked on quit; building footprint collisions
+- Two route races through real streets (EVENTS e_buck_main Main Street Loop, e_buck_410 Highway 410 Run, 2 laps): buildEarthRace + T.earth; AI gets short look-ahead, corner slowdown and an unstuck reset; race minimap shows the town
+- Wall textures snap to whole floors so windows are never cut off; brick/stucco colors baked into textures
+
 ## v1.17.1 (2026-11-29)
 - Loading screen picture now renders into a WebGLRenderTarget + readRenderTargetPixels (same as frPlacePic) instead of drawImage on the WebGL canvas, which came back blank on iPhone Safari
 
