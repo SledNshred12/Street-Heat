@@ -4,6 +4,10 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.22.0 (2026-11-30)
+- Mauler Monster Truck Pack (monsterpack): body monster (custom builder buildMonster, monsterWheel balloon tires with chevron lugs, solid axles, coilovers, hood blower, light bar, whip flag), paint volt, decal claw, wheel chomper, smoke mudspray, ENG monster, CK_THEME.monster (centre seat, round wheel, roll cage)
+- Fix: garage list filter used !it.custom, hiding every custom-built body (tank, bus, excav, ratrod, buggy, orbiter, sleigh); now only custom===1 (user uploads) is filtered
+
 ## v1.21.0 (2026-11-30)
 - Power-ups from golden crates (S.pu counts, loot type 'pu', always rollable): Speed Boost x2 and Slippery Road x2 (common), Slow Down and Double Earnings (uncommon), Double Crates (rare)
 - Race HUD #puTray buttons; Speed Boost = 3s at 1.32x top speed; Slippery Road drops 3 oil slicks that spin out bots; Slow Down slimes all opponents to half speed for 4.5s
