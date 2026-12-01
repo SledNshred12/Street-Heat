@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.21.0 (2026-11-30)
+- Power-ups from golden crates (S.pu counts, loot type 'pu', always rollable): Speed Boost x2 and Slippery Road x2 (common), Slow Down and Double Earnings (uncommon), Double Crates (rare)
+- Race HUD #puTray buttons; Speed Boost = 3s at 1.32x top speed; Slippery Road drops 3 oil slicks that spin out bots; Slow Down slimes all opponents to half speed for 4.5s
+- Double Earnings / Double Crates switch on at race start and are used up only when the race is finished
+- Offline races only (not online, ghost or cups); using one skips the leaderboard submit; bots never use them
+
 ## v1.20.2 (2026-11-30)
 - Android: PLAY SIDEWAYS button on the portrait #rotate screen (non-iOS only). Tries fullscreen + screen.orientation.lock('landscape'); if the phone stays portrait (auto-rotate off) it sets html.rot90, which turns body 90deg with CSS, and remembers localStorage sh_rot=1 so later loads open sideways
 - The ROT script (right after #rotate) remaps window.innerWidth/innerHeight, MouseEvent/Touch clientX/clientY and getBoundingClientRect while rotated, so all game code keeps landscape coordinates; vw/vh CSS rules get swapped overrides
