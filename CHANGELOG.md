@@ -4,6 +4,9 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.22.1 (2026-12-01)
+- Loading screen: once the track is built the live 3D view stays at least 2.8s (was 0.9s, which on phones meant a half-second flash because the build used up LD.min). Bar fills to 70% during build, then to 100% across the live view. The 2.8s countdown only starts after the live camera has actually rendered 3 frames (first frame can stall for seconds on iPhone while shaders compile); 8s fallback.
+
 ## v1.22.0 (2026-11-30)
 - Mauler Monster Truck Pack (monsterpack): body monster (custom builder buildMonster, monsterWheel balloon tires with chevron lugs, solid axles, coilovers, hood blower, light bar, whip flag), paint volt, decal claw, wheel chomper, smoke mudspray, ENG monster, CK_THEME.monster (centre seat, round wheel, roll cage)
 - Fix: garage list filter used !it.custom, hiding every custom-built body (tank, bus, excav, ratrod, buggy, orbiter, sleigh); now only custom===1 (user uploads) is filtered
