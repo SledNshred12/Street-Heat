@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.23.0 (2026-12-02)
+- Pit Bay: new pre-race screen (#prep, prepRace) between picking a race and the loading screen. Used by the event list, Tracks tab GO / ghost races and cup rounds; Race Again / Restart and online races skip it.
+- Slow cinematic camera shots of the car (9s each, fade to black between, letterbox + vignette): front 3/4, wheel detail, side profile, rear 3/4, nose, overhead, tailpipes, low sweep. Tap to change shot.
+- Buy upgrades in the Pit Bay: the camera cuts to that part (drivetrain, tire tread, ride height...) with sparks, flash and an INSTALLED stamp; engine revs, nitro flames, tires spin, suspension bounces.
+- Heat Rating (100-600) from total upgrade levels.
+
 ## v1.22.1 (2026-12-01)
 - Loading screen: once the track is built the live 3D view stays at least 2.8s (was 0.9s, which on phones meant a half-second flash because the build used up LD.min). Bar fills to 70% during build, then to 100% across the live view. The 2.8s countdown only starts after the live camera has actually rendered 3 frames (first frame can stall for seconds on iPhone while shaders compile); 8s fallback.
 
