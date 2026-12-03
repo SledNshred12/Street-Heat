@@ -4,6 +4,12 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.24.0 (2026-12-03)
+- Cops & Racers (racer role) much harder to escape: 3 cops at start, cop top speed = player x0.98-1.03, wider sight (80+10*heat m, same street 360m), radio (R.radioT) shares your position for 4+2*heat s, cops lead your position, rubber-band up to 1.3x when far. Heat level R.heat 1->3 every 40s: reinforcements every 16/12/9s up to 5/7/9 cops (spawn within 300m), roadblocks via frRoadblock at heat 2/3 (frRbHold/frRbTick now check R.wanted||R.heat). Bust when a cop is <9m and you're <10 speed, or 2 cops <12m and <15 speed. Survive 2:30, escape bonus 750. HUD shows HEAT stars.
+- Cops & Racers now uses the Free Ride city: setupCops always setCity(12); FW = shared world flag, FR = Free Ride rules only. C&R uses frWorldInit (peds, sky, fixed time of day from the night option) instead of frInit, and R.spots is nulled outside Free Ride. Any Free Ride map change now shows in C&R.
+- City name: const CITY_NAME='Los Ardientes' (next to VERSION). Full map title, HUD area label, mode menus, new welcome billboard (boardTex 6, BOARDS=7).
+- Los Ardientes International Airport on the north shore (apLayout/buildAirport/updAirport/apCollide): pad x -430..390, z -490..-722, runway z -680, taxiway z -630, gates x -262/-192/-122, terminal, tower, 3 hangars. Ardiente Air jets (lathe body, swept wings, podded engines): 2 cycle land -> gate -> board -> push back -> taxi -> take off, 2 parked. Jet bridges, stairs + boarding passengers, baggage train, jet blast, plane collisions, railing gaps at x -160/60, AIRPORT spot in Free Ride. Two north ships moved out of the airport.
+
 ## v1.23.0 (2026-12-02)
 - Pit Bay: new pre-race screen (#prep, prepRace) between picking a race and the loading screen. Used by the event list, Tracks tab GO / ghost races and cup rounds; Race Again / Restart and online races skip it.
 - Slow cinematic camera shots of the car (9s each, fade to black between, letterbox + vignette): front 3/4, wheel detail, side profile, rear 3/4, nose, overhead, tailpipes, low sweep. Tap to change shot.
