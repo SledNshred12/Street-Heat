@@ -4,6 +4,15 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.26.0 (2026-12-05)
+- Campaign missions 1-5 (missions.js: misSetupStory + MISSIONS table, routed from misSetup when mission!=='flight'). Missions are listed in order 1-6; each unlocks after the previous one is passed (campUnlocked).
+- 1 Wheelman (night): pick up Mari at the Night Market, lose 3 Vultures (170m for 5s, fail if boxed in), drive to the Hideout.
+- 2 Hot Delivery: swap into the gold Ember One at the junkyard, deliver to the docks under 50% impact damage, then lose the cops (setup).
+- 3 Armored Run: ram the Vulture Secure truck on the freeway (150 armor) before it reaches x=390; slow-motion explosion, grab the ledger case.
+- 4 Clean Getaway (night): APB, use the Free Ride car wash cutscene (frWashStart) to repaint, then sneak to the Hideout (suspicion meter near cops, roadblocks).
+- 5 Rail Rush: beat the express monorail to the station.
+- Mission fail reasons shown on the results screen; music level per mission stage (M.mlvl).
+
 ## v1.25.0 (2026-12-05)
 - Campaign mode (MODES 'campaign' -> evTab 'campPick', campRender, CAMPAIGN list). Story: Seven (car #7) drives for Mari Vega's Ember Crew vs the Vultures and Captain Draven. Missions 1-5 listed as Coming soon.
 - Mission 6 Last Flight Out (startMission -> startModeNow('cops',{role:'racer',mission})): misSetup at end of setupCops, finishCops -> misEnd. Start south side, heat 2, 2:00 to reach the airport (orange route on minimap + beam). Ember Cargo plane (cgBuild: high wing, 4 turboprops, T-tail, rear ramp + upper door) rolls west on the runway at 26 m/s once you're on the airport pad or time is up; lifts off at x=-300. Ramp/hold drivable via R.groundFn wrapper (cgGround), cops shoved off the ramp (cgCollide). Aboard: car reparented into the hold, hold camera then runway camera, letterbox, MISSION PASSED 2500 first / 600 replay (S.camp.done). Fail: busted or missed the flight. Crew radio box (misRadio). Airport airliners stay parked during the mission.

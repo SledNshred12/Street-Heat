@@ -825,11 +825,12 @@ const ROT=(()=>{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.25.0';
+const VERSION='1.26.0';
 const CITY_NAME='Los Ardientes'; // the Free Ride / Cops & Racers city
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.26.0','Dec 5, 2026',['Campaign missions 1 to 5 are here: Wheelman, Hot Delivery, Armored Run, Clean Getaway and Rail Rush','Missions now play in order. Pass one to unlock the next','Armored Run: ram the Vultures\' armored truck on the freeway until it blows up in slow motion','Clean Getaway: repaint your car at Suds Car Wash and sneak past the cops']],
  ['1.25.0','Dec 5, 2026',['New Campaign mode: story missions in '+CITY_NAME+' with Mari Vega\'s Ember Crew','Mission 6, Last Flight Out: the whole city is after you. Reach the airport, chase the cargo plane down the runway and drive up its ramp before it takes off','Crew radio chatter, an orange route on your map and a beam over the plane show you where to go','More missions coming soon']],
  ['1.24.0','Dec 3, 2026',['Cops & Racers is way harder to escape: 3 cops from the start and they are as fast as you','Cops radio your position to each other and cut you off instead of following','Heat rises every 40 seconds: more cops, faster reinforcements and roadblocks ahead','Two cops boxing you in can bust you even while you are still rolling','Survive 2:30 to escape, escape bonus raised to 750','Cops & Racers now uses the full Free Ride city, so every new Free Ride place shows up there too','The city has a name: Los Ardientes. Look for the welcome billboards','New Los Ardientes International Airport on the north shore: drive the runway, dodge jets landing and taking off, watch out for jet blast, and see planes boarding at the gates']],
  ['1.23.0','Dec 2, 2026',['New Pit Bay before every race: upgrade your car right before you race','Cinematic camera shots of your car while you tune: wheel close-ups, side passes, overhead and more (tap to switch)','Each upgrade gets its own shot and install effect: engine revs, nitro flames, tires spin, suspension bounces','New Heat Rating shows how built-up your car is']],
@@ -5624,19 +5625,20 @@ function finishCops(win){if(R.mis){misEnd(win);return;}
 // Seven (you, car #7) drives for Mari Vega's Ember Crew. Torque is the crew's mechanic.
 const CAMP_CAST={MARI:{col:'#ff6a2a',ini:'M',name:'MARI'},TORQUE:{col:'#3fa9ff',ini:'T',name:'TORQUE'},RADIO:{col:'#ff3b3b',ini:'',name:'POLICE RADIO'}};
 const CAMPAIGN=[
- {id:'wheel',n:1,name:'Wheelman',sub:'Pick up Mari · outrun the Vultures',story:'Mari Vega needs a driver. Grab her at the Night Market and lose the Vultures crew before they box you in.',soon:1},
- {id:'hot',n:2,name:'Hot Delivery',sub:'Deliver a prototype · keep it clean',story:'The Vultures stole Torque\'s prototype. Steal it back and get it to the docks with less than half damage.',soon:1},
- {id:'armor',n:3,name:'Armored Run',sub:'Ram a truck off the freeway',story:'The Vultures move their cash in an armored truck. Catch it on the freeway and wreck it before it reaches their hideout.',soon:1},
- {id:'wash',n:4,name:'Clean Getaway',sub:'Hide in the car wash',story:'Every cruiser knows your paint job. Get to the car wash, change your look and slip through the roadblocks.',soon:1},
- {id:'rail',n:5,name:'Rail Rush',sub:'Race the monorail',story:'An informant is on the monorail. Beat the train to the last station before he gets off.',soon:1},
+ {id:'wheel',n:1,name:'Wheelman',sub:'Pick up Mari · outrun the Vultures',story:'Mari Vega needs a driver. Grab her at the Night Market and lose the Vultures crew before they box you in.'},
+ {id:'hot',n:2,name:'Hot Delivery',sub:'Deliver a prototype · keep it clean',story:'The Vultures stole Torque\'s prototype. Steal it back and get it to the docks with less than half damage.'},
+ {id:'armor',n:3,name:'Armored Run',sub:'Ram a truck off the freeway',story:'The Vultures move their cash in an armored truck. Catch it on the freeway and wreck it before it reaches their hideout.'},
+ {id:'wash',n:4,name:'Clean Getaway',sub:'Hide in the car wash',story:'Every cruiser knows your paint job. Get to the car wash, change your look and slip through the roadblocks.'},
+ {id:'rail',n:5,name:'Rail Rush',sub:'Race the monorail',story:'An informant is on the monorail. Beat the train to the last station before he gets off.'},
  {id:'flight',n:6,name:'Last Flight Out',sub:'Escape by cargo plane',story:'The whole city is after you. Mari\'s cargo plane is on the runway with the ramp down. Reach the airport, chase it down the runway and drive straight into the back before it takes off.'},
 ];
 const MIS_IC='<svg class="ic" viewBox="0 0 24 24"><path d="M4 21V4h11l-1.5 3.5L15 11H4"/><circle cx="18" cy="17" r="3.5"/><path d="M18 15.5V17l1 1"/></svg>';
+function campUnlocked(m,done){const k=CAMPAIGN.indexOf(m);return k<=0||done[m.id]||done[CAMPAIGN[k-1].id];}
 function campRender(){const play='<svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15l12.5-7.5z"/></svg>',done=(S.camp&&S.camp.done)||{};
- $('#evs').innerHTML=CAMPAIGN.slice().sort((a,b)=>(a.soon?1:0)-(b.soon?1:0)).map(m=>`<button class="ev cup" data-mis="${m.id}" style="background:${m.soon?'linear-gradient(135deg,#3a2a22,#14161c)':'linear-gradient(135deg,#ff6a2a,#5a1a6e)'}"><span class="troph" style="font-family:'Russo One',Inter,Arial;font-size:20px">${m.n}</span><b>${m.name}</b><small>${m.sub}</small><div class="rounds">${m.story}</div><div class="status">${done[m.id]?'<svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg> PASSED · PLAY AGAIN':'START '+play}</div>${m.soon?`<div class="lock"><span><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>Coming soon</div>`:''}</button>`).join('')+
+ $('#evs').innerHTML=CAMPAIGN.map((m,k)=>{const lk=!campUnlocked(m,done);return `<button class="ev cup" data-mis="${m.id}" style="background:${lk?'linear-gradient(135deg,#3a2a22,#14161c)':'linear-gradient(135deg,#ff6a2a,#5a1a6e)'}"><span class="troph" style="font-family:'Russo One',Inter,Arial;font-size:20px">${m.n}</span><b>${m.name}</b><small>${m.sub}</small><div class="rounds">${m.story}</div><div class="status">${done[m.id]?'<svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg> PASSED · PLAY AGAIN':'START '+play}</div>${lk?`<div class="lock"><span><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>Pass Mission ${CAMPAIGN[k-1].n} first</div>`:''}</button>`;}).join('')+
   `<button class="ev" data-back="modes" style="background:#1b2130"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> BACK</b><small>All modes</small></button>`;}
-function startMission(id){const m=CAMPAIGN.find(x=>x.id===id);if(!m||m.soon)return;$('#evModal').classList.remove('on');
- ldRun({kind:'Campaign · Mission '+m.n,name:m.name,sub:m.story,key:'mis_'+id,bg:'linear-gradient(135deg,#5a1a6e,#120a10)'},()=>startModeNow('cops',{role:'racer',night:false,rain:false,mission:id}));}
+function startMission(id){const m=CAMPAIGN.find(x=>x.id===id);if(!m||!campUnlocked(m,(S.camp&&S.camp.done)||{}))return;$('#evModal').classList.remove('on');
+ ldRun({kind:'Campaign · Mission '+m.n,name:m.name,sub:m.story,key:'mis_'+id,bg:'linear-gradient(135deg,#5a1a6e,#120a10)'},()=>startModeNow('cops',{role:'racer',night:!!(MISSIONS[id]&&MISSIONS[id].night),rain:false,mission:id}));}
 
 /* ---------- radio chatter box ---------- */
 function misRadio(who,txt,dur){let d=document.getElementById('misRadio');
@@ -5719,7 +5721,7 @@ function cgBuild(sc){const {Y,R:RF,FLOOR,HINGE,RAMP}=CG,g=new THREE.Group(),body
  return{g,body,rp,ud,props,gear,strobe,dAng,openAng:-Math.asin((FLOOR-.06)/RAMP),closeAng:Math.atan2(openY(HINGE-RAMP*.96)-FLOOR,RAMP*.96)};}
 
 /* ---------- mission: Last Flight Out ---------- */
-function misSetup(sc,opts){const A=R.airport,{NB}=CITY;
+function misSetup(sc,opts){if(opts.mission!=='flight'){misSetupStory(sc,opts);return;}const A=R.airport,{NB}=CITY;
  const M=R.mis={id:opts.mission,t:0,ph:'drive',said:{},cut:0,fail:null,timeLeft:120};
  R.timeLimit=1e9;R.heat=2;R.heatT=0;
  // the airport's own airliners stay parked at their gates so the runway is clear
@@ -5838,9 +5840,9 @@ function misMap(g,W){const M=R.mis;if(!M||M.cut)return;const me=R.me,view=170,s=
  if(!inV){const a=Math.atan2(pz-cy,px-cx),r=W/2-10;px=cx+Math.cos(a)*r;pz=cy+Math.sin(a)*r;g.save();g.translate(px,pz);g.rotate(a);g.fillStyle='#ff7a2a';g.beginPath();g.moveTo(9,0);g.lineTo(-6,-7);g.lineTo(-6,7);g.closePath();g.fill();g.restore();}
  else{g.fillStyle=`rgba(255,122,42,${pulse})`;g.beginPath();g.arc(px,pz,8,0,7);g.fill();g.fillStyle='#0b0d12';g.font='900 10px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('✈',px,pz+.5);}
  g.restore();}
-function misEnd(win){const M=R.mis;if(!M)return;misRadioOff();const m=CAMPAIGN.find(x=>x.id===M.id)||{n:6,name:''};
+function misEnd(win){const M=R.mis;if(!M)return;misRadioOff();const m=CAMPAIGN.find(x=>x.id===M.id)||{n:6,name:''};modeBar(null);if(M.mk)R.sc.remove(M.mk.g);
  S.camp=S.camp||{done:{}};S.camp.done=S.camp.done||{};const first=win&&!S.camp.done[M.id];if(win){S.camp.done[M.id]=1;save();}
- const why=M.fail==='missed'?'MISSED THE FLIGHT':R.me.busted?'BUSTED':'MISSION FAILED';
+ const why=typeof M.fail==='string'&&M.fail!=='missed'?M.fail:M.fail==='missed'?'MISSED THE FLIGHT':R.me.busted?'BUSTED':'MISSION FAILED';
  modeResults(win?`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> MISSION PASSED`:`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 8l8 8M16 8l-8 8"/></svg> ${why}`,
   [{n:m.n,name:m.name,val:win?'PASSED':'FAILED',me:true},{n:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2M9 2.5h6"/></svg>',name:'Time',val:fmt(R.t)},{n:'<svg class="ic" viewBox="0 0 24 24"><path d="M7 17v-5a5 5 0 0 1 10 0v5"/><path d="M4 17h16v4H4zM12 2v2.5M3.5 6l1.8 1.5M20.5 6l-1.8 1.5"/></svg>',name:'Heat level',val:'★'.repeat(R.heat)+'☆'.repeat(3-R.heat)}],
   win?[[first?'Mission reward':'Replay reward',first?2500:600,1],['Cash grabbed',R.cc,1]]:[['Cash grabbed',R.cc,1]]);}
@@ -5948,7 +5950,7 @@ function mmSting(win,t0){if(!AC||((S.muted||S.noMusic)&&t0==null))return;mmGraph
   mmBass(t+.32,38+k,3,500);[74,78,81,86].forEach((m,i)=>mmTone(t+.32+i*.14,m+k,'square',.07,.01,i===3?2.4:.4,4200,.4));mmCrash(t+.88,.3);}
  else{mmCrash(t,.25);[[62,65,69],[61,64,68],[57,60,64]].forEach((ch,i)=>{for(const m of ch)mmTone(t+i*.45,m-12+k,'sawtooth',.04,.02,i===2?2.6:.5,1600,.3,i*5);mmBass(t+i*.45,[38,37,33][i]+k,i===2?2.4:.5,320);mmKick(t+i*.45,.9);});}}
 function mmTick(){const M=R&&R.mis,want=!!M&&mode==='race'&&AC&&AC.state==='running'&&!S.muted&&!S.noMusic&&!document.hidden&&R.state!=='done'&&!M.cut&&!M.fail&&!M.over;
- if(M){if(!MM.on)MM.th=MM_THEMES[M.id]||MM_THEMES.flight;M.lvl=M.lvlFn?M.lvlFn():M.ph==='drive'?((M.timeLeft<30||R.heat>=3)?2:1):3;if(MM.on)MM.lvl=M.lvl;
+ if(M){if(!MM.on)MM.th=MM_THEMES[M.id]||MM_THEMES.flight;M.lvl=M.mlvl!=null?M.mlvl:M.lvlFn?M.lvlFn():M.ph==='drive'?((M.timeLeft<30||R.heat>=3)?2:1):3;if(MM.on)MM.lvl=M.lvl;
   if(M.cut&&!M.stung){M.stung=1;mmSting(true);}else if((M.fail||(R.me&&R.me.busted))&&!M.stung){M.stung=1;M.over=1;mmSting(false);}}
  if(want)mmStart();else if(MM.on&&!(M&&M.stung))mmStop();}
 // test helper: render a plan like [[1,8],[2,8],[3,8],'win'] for one track offline and return the samples
@@ -6046,6 +6048,145 @@ function atSlowTick(rdt){if(R.slowT==null)return 1;R.slowT+=rdt;const t=R.slowT,
 function atCam(dt){const fx=R.atFx,p=fx.T.g.position,cam=R.cam;R.atCamA+=dt*(R.slowT!=null&&R.slowT<3.4?3.2:1.2);const r=19+Math.min(5,fx.t*2),a=R.atCamA;
  const gy=R.groundFn?R.groundFn(p.x,p.z,{y:p.y}):0;cam.position.set(p.x+Math.sin(a)*r,gy+4.2+Math.min(3,fx.t*1.5),p.z+Math.cos(a)*r);cam.lookAt(p.x,Math.max(gy+1.5,p.y)+.5,p.z);cam.fov=lerp(cam.fov,54,.1);cam.updateProjectionMatrix();
  R.camPos=cam.position.clone();R.camLook=new THREE.Vector3(p.x,p.y,p.z);}
+
+/* ---------- Campaign missions 1-5 (Mission 6 is the cargo plane above) ---------- */
+const MIS_SPOT={market:[-200,-84],hideout:[-360,-244],junk:[-404,-200],docks:[480,124],wash:[-340,120]};
+// a glowing ring + light beam on the ground marks where to go
+function misMarker(sc,x,z,col){const g=new THREE.Group();g.position.set(x,0,z);sc.add(g);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(5.2,6.2,40),new THREE.MeshBasicMaterial({color:col||0xff7a2a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.12;g.add(ring);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(3,3,260,16,1,true),new THREE.MeshBasicMaterial({color:col||0xff6a1a,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,fog:false}));beam.position.y=130;g.add(beam);
+ return{g,ring,beam,set(x2,z2,y2){g.position.set(x2,y2||0,z2);},show(v){g.visible=v;}};}
+// Vultures crew cars: green muscle cars that hunt you down and ram you
+function misVulture(x,z,h,opt){const c=newCar({body:pick(['muscle','gt','muscle']),paint:'green',decal:'stripes',wheel:'classic',num:0},x,z,h||0,Object.assign({name:'Vulture',vult:true,top:R.st.top*rnd(.93,.98),acc:rnd(19,22)},opt||{}));
+ if(c.mesh.userData.paintMat)c.mesh.userData.paintMat.color.set(pick(['#1f8a3a','#14361f','#2a5a2a']));setLights(c);return c;}
+function misVultAI(c,dt){const me=R.me,d=Math.hypot(me.x-c.x,me.z-c.z),N=R.frNav;
+ if(c.direct||d<60||N.sameStreet(c,me)){c.next=null;const ld=Math.min(.8,d/35);driveTo(c,me.x+(me.vx||0)*ld,me.z+(me.vz||0)*ld,c.top*(d>120?1.15:d<14?1.08:1),dt);}
+ else N.followGraph(c,N.toward(me.x,me.z,10),c.top*(d>150?1.12:1),dt,0);}
+// swap the car you drive (the prototype in Hot Delivery)
+function misSwapCar(cfg){const me=R.me,old=me.mesh;R.sc.remove(old);const m=buildCar(cfg);R.sc.add(m);me.mesh=m;me.cfg=cfg;setLights(me);syncMesh(me,0);setEngine(cfg.body);}
+// generic setup for missions 1-5
+function misSetupStory(sc,opts){const id=opts.mission,D=MISSIONS[id],me=R.me;
+ const M=R.mis={id,t:0,ph:'',said:{},stage:0,fail:null,over:0,timeLeft:0,mk:misMarker(sc,0,0),dmg:0};R.timeLimit=1e9;R.wasHidden=true;
+ for(const Pl of R.airport.planes)if(!Pl.park){Pl.legs=null;Pl.ph='board';Pl.x=Pl.gate;Pl.z=R.airport.gZ;Pl.y=0;Pl.h=0;Pl.wait=1e9;Pl.pitch=0;Pl.p.g.visible=true;}
+ if(!D.cops){R.cops.forEach(c=>{c.out=true;c.mesh.visible=false;});R.heat=0;M.noHeat=1;}
+ const t0=R.tick,h0=R.hudFn,m0=R.mmFn,a0=R.aiFn,o0=R.onHit;
+ R.aiFn=(c,dt)=>{if(c.vult){misVultAI(c,dt);return;}if(c.cop&&M.incog&&!M.spotted&&!c.rb){R.frNav.followGraph(c,o=>pick(o),c.top*.42,dt,-3.8);return;}a0(c,dt);};
+ R.onHit=(a,b,imp)=>{o0(a,b,imp);if(D.hit)D.hit(M,a,b,imp);};
+ R.tick=dt=>{t0(dt);if(M.noHeat){R.heat=0;R.heatT=0;R.copTimer=0;R.rbT=-1e9;}else if(M.heatLock){R.heat=M.heatLock;R.heatT=0;}misStoryTick(dt);};
+ R.hudFn=()=>{h0();misStoryHud();};R.mmFn=(g,W)=>{m0(g,W);misStoryMap(g,W);};
+ D.setup(M,sc);}
+function misStoryTick(dt){const M=R.mis,D=MISSIONS[M.id],me=R.me;if(!M)return;const live=R.state==='race';if(live)M.t+=dt;
+ // impact damage from sudden speed loss (Hot Delivery)
+ const sp=Math.hypot(me.vx||0,me.vz||0);if(M.pv!=null&&live&&!me.out){const dv=Math.hypot((me.vx||0)-M.pvx,(me.vz||0)-M.pvz);if(dv>4.5&&sp<M.pv)M.hitE=(M.hitE||0)+(dv-4)*.5;}M.pv=sp;M.pvx=me.vx||0;M.pvz=me.vz||0;
+ const T=D.target?D.target(M):null;M.mk.show(!!T&&!M.over);if(T){M.mk.set(T[0],T[1],T[2]);M.mk.ring.rotation.z+=dt;M.mk.ring.material.opacity=.6+.3*Math.sin(M.t*5);}
+ if(live&&!M.over)D.tick(M,dt);
+ if(M.fail&&!M.over){M.over=1;M.failT=M.t;misRadioOff();banner(`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 8l8 8M16 8l-8 8"/></svg> ${M.fail}`,'#ff3b3b');setTimeout(()=>{if(R.mis===M&&R.state==='race'){R.state='ending';misEnd(false);}},2600);}
+ if(M.win&&!M.over){M.over=1;M.wonT=M.t;misRadioOff();if(M.winLine)misRadio(M.winLine[0],M.winLine[1],4);banner('<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> MISSION PASSED','#3ddc84');setTimeout(()=>{if(R.mis===M&&R.state==='race'){R.state='ending';misEnd(true);}},3200);}}
+function misAt(p,r){const me=R.me;return Math.hypot(me.x-p[0],me.z-p[1])<(r||8);}
+function misStoryHud(){const M=R.mis,D=MISSIONS[M.id],me=R.me;$('#pos').innerHTML=M.timeLeft>0?fmt(M.timeLeft):fmt(R.t);const T=D.target?D.target(M):null;
+ $('#lap').textContent=(M.goal||'')+(T?` · ${Math.round(Math.hypot(T[0]-me.x,T[1]-me.z))}m`:'');if(D.bar)D.bar(M);}
+function misStoryMap(g,W){const M=R.mis,D=MISSIONS[M.id];if(!M||M.over)return;const T=D.target?D.target(M):null;const me=R.me,view=170,s=W/2/view,cx=W/2,cy=W/2,X=x=>cx+(x-me.x)*s,Z=z=>cy+(z-me.z)*s;
+ g.save();g.beginPath();g.rect(0,0,W,W);g.clip();
+ for(const c of R.cars)if(c.vult&&!c.out){g.fillStyle='#2bd96b';g.beginPath();g.arc(X(c.x),Z(c.z),6,0,7);g.fill();}
+ if(M.truck&&!M.truck.dead){g.fillStyle='#ffb020';g.fillRect(X(M.truck.x)-6,Z(M.truck.z)-4,12,8);}
+ if(M.train){const q=R.mono.at(M.train.s);g.fillStyle='#ff5a1f';g.beginPath();g.arc(X(q.x),Z(q.z),6,0,7);g.fill();}
+ if(T){const half=CITY.size/2,BP=CITY.P,rc=v=>-half+Math.round((v+half)/BP)*BP;const pts=[[me.x,me.z]];if(!me.onHwy&&Math.abs(T[0])<half+40&&Math.abs(T[1])<half+40){const sx=rc(me.x);pts.push([sx,me.z],[sx,rc(T[1])],[T[0],rc(T[1])]);}pts.push(T);
+  g.strokeStyle='rgba(255,122,42,.95)';g.lineWidth=4;g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach((p,k)=>k?g.lineTo(X(p[0]),Z(p[1])):g.moveTo(X(p[0]),Z(p[1])));g.stroke();
+  let px=X(T[0]),pz=Z(T[1]);if(px<8||pz<8||px>W-8||pz>W-8){const a=Math.atan2(pz-cy,px-cx),r=W/2-10;px=cx+Math.cos(a)*r;pz=cy+Math.sin(a)*r;g.save();g.translate(px,pz);g.rotate(a);g.fillStyle='#ff7a2a';g.beginPath();g.moveTo(9,0);g.lineTo(-6,-7);g.lineTo(-6,7);g.closePath();g.fill();g.restore();}
+  else{g.fillStyle='#ff7a2a';g.beginPath();g.arc(px,pz,7,0,7);g.fill();}}
+ g.restore();}
+const misPlace=(i,j,h,dz,dx)=>{const me=R.me,[x,z]=R.frNav.nodePos(i,j);me.x=x+(dx||0);me.z=z+(dz||0);me.h=h;me.vx=me.vz=me.spd=0;};
+const misCopsTo=(list)=>{R.cops.forEach((c,k)=>{const p=list[k];if(!p){c.out=true;c.mesh.visible=false;return;}c.x=p[0];c.z=p[1];c.h=p[2]||0;c.next=null;c.lk=[R.me.x,R.me.z];c.lostT=0;c.searching=false;c.out=false;c.mesh.visible=true;});};
+
+const MISSIONS={
+ // 1 ---------------- WHEELMAN ----------------
+ wheel:{night:1,cops:0,
+  setup(M){misPlace(9,8,Math.PI);M.stage=0;M.goal='PICK UP MARI AT THE NIGHT MARKET';M.mlvl=1;},
+  target(M){return M.stage===0?MIS_SPOT.market:M.stage===2?MIS_SPOT.hideout:null;},
+  tick(M,dt){const me=R.me,sp=Math.hypot(me.vx,me.vz);
+   if(M.t>.4)misSay('a','MARI','Seven, right? Torque says you can drive. Prove it. Pick me up at the Night Market, the Vultures are crashing my meet.',6);
+   if(M.stage===0){if(misAt(MIS_SPOT.market,8)){M.goal='STOP TO LET MARI IN';if(sp<5){M.stage=1;M.stageT=M.t;sfx('coin');misRadio('MARI','In! Go go go, they saw us. Lose them!',4);
+      const f=[Math.sin(me.h),Math.cos(me.h)];M.vs=[];for(let k=0;k<3;k++){const d=-45-k*16;M.vs.push(misVulture(me.x+f[0]*d+rnd(-3,3),me.z+f[1]*d+rnd(-3,3),me.h));}M.goal='LOSE THE VULTURES';M.mlvl=2;}}else M.goal='PICK UP MARI AT THE NIGHT MARKET';}
+   else if(M.stage===1){const ds=M.vs.filter(c=>!c.out).map(c=>Math.hypot(c.x-me.x,c.z-me.z)),near=Math.min(...ds);
+    if(near>170){M.lose=(M.lose||0)+dt;}else M.lose=Math.max(0,(M.lose||0)-dt*2);
+    const close=ds.filter(d=>d<10).length;if(close>=2&&sp<6)M.box=(M.box||0)+dt;else M.box=Math.max(0,(M.box||0)-dt);
+    if(M.box>2.5)M.fail='THE VULTURES BOXED YOU IN';
+    if(M.t-M.stageT>12)misSay('b','MARI','Take a side street! They can\'t follow what they can\'t see.',4);
+    if(M.lose>=5){M.stage=2;for(const c of M.vs){c.out=true;c.mesh.visible=false;}banner('<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> YOU LOST THEM','#3ddc84');misRadio('MARI','Ha! Not bad. Take me to the Hideout, Torque will want to meet you.',4.5);M.goal='DRIVE MARI TO THE HIDEOUT';M.mlvl=1;}}
+   else if(M.stage===2&&misAt(MIS_SPOT.hideout,12)&&sp<8){M.win=1;M.winLine=['MARI','You\'re hired, Seven. Welcome to the Ember Crew.'];}},
+  bar(M){if(M.stage===1&&R.mis){const f=clamp((M.lose||0)/5,0,1);modeBar(M.box>.3?M.box/2.5:f,M.box>.3?'#ff3b3b':'#3ddc84',M.box>.3?`BOXED IN ${Math.round(M.box/2.5*100)}%`:f>0?`LOSING THEM ${Math.round(f*100)}%`:'GET 170m AWAY');}else modeBar(null);}},
+ // 2 ---------------- HOT DELIVERY ----------------
+ hot:{night:0,cops:0,
+  setup(M){misPlace(7,5,-Math.PI/2);M.stage=0;M.goal='GET TO THE VULTURES\' JUNKYARD';M.mlvl=1;},
+  target(M){return M.stage===0?MIS_SPOT.junk:M.stage===1?MIS_SPOT.docks:null;},
+  hit(M,a,b,imp){},
+  tick(M,dt){const me=R.me,sp=Math.hypot(me.vx,me.vz);
+   if(M.t>.4)misSay('a','TORQUE','The Vultures stole my prototype, the Ember One. It\'s sitting in their junkyard. Go get it back.',5.5);
+   if(M.stage===0&&misAt(MIS_SPOT.junk,10)){M.stage=1;M.hitE=0;misSwapCar({body:'hyper',paint:'gold',decal:'flames',wheel:S.equip.wheel||'classic',smoke:S.equip.smoke||'white',num:1});sfx('go');
+    banner('YOU GOT THE EMBER ONE','#ffd23f');misRadio('TORQUE','That\'s my baby! A buyer at the docks is paying big. Not one scratch, Seven. Keep the damage under 50%.',6);M.goal='DELIVER IT TO THE DOCKS';M.mlvl=1;}
+   if(M.stage===1){M.dmg=Math.min(100,(M.hitE||0)*2.4);if(M.dmg>25)misSay('d1','TORQUE','Easy! That paint costs more than your apartment!',3.5);if(M.dmg>=50)M.fail='THE EMBER ONE IS TOO DAMAGED';
+    if(misAt(MIS_SPOT.docks,10)&&sp<8){M.stage=2;M.stageT=M.t;M.heatLock=1;M.noHeat=0;R.heat=1;
+     const f=[Math.sin(me.h),Math.cos(me.h)];misCopsTo([[me.x-f[0]*60,me.z-f[1]*60,me.h],[me.x+70,me.z+30,0],[me.x-40,me.z+80,0]]);R.radioT=0;
+     sfx('thunder');misRadio('RADIO','All units, the gold car at the docks. Move in!',3.5);setTimeout(()=>{if(R.mis===M)misRadio('MARI','It\'s a setup! The buyer called the cops. Get out of there!',4.5);},2600);M.goal='LOSE THE COPS';M.mlvl=2;}}
+   if(M.stage===2){if(R.hidden&&M.t-M.stageT>4)M.hid=(M.hid||0)+dt;else M.hid=0;if(M.hid>=4){M.win=1;M.winLine=['MARI','Somebody sold us out. Torque, find out who.'];}if(R.me.busted)M.fail='BUSTED';}},
+  bar(M){if(M.stage===1){const v=M.dmg||0;modeBar(v/50,v>35?'#ff3b3b':v>15?'#ffb020':'#3ddc84',`DAMAGE ${Math.round(v)}% / 50%`);}else if(M.stage===2&&R.bust<.01){const f=clamp((M.hid||0)/4,0,1);modeBar(f,'#3ddc84',f>0?`HIDING ${Math.round(f*100)}%`:'GET OUT OF SIGHT');}else if(M.stage!==2)modeBar(null);}},
+ // 3 ---------------- ARMORED RUN ----------------
+ armor:{night:0,cops:0,
+  setup(M,sc){const me=R.me;me.x=-385;me.z=HW.zE+8.25;me.h=Math.PI/2;M.fixY=HW.H;M.stage=0;M.goal='WRECK THE ARMORED TRUCK';M.mlvl=2;
+   const T=atBuild(sc);M.truck={T,x:-310,z:HW.zE+2.75,v:22,hp:150,dead:false,lane:HW.zE+2.75,sw:0};T.g.rotation.y=Math.PI/2;
+   M.vs=[misVulture(-300,HW.zE+8.25,Math.PI/2,{direct:true}),misVulture(-330,HW.zE+8.25,Math.PI/2,{direct:true})];M.vs.forEach(c=>{c.fixY=1;});},
+  target(M){return M.stage===1?M.ledger:null;},
+  tick(M,dt){const me=R.me,tr=M.truck;
+   if(M.fixY){me.y=me.gyPrev=R.groundFn(me.x,me.z,{y:M.fixY});me.onHwy=true;for(const c of M.vs){c.y=c.gyPrev=R.groundFn(c.x,c.z,{y:M.fixY});c.onHwy=true;}if(M.t>.1)M.fixY=0;}
+   if(M.t>.4)misSay('a','TORQUE','That truck is carrying Captain Draven\'s money and his ledger. Ram it till it breaks!',5);
+   if(!tr.dead){tr.x+=tr.v*dt;tr.sw-=dt;if(tr.sw<=0){tr.sw=rnd(3,6);tr.lane=pick([HW.zE+2.75,HW.zE+8.25]);}tr.z+=clamp(tr.lane-tr.z,-2.5*dt,2.5*dt);
+    const y=R.groundFn(tr.x,tr.z,{y:HW.H+1});tr.T.g.position.set(tr.x,y,tr.z);for(const w of tr.T.wheels)w.rotation.x+=tr.v*dt/.62;
+    // ramming: the truck is a solid box; the harder you hit it the more armor it loses
+    const dx=me.x-tr.x,dz=me.z-tr.z,hl=4.4+1.6,hw=1.4+1.1;if(Math.abs(dx)<hl&&Math.abs(dz)<hw&&Math.abs((me.y||0)-y)<3){const px=hl-Math.abs(dx),pz=hw-Math.abs(dz);let nx=0,nz=0;if(pz<px){nz=Math.sign(dz)||1;me.z+=nz*pz;}else{nx=Math.sign(dx)||1;me.x+=nx*px;}
+     const rv=(me.vx-tr.v)*nx+me.vz*nz;if(rv<0){me.vx-=rv*nx*1.3;me.vz-=rv*nz*1.3;const imp=-rv;if(imp>3&&M.t-(M.hitT||-9)>.35){M.hitT=M.t;tr.hp-=imp*3.2;sfx('bump');R.shake=Math.min(.6,.15+imp*.03);dentCar(me,-nx,-nz,imp,.5);
+       for(let k=0;k<8;k++)emitSmoke(tr.x+rnd(-2,2),y+rnd(1,3),tr.z+rnd(-1.4,1.4),k%2?'#2a2a2a':'#ffb020',.7);if(tr.hp<80)misSay('h','MARI','It\'s smoking! Keep hitting it!',3);}}}
+    if(tr.hp<70&&Math.random()<.3)emitSmoke(tr.x-3,y+3,tr.z,'#2a2a2a',1);
+    if(tr.hp<=0){tr.dead=true;atExplode(tr.T);atSlowmo(3.2);M.stage=1;{const lx=tr.x-6,ly=R.groundFn(lx,tr.z,{y:HW.H+1});M.ledger=[lx,tr.z,ly];const cs=new THREE.Group();cs.position.set(lx,ly+.35,tr.z);const bx=new THREE.Mesh(new THREE.BoxGeometry(1.1,.7,.35),new THREE.MeshStandardMaterial({color:0x9aa3ad,metalness:.85,roughness:.3}));cs.add(bx);const hd=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,.12),new THREE.MeshStandardMaterial({color:0xffd23f,metalness:.7,roughness:.3}));hd.position.y=.42;cs.add(hd);R.sc.add(cs);M.caseM=cs;}M.goal='GRAB THE LEDGER';M.mlvl=3;setTimeout(()=>{if(R.mis===M)misRadio('TORQUE','BOOM! The ledger is in a steel case by the wreck. Grab it!',4);},3500);for(const c of M.vs){c.out=true;c.mesh.visible=false;}}
+    if(tr.x>390)M.fail='THE TRUCK REACHED THE VULTURES\' HIDEOUT';}
+   if(M.caseM)M.caseM.rotation.y+=dt*2;if(M.stage===1&&R.slowT==null&&misAt(M.ledger,5)){M.win=1;if(M.caseM)M.caseM.visible=false;M.winLine=['MARI','Draven\'s whole payroll, in writing. Now we\'ve got him.'];sfx('coin');}},
+  bar(M){const tr=M.truck;if(!tr.dead){const f=clamp(tr.hp/150,0,1);modeBar(f,f<.3?'#ff3b3b':'#ffb020',`ARMOR ${Math.max(0,Math.round(f*100))}% · ${Math.max(0,Math.round(390-tr.x))}m`);}else modeBar(null);}},
+ // 4 ---------------- CLEAN GETAWAY ----------------
+ wash:{night:1,cops:1,
+  setup(M){misPlace(10,5,-Math.PI/2);M.heatLock=2;R.heat=2;const me=R.me,f=[Math.sin(me.h),Math.cos(me.h)];misCopsTo([[me.x-f[0]*55,me.z-f[1]*55,me.h],[me.x-f[0]*80+6,me.z-f[1]*80,me.h],[me.x+40,me.z+80,0]]);R.radioT=0;M.stage=0;M.goal='GET TO SUDS CAR WASH';M.mlvl=2;},
+  target(M){return M.stage===0?(R.washF?R.washF.W(0,-6):MIS_SPOT.wash):M.stage===2?MIS_SPOT.hideout:null;},
+  hit(M,a,b,imp){if(M.incog&&!M.spotted&&imp>4&&((a.me&&b.cop)||(b.me&&a.cop))){M.spotted=1;}},
+  tick(M,dt){const me=R.me,sp=Math.hypot(me.vx,me.vz);
+   if(M.t>.4)misSay('a','RADIO','All units: APB on car number seven. Driver is armed with a ledger. Bring him in.',4.5);
+   if(M.t>5)misSay('b','TORQUE','Every cruiser knows your paint. Get to Suds Car Wash, I\'ll be inside with a spray gun.',5.5);
+   if(R.me.busted)M.fail='BUSTED';
+   const WF=R.washF;
+   if(M.stage===0&&WF&&misAt(WF.W(0,-4),8)){M.stage=1;M.goal='';const[ex,ez]=WF.W(0,-3);me.x=ex;me.z=ez;me.h=Math.atan2(WF.f.D[0],WF.f.D[1]);me.spd=Math.max(2,Math.min(4,sp));frUI();frWashStart();M.washOn=1;M.mlvl=1;}
+   if(M.stage===1){const W=R.washCut;
+    for(const c of R.cops){if(c.rb)continue;if(Math.hypot(c.x-me.x,c.z-me.z)<260){const[x,z]=R.frNav.nodePos(Math.floor(rnd(0,13)),Math.floor(rnd(0,13)));if(Math.hypot(x-me.x,z-me.z)>280){c.x=x;c.z=z;c.next=null;c.vx=c.vz=c.spd=0;}}c.lostT=99;c.searching=true;}R.radioT=99;R.bust=0;
+    if(W&&W.cv>12&&!M.painted){M.painted=1;const col=pick(['#1f6feb','#f2f2f2','#8b3dff','#2bd96b','#14161b']);const pm=me.mesh.userData.paintMat;if(pm)pm.color.set(col);misRadio('TORQUE','Fresh paint, new plates. Now drive slow, the cops are looking for car seven, not you.',5.5);}
+    if(!W){M.stage=2;M.incog=1;M.goal='SNEAK TO THE HIDEOUT';M.mlvl=1;M.rbN=0;}}
+   if(M.stage===2){
+    if(M.incog&&!M.spotted){for(const c of R.cops){if(c.out)continue;const d=Math.hypot(c.x-me.x,c.z-me.z);if(d<40&&sp>19){M.sus=(M.sus||0)+dt*(c.rb?2:1.2);}}if(!R.cops.some(c=>!c.out&&Math.hypot(c.x-me.x,c.z-me.z)<40))M.sus=Math.max(0,(M.sus||0)-dt*.5);
+     if(M.sus>=1)M.spotted=1;R.radioT=99;R.bust=0;
+     if(M.rbN<2&&sp>8&&M.t-(M.rbLast||0)>6){if(frRoadblock()){M.rbN++;M.rbLast=M.t;misSay('rb'+M.rbN,'TORQUE','Roadblock ahead! Roll past it nice and slow.',3.5);}}}
+    if(M.spotted&&!M.said.sp){misSay('sp','RADIO','Wait, that\'s him! Car seven in new paint! Pursue!',3.5);sfx('thunder');M.incog=0;M.goal='LOSE THEM, THEN GET TO THE HIDEOUT';M.mlvl=2;R.radioT=0;for(const c of R.cops){c.lostT=0;c.searching=false;c.lk=[me.x,me.z];}}
+    if(misAt(MIS_SPOT.hideout,12)&&sp<8){if(!M.spotted||R.hidden){M.win=1;M.winLine=['MARI','Clean as a whistle. Draven has no idea where you went.'];}else misSay('hd','MARI','Not here with cops on you! Lose them first!',3.5);}}},
+  bar(M){if(M.stage===2&&M.incog&&!M.spotted){const v=M.sus||0;modeBar(v,v>.6?'#ff3b3b':'#ffb020',v>.02?`SUSPICION ${Math.round(v*100)}%`:'DRIVE SLOW NEAR COPS');}}},
+ // 5 ---------------- RAIL RUSH ----------------
+ rail:{night:0,cops:0,
+  setup(M){const MO=R.mono;const tr=MO.trains[0];const st=MO.stations.slice().sort((a,b)=>a-b);M.st0=st[0];M.target=st[2];tr.s=M.st0+4;M.train=tr;M.trainV=0;
+   const p=MO.at(M.st0);const me=R.me;const[i,j]=[Math.round((p.x+CITY.size/2)/CITY.P),Math.round((p.z+CITY.size/2)/CITY.P)];misPlace(clamp(i,0,12),clamp(j,0,12),0);M.stage=0;M.goal='BEAT THE TRAIN TO THE STATION';M.mlvl=2;
+   const q=MO.at(M.target);M.dest=[q.x,q.z];M.trains=MO.trains;},
+  target(M){return M.stage===0?M.dest:null;},
+  tick(M,dt){const me=R.me,MO=R.mono,tr=M.train,sp=Math.hypot(me.vx,me.vz);
+   if(M.t>.4)misSay('a','MARI','Ledger Lou has the other half of the evidence. He\'s on the express monorail and he gets off at the next big stop. Be on that platform first!',6.5);
+   // express train: no stops until the target station
+   for(const t of MO.trains){t.dwell=1e9;}M.trainV=Math.min(32,M.trainV+3*dt);tr.s+=M.trainV*dt;
+   const left=((M.target-tr.s)%MO.L+MO.L)%MO.L;M.left=left;if(left<260)M.mlvl=3;
+   if(M.stage===0){if(misAt(M.dest,14)&&sp<10){M.win=1;M.winLine=['MARI','There\'s Lou! Got him. Now we have everything on Draven.'];M.train.s=M.target-90;}
+    else if(left<3||left>MO.L-20){M.fail='LOU GOT OFF AND DISAPPEARED';}}},
+  bar(M){if(M.stage===0){const me=R.me,dYou=Math.hypot(M.dest[0]-me.x,M.dest[1]-me.z);modeBar(clamp(1-M.left/((M.target-M.st0+R.mono.L)%R.mono.L||1),0,1),'#ff5a1f',`TRAIN ${Math.round(M.left)}m · YOU ${Math.round(dYou)}m`);}}},
+};
 
 /* ================= HARBOR (Cops & Racers city, east + south edges) ================= */
 /* ================= LOS ARDIENTES INTERNATIONAL: airport on the north shore (Free Ride + Cops & Racers) ================= */
@@ -7590,7 +7731,7 @@ setTimeout(()=>{if(mode!=='title')return;const L=loadReplays();if(!L.length)retu
  try{buildReplay(pick(L),true);document.getElementById('titleArt').classList.add('faded');$('#title').classList.add('live');}catch(e){console.error(e);mode='title';}},5000);
 setView(S.view||'chase');
 requestAnimationFrame(loop);
-window.__TC={puUse,puAdd,puSlick,puTray,PU,openCrates,crTick,CX,CRATE_LOOT,cratePick,finishRace};window.__T={startMission,misAboard:()=>misAboard(),mmRender,CAMPAIGN,prepRace,ppInstall,ppCut,PP,frCrime:(a,b)=>frCrime(a,b),frRoadblock:()=>frRoadblock(),frAmbStart:k=>frAmbStart(k),raceDmg,loadUImg,applyPrefs,dmgHud,netRules,netOpenSet,renderer,setView,watchReplay,saveReplay,loadReplays,beachH,damage,explode,dentCar,updateFree,startMode:startModeNow,openStats,R,S,CUPS,startTourRound,openBracket,newTour,keys,startRace:startRaceNow,EVENTS,openGarage,updateRace,openShop,tryOn,openChal,SEASON,qAdd,claimQ,MUS,NET,netJoin,netCreateParty,openFriends,openLobby,BODIES,preview:()=>preview,setPreview:p=>{preview=p;refreshCar();},spinTo:a=>{spin=a;spinV=0;}};
+window.__TC={puUse,puAdd,puSlick,puTray,PU,openCrates,crTick,CX,CRATE_LOOT,cratePick,finishRace};window.__T={MISSIONS,startMission,misAboard:()=>misAboard(),mmRender,CAMPAIGN,prepRace,ppInstall,ppCut,PP,frCrime:(a,b)=>frCrime(a,b),frRoadblock:()=>frRoadblock(),frAmbStart:k=>frAmbStart(k),raceDmg,loadUImg,applyPrefs,dmgHud,netRules,netOpenSet,renderer,setView,watchReplay,saveReplay,loadReplays,beachH,damage,explode,dentCar,updateFree,startMode:startModeNow,openStats,R,S,CUPS,startTourRound,openBracket,newTour,keys,startRace:startRaceNow,EVENTS,openGarage,updateRace,openShop,tryOn,openChal,SEASON,qAdd,claimQ,MUS,NET,netJoin,netCreateParty,openFriends,openLobby,BODIES,preview:()=>preview,setPreview:p=>{preview=p;refreshCar();},spinTo:a=>{spin=a;spinV=0;}};
 })();
 </script>
 </body>
