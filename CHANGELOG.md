@@ -4,6 +4,9 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.27.0 (2026-12-06)
+- Thumb wheel sensitivity settings (shown in Settings when steering = Thumb wheel, #stWheelSet): prefs.ws 1-10 (default 5 = old 62px full lock; full = 62*1.25^(5-ws)), prefs.wdz off/small/big centre dead zone (.08/.18, rescaled), prefs.wret snap/smooth (250ms ease back). Try-it wheel #wsTw with a steering bar. wheelOut(dx) + wheelPad(el,setV) replace the old #bWheel handler. Saved in S.prefs (cloud save).
+
 ## v1.26.0 (2026-12-05)
 - Campaign missions 1-5 (missions.js: misSetupStory + MISSIONS table, routed from misSetup when mission!=='flight'). Missions are listed in order 1-6; each unlocks after the previous one is passed (campUnlocked).
 - 1 Wheelman (night): pick up Mari at the Night Market, lose 3 Vultures (170m for 5s, fail if boxed in), drive to the Hideout.

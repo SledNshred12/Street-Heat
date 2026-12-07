@@ -524,6 +524,8 @@ body.mis-cut #hud .tl,body.mis-cut #modeBar,body.mis-cut #mini,body.mis-cut #spe
 .cb svg{width:34px;height:34px;fill:#fff}
 #bWheel{left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:156px;height:156px;display:none;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
 #bWheel svg{width:100%;height:100%;pointer-events:none}
+#stWheelSet{display:none;gap:14px;align-items:center;margin-top:6px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px}#stWheelSet.on{display:flex}#stWheelSet .wsL{flex:1;min-width:0}#stWheelSet .lbl{margin-top:8px}#stWheelSet .lbl:first-child{margin-top:0}#wsVal{color:var(--acc)}
+#wsTry{flex:0 0 112px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--mut)}#wsTry .tw{width:104px;height:104px;margin:0 auto 4px;border-radius:50%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);touch-action:none;cursor:grab}#wsTry .tw.dn{border-color:var(--acc)}#wsTry svg{width:100%;height:100%;pointer-events:none}#wsTry .twBar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);position:relative;margin:6px 4px 0;overflow:hidden}#wsTry .twBar i{position:absolute;top:0;bottom:0;left:50%;width:0;background:var(--acc)}
 body.st-wheel #bL,body.st-wheel #bR,body.st-mouse #bL,body.st-mouse #bR{display:none}body.st-wheel #bWheel{display:grid}
 #mouseBar{position:absolute;left:50%;top:max(62px,env(safe-area-inset-top));transform:translateX(-50%);width:240px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);display:none}body.st-mouse #mouseBar{display:block}
 #mouseBar i{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;left:calc(50% - 8px);box-shadow:0 0 8px rgba(0,0,0,.5)}
@@ -793,6 +795,10 @@ const ROT=(()=>{
 <div class="nmodal" id="setM"><div class="nbox"><h3>SETTINGS</h3>
  <div class="nsHead" style="border:0;padding-top:0;margin-top:0">CONTROLS</div>
  <div class="lbl">STEERING</div><div class="chips" id="stSteer"></div><p id="stSteerTip"></p>
+ <div id="stWheelSet"><div class="wsL"><div class="tsl"><span>WHEEL SENSITIVITY <b id="wsVal"></b></span><input type="range" id="wsSens" min="1" max="10" step="1"><div class="tlab"><i>Gentle · long slide</i><i>Twitchy · short slide</i></div></div>
+ <div class="lbl">CENTRE DEAD ZONE</div><div class="chips" id="stWdz"></div>
+ <div class="lbl">WHEN YOU LET GO</div><div class="chips" id="stWret"></div></div>
+ <div id="wsTry"><div class="tw" id="wsTw"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><circle cx="50" cy="50" r="11" fill="rgba(255,255,255,.85)"/><path d="M50 61v28M39 48 9 40M61 48l30-8" stroke="rgba(255,255,255,.85)" stroke-width="8" stroke-linecap="round"/><path d="M44 7.5h12" stroke="#ff5a1f" stroke-width="9" stroke-linecap="round"/></svg></div>TRY IT<div class="twBar"><i id="wsBar"></i></div></div></div>
  <div class="lbl">KEYBOARD · TAP A KEY TO CHANGE IT</div><div class="keygrid" id="stKeys"></div>
  <div class="nsHead">MINIMAP</div>
  <div class="lbl">POSITION</div><div class="chips" id="stMm"></div>
@@ -825,11 +831,12 @@ const ROT=(()=>{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.26.0';
+const VERSION='1.27.0';
 const CITY_NAME='Los Ardientes'; // the Free Ride / Cops & Racers city
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.27.0','Dec 6, 2026',['Thumb wheel settings: pick your wheel sensitivity from 1 to 10','Add a small or big centre dead zone so tiny thumb wiggles don\'t steer','Choose if the wheel snaps back or eases back when you let go','Try-it wheel in Settings to feel it before you race']],
  ['1.26.0','Dec 5, 2026',['Campaign missions 1 to 5 are here: Wheelman, Hot Delivery, Armored Run, Clean Getaway and Rail Rush','Missions now play in order. Pass one to unlock the next','Armored Run: ram the Vultures\' armored truck on the freeway until it blows up in slow motion','Clean Getaway: repaint your car at Suds Car Wash and sneak past the cops']],
  ['1.25.0','Dec 5, 2026',['New Campaign mode: story missions in '+CITY_NAME+' with Mari Vega\'s Ember Crew','Mission 6, Last Flight Out: the whole city is after you. Reach the airport, chase the cargo plane down the runway and drive up its ramp before it takes off','Crew radio chatter, an orange route on your map and a beam over the plane show you where to go','More missions coming soon']],
  ['1.24.0','Dec 3, 2026',['Cops & Racers is way harder to escape: 3 cops from the start and they are as fast as you','Cops radio your position to each other and cut you off instead of following','Heat rises every 40 seconds: more cops, faster reinforcements and roadblocks ahead','Two cops boxing you in can bust you even while you are still rolling','Survive 2:30 to escape, escape bonus raised to 750','Cops & Racers now uses the full Free Ride city, so every new Free Ride place shows up there too','The city has a name: Los Ardientes. Look for the welcome billboards','New Los Ardientes International Airport on the north shore: drive the runway, dodge jets landing and taking off, watch out for jet blast, and see planes boarding at the gates']],
@@ -3667,7 +3674,7 @@ document.querySelectorAll('.cb').forEach(b=>{
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
  b.addEventListener('contextmenu',e=>e.preventDefault());
 });
-const PREF_DEF={steer:'buttons',mm:'tr',mmRot:false,keys:{left:'KeyA',right:'KeyD',gas:'KeyW',brake:'KeyS',drift:'Space',nitro:'ShiftLeft'}};
+const PREF_DEF={steer:'buttons',ws:5,wdz:'off',wret:'snap',mm:'tr',mmRot:false,keys:{left:'KeyA',right:'KeyD',gas:'KeyW',brake:'KeyS',drift:'Space',nitro:'ShiftLeft'}};
 function prefs(){if(!S.prefs||!S.prefs.keys)S.prefs=Object.assign({},PREF_DEF,S.prefs||{});S.prefs.keys=Object.assign({},PREF_DEF.keys,S.prefs.keys);return S.prefs;}
 let KM={};function buildKM(){const k=prefs().keys;KM={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake'};for(const a in k)KM[k[a]]=a;}
 const KEY_ACTS=[['left','Steer left'],['right','Steer right'],['gas','Gas'],['brake','Brake'],['drift','Drift'],['nitro','Nitro']];
@@ -3681,10 +3688,13 @@ function openSettings(){keyWait=null;$('#stVer').textContent='v'+VERSION;renderS
 function renderSet(){const p=prefs(),ch=(id,opts,cur,key)=>{$(id).innerHTML=opts.map(([v,l])=>`<span data-pk="${key}" data-v="${v}" class="${String(cur)===String(v)?'on':''}">${l}</span>`).join('');};
  ch('#stSteer',[['buttons','Arrow buttons'],['wheel','Thumb wheel'],['mouse','Mouse / trackpad']],p.steer,'steer');
  $('#stSteerTip').textContent={buttons:'Tap the left and right arrows to steer.',wheel:'Put your thumb on the wheel and slide it left or right. Let go and it centres itself.',mouse:'Move the mouse left or right across the screen to steer. Left click is gas, right click is brake.'}[p.steer];
+ $('#stWheelSet').classList.toggle('on',p.steer==='wheel');$('#wsSens').value=p.ws;$('#wsVal').textContent=p.ws;
+ ch('#stWdz',[['off','Off'],['small','Small'],['big','Big']],p.wdz,'wdz');ch('#stWret',[['snap','Snap back'],['smooth','Ease back']],p.wret,'wret');
  ch('#stMm',[['tr','Top right'],['tc','Top middle'],['off','Hidden']],p.mm,'mm');ch('#stMmRot',[[false,'North up'],[true,'Turns with your car']],p.mmRot,'mmRot');
  $('#stKeys').innerHTML=KEY_ACTS.map(([a,n])=>`<div class="kr"><span>${n}</span><button data-kact="${a}" class="${keyWait===a?'wait':''}">${keyWait===a?'PRESS…':keyName(p.keys[a])}</button></div>`).join('');
  const nm=typeof NET!=='undefined'&&NET.prof?esc(NET.prof.name):S.netName?esc(S.netName):'No racer name yet';
  $('#stAcct').innerHTML=`<div><b>${nm}</b><small>${ACC.email?'Signed in · '+esc(ACC.email):'Guest · progress saved on this device only'}</small></div><button class="btn ghost sm" id="stAcBtn">ACCOUNT</button>${ACC.admin?'<button class="btn ghost sm" id="stAdmBtn">ADMIN</button>':''}`;}
+$('#wsSens').addEventListener('input',e=>{const p=prefs();p.ws=+e.target.value;$('#wsVal').textContent=p.ws;});$('#wsSens').addEventListener('change',()=>save());
 $('#setM').addEventListener('click',e=>{const p=prefs();const t=e.target.closest('[data-pk]');if(t){const k=t.dataset.pk,v=t.dataset.v;p[k]=k==='mmRot'?v==='true':v;save();applyPrefs();renderSet();return;}
  const kb=e.target.closest('[data-kact]');if(kb){keyWait=keyWait===kb.dataset.kact?null:kb.dataset.kact;renderSet();return;}
  if(e.target.closest('#stAcBtn')){openAcct();return;}if(e.target.closest('#stNews')){openNews();return;}if(e.target.closest('#stAdmBtn')){openAdmin();return;}
@@ -3698,10 +3708,15 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gmenu,#setBtn
 function avatarUI(){const a=$('#avIn');if(!a)return;let n=S.netName||'';try{if(NET.prof&&NET.prof.name)n=NET.prof.name;}catch(e){}a.textContent=n?n[0].toUpperCase():'?';try{$('#avLv').textContent=netLevel();}catch(e){}}
 $('#acctBtn').onclick=()=>{gmClose();openProfile();};
 // thumb wheel: slide your thumb left/right, the wheel turns and springs back when you let go
-(()=>{const w=$('#bWheel'),sv=w.querySelector('svg');let pid=null,x0=0;const setV=v=>{keys.left=Math.max(0,-v);keys.right=Math.max(0,v);sv.style.transform=`rotate(${(v*120).toFixed(1)}deg)`;};
+// sensitivity 1-10 sets how far you slide for full lock (5 = 62px, the old feel); dead zone ignores small slides near centre; ease back returns the wheel over ~0.25s
+function wheelOut(dx){const p=prefs(),full=62*Math.pow(1.25,5-(p.ws||5)),dz={off:0,small:.08,big:.18}[p.wdz]||0;let v=clamp(dx/full,-1,1);const a=Math.abs(v);v=a<=dz?0:Math.sign(v)*(a-dz)/(1-dz);return v;}
+function wheelPad(w,setV){const sv=w.querySelector('svg');let pid=null,x0=0,cur=0,raf=0;const show=v=>{cur=v;sv.style.transform=`rotate(${(v*120).toFixed(1)}deg)`;setV(v);};
+ const ease=()=>{raf=0;if(pid!==null)return;let t0=performance.now(),v0=cur;const st=n=>{if(pid!==null)return;const k=Math.min(1,(n-t0)/250);show(v0*(1-k)*(1-k));if(k<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
  w.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;x0=e.clientX;try{w.setPointerCapture(pid);}catch(_){}w.classList.add('dn');});
- w.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;setV(clamp((e.clientX-x0)/62,-1,1));});
- const up=e=>{if(e.pointerId!==pid)return;pid=null;setV(0);w.classList.remove('dn');};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);w.addEventListener('lostpointercapture',up);w.addEventListener('contextmenu',e=>e.preventDefault());})();
+ w.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;show(wheelOut(e.clientX-x0));});
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;w.classList.remove('dn');if(prefs().wret==='smooth')ease();else show(0);};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);w.addEventListener('lostpointercapture',up);w.addEventListener('contextmenu',e=>e.preventDefault());return show;}
+wheelPad($('#bWheel'),v=>{keys.left=Math.max(0,-v);keys.right=Math.max(0,v);});
+wheelPad($('#wsTw'),v=>{const b=$('#wsBar');b.style.left=(v<0?50+v*50:50)+'%';b.style.width=Math.abs(v*50)+'%';});
 // mouse / trackpad steering: pointer position across the screen sets the steering, left click gas, right click brake
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||mode!=='race'||!S.prefs||S.prefs.steer!=='mouse')return;let v=clamp((e.clientX-innerWidth/2)/(innerWidth*.3),-1,1);if(Math.abs(v)<.05)v=0;keys.left=Math.max(0,-v);keys.right=Math.max(0,v);$('#mouseBar i').style.left=`calc(${50+v*50}% - 8px)`;});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||mode!=='race'||!S.prefs||S.prefs.steer!=='mouse')return;if(e.button===0)keys.gas=1;if(e.button===2)keys.brake=1;});
