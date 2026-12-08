@@ -519,9 +519,19 @@ html.rot90 #crFound{font-size:clamp(24px,5vh,40px)}html.rot90 #crMsg.big #crFoun
 #puTray{position:absolute;right:calc(max(16px,env(safe-area-inset-right)) + 4px);top:122px;display:flex;gap:8px;pointer-events:none}.pub{pointer-events:auto;touch-action:none;position:relative;width:54px;height:54px;border-radius:50%;border:2px solid;background:rgba(10,12,18,.45);display:grid;place-items:center;box-shadow:0 0 14px rgba(255,255,255,.15)}.pub:active{transform:scale(.9)}.pub img{width:46px;height:46px}.pub b{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#14161b;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 4px}
 #ctl.on{display:block}
 body.mis-cut #hud .tl,body.mis-cut #modeBar,body.mis-cut #mini,body.mis-cut #speedo,body.mis-cut #puTray,body.mis-cut #ctl{visibility:hidden}
-.cb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.9);backdrop-filter:blur(2px)}
-.cb.dn{background:rgba(255,90,31,.45);border-color:#ffb08a}
-.cb svg{width:34px;height:34px;fill:#fff}
+.cb{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:50%;--c:255,255,255;background:radial-gradient(circle at 50% 30%,rgba(var(--c),.22),rgba(14,17,24,.62) 70%);border:2px solid rgba(var(--c),.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -6px 14px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:900 10px Inter,Arial;letter-spacing:.12em;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.6);backdrop-filter:blur(3px);transition:transform .08s,box-shadow .12s,background .12s}
+.cb b{font-weight:900;line-height:1}.cb small{font:800 7px Inter,Arial;letter-spacing:.08em;color:rgba(139,233,255,.85);line-height:1}
+.cb.dn{transform:scale(.93);background:radial-gradient(circle at 50% 35%,rgba(var(--c),.65),rgba(var(--c),.28) 75%);box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 0 22px rgba(var(--c),.6);border-color:rgba(var(--c),1)}
+.cb svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.cb.arw svg{width:44px;height:44px;stroke-width:3.2}
+#bL,#bR{--c:220,230,255}#bGas{--c:61,220,132}#bBrake{--c:255,77,77}#bDrift{--c:255,210,63}#bNos{--c:47,180,255}
+#bNos svg{fill:rgba(139,233,255,.35)}
+#bGas .gRing{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);filter:none}
+#bGas .gRing circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:4}#bGas .gRing #gNos{stroke:#2fb4ff;stroke-dasharray:0 100;stroke-linecap:round;filter:drop-shadow(0 0 3px #2fb4ff);transition:stroke-dasharray .15s}
+#bGas .gIc{width:34px;height:34px;fill:rgba(255,255,255,.18)}#bGas b{font-size:12px}
+#bGas.boost{--c:47,180,255;animation:gBoost .25s infinite alternate}#bGas.boost small{color:#fff}
+@keyframes gBoost{from{box-shadow:0 0 18px rgba(47,180,255,.7),inset 0 0 16px rgba(139,233,255,.5)}to{box-shadow:0 0 34px rgba(47,180,255,1),inset 0 0 22px rgba(255,255,255,.6)}}
+#gasTip{position:absolute;right:calc(max(16px,env(safe-area-inset-right)) + 2px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 192px);padding:6px 10px;border-radius:10px;background:rgba(10,12,18,.85);border:1px solid rgba(47,180,255,.7);color:#8be9ff;font:900 11px Inter,Arial;letter-spacing:.06em;pointer-events:none;opacity:0;transition:opacity .4s}#gasTip.on{opacity:1}
 #bWheel{left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:156px;height:156px;display:none;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
 #bWheel svg{width:100%;height:100%;pointer-events:none}
 #stWheelSet{display:none;gap:14px;align-items:center;margin-top:6px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px}#stWheelSet.on{display:flex}#stWheelSet .wsL{flex:1;min-width:0}#stWheelSet .lbl{margin-top:8px}#stWheelSet .lbl:first-child{margin-top:0}#wsVal{color:var(--acc)}
@@ -535,13 +545,12 @@ body.mm-tc #mini{right:auto;left:calc(50% - 52px)}body.mm-off #mini{display:none
 .acrow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 10px}.acrow>div{flex:1;min-width:0}.acrow b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis}.acrow small{display:block;color:var(--mut);font-size:11px;font-weight:700}
 .nbox a{color:var(--acc2);font-weight:900;cursor:pointer;text-decoration:underline}
 .card.upl{cursor:pointer;border-style:dashed;justify-content:center;color:#cfe3ff}.card.upl small{color:var(--mut);font-size:10px;font-weight:700}
-#bL{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:84px;height:84px}
-#bR{left:calc(max(16px,env(safe-area-inset-left)) + 96px);bottom:max(16px,env(safe-area-inset-bottom));width:84px;height:84px}
-#bGas{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:96px;height:96px;border-radius:22px;background:rgba(61,220,132,.18);border-color:rgba(61,220,132,.6)}
-#bBrake{right:calc(max(16px,env(safe-area-inset-right)) + 108px);bottom:max(16px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:18px;background:rgba(255,77,77,.16);border-color:rgba(255,77,77,.55)}
-#bDrift{right:calc(max(16px,env(safe-area-inset-right)) + 108px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px);width:72px;height:72px;background:rgba(255,210,63,.15);border-color:rgba(255,210,63,.6)}
-#bNos{right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 108px);width:72px;height:72px;margin-right:12px;background:rgba(47,180,255,.16);border-color:rgba(47,180,255,.6)}
-#bGas.dn{background:rgba(61,220,132,.5)}#bBrake.dn{background:rgba(255,77,77,.5)}#bDrift.dn{background:rgba(255,210,63,.5)}#bNos.dn{background:rgba(47,180,255,.55)}
+#bL{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:88px;height:88px}
+#bR{left:calc(max(16px,env(safe-area-inset-left)) + 100px);bottom:max(16px,env(safe-area-inset-bottom));width:88px;height:88px}
+#bGas{right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:100px;height:100px}
+#bBrake{right:calc(max(20px,env(safe-area-inset-right)) + 116px);bottom:max(16px,env(safe-area-inset-bottom));width:74px;height:74px;border-radius:20px}
+#bDrift{right:calc(max(20px,env(safe-area-inset-right)) + 116px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 86px);width:70px;height:70px}
+#bNos{right:calc(max(20px,env(safe-area-inset-right)) + 15px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 116px);width:70px;height:70px}
 #resList{display:grid;gap:6px;margin:6px 0 10px}
 .rr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-weight:700;font-size:14px}
 .rr.me{background:rgba(255,90,31,.2);border:1px solid rgba(255,90,31,.5)}
@@ -719,12 +728,13 @@ const ROT=(()=>{
 
 <div id="ctl">
   <div class="cb" id="bWheel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><circle cx="50" cy="50" r="11" fill="rgba(255,255,255,.85)"/><path d="M50 61v28M39 48 9 40M61 48l30-8" stroke="rgba(255,255,255,.85)" stroke-width="8" stroke-linecap="round"/><path d="M44 7.5h12" stroke="#ff5a1f" stroke-width="9" stroke-linecap="round"/></svg></div><div id="mouseBar"><i></i></div>
-  <div class="cb" id="bL" data-k="left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8z"/></svg></div>
-  <div class="cb" id="bR" data-k="right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8z"/></svg></div>
-  <div class="cb" id="bBrake" data-k="brake">BRAKE</div>
-  <div class="cb" id="bDrift" data-k="drift">DRIFT</div>
-  <div class="cb" id="bNos" data-k="nitro">NOS</div>
-  <div class="cb" id="bGas" data-k="gas">GAS</div>
+  <div class="cb arw" id="bL" data-k="left"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></div>
+  <div class="cb arw" id="bR" data-k="right"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></div>
+  <div class="cb" id="bBrake" data-k="brake"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h6"/></svg><b>BRAKE</b></div>
+  <div class="cb" id="bDrift" data-k="drift"><svg viewBox="0 0 24 24"><path d="M5 19c0-6 3-9 8-9h5"/><path d="m15 6 4 4-4 4"/><path d="M4 14.5c1.2-.6 2.2-.6 3.2 0M3.5 18c1.2-.6 2.2-.6 3.2 0" opacity=".6"/></svg><b>DRIFT</b></div>
+  <div class="cb" id="bNos" data-k="nitro"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.6 2 3 .6-2.5-.2-5.5.5-8z"/></svg><b>NOS</b></div>
+  <div class="cb" id="bGas" data-k="gas"><svg class="gRing" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="gNos" cx="50" cy="50" r="46" pathLength="100"/></svg><svg class="gIc" viewBox="0 0 24 24"><path d="M8 4h8l1.5 15a1.5 1.5 0 0 1-1.5 1.6H8A1.5 1.5 0 0 1 6.5 19z"/><path d="M8.5 9h7M8.8 13h6.4"/></svg><b>GAS</b><small>TAP TAP = NOS</small></div>
+  <div id="gasTip">DOUBLE-TAP GAS FOR NITRO</div>
   <div id="puTray"></div>
 </div>
 
@@ -831,11 +841,12 @@ const ROT=(()=>{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.27.0';
+const VERSION='1.28.0';
 const CITY_NAME='Los Ardientes'; // the Free Ride / Cops & Racers city
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.28.0','Dec 8, 2026',['New look for all the touch buttons: glass buttons with icons that glow when you press them','Double-tap GAS for nitro: tap, then tap and hold to boost','Blue ring around the GAS button shows how much nitro you have left','The NOS button still works if you like it']],
  ['1.27.0','Dec 6, 2026',['Thumb wheel settings: pick your wheel sensitivity from 1 to 10','Add a small or big centre dead zone so tiny thumb wiggles don\'t steer','Choose if the wheel snaps back or eases back when you let go','Try-it wheel in Settings to feel it before you race']],
  ['1.26.0','Dec 5, 2026',['Campaign missions 1 to 5 are here: Wheelman, Hot Delivery, Armored Run, Clean Getaway and Rail Rush','Missions now play in order. Pass one to unlock the next','Armored Run: ram the Vultures\' armored truck on the freeway until it blows up in slow motion','Clean Getaway: repaint your car at Suds Car Wash and sneak past the cops']],
  ['1.25.0','Dec 5, 2026',['New Campaign mode: story missions in '+CITY_NAME+' with Mari Vega\'s Ember Crew','Mission 6, Last Flight Out: the whole city is after you. Reach the airport, chase the cargo plane down the runway and drive up its ramp before it takes off','Crew radio chatter, an orange route on your map and a beam over the plane show you where to go','More missions coming soon']],
@@ -3382,10 +3393,10 @@ function startRaceNow(ev,opts){R.cityVisit=false;R.eaW=null;{const et=document.g
  rainSet(R.rain?.035:0);
  let a=1e9,b=-1e9,c2=1e9,d=-1e9;T.pts.forEach(p=>{a=Math.min(a,p.x);b=Math.max(b,p.x);c2=Math.min(c2,p.z);d=Math.max(d,p.z);});
  const sz=Math.max(b-a,d-c2);R.mm={a,c:c2,sz,ox:(sz-(b-a))/2,oz:(sz-(d-c2))/2};
- for(const k in keys)keys[k]=0;document.querySelectorAll('.cb').forEach(b=>b.classList.remove('dn'));
+ for(const k in keys)keys[k]=0;ctlReset();
  for(const c of R.cars)syncMesh(c,0);
  placeCam(true);R.cam.position.copy(R.camPos);R.cam.lookAt(R.camLook);
- mode='race';show('hud');$('#ctl').classList.add('on');['#resModal','#pauseModal'].forEach(s=>$(s).classList.remove('on'));$('#specBar').classList.remove('on');
+ mode='race';show('hud');$('#ctl').classList.add('on');setTimeout(gasTipShow,2500);['#resModal','#pauseModal'].forEach(s=>$(s).classList.remove('on'));$('#specBar').classList.remove('on');
  $('#center').textContent='';$('#cc').textContent='0';R.lastBeep=4;
  setEngine(R.me.cfg.body);engineGain(.03);
 }
@@ -3606,7 +3617,7 @@ function hud(){
  $('#spd').innerHTML=`${Math.round(Math.abs(me.spd)*3.6)} <small>KM/H</small>`;
  $('#gear').textContent=me.spd<-.5?'R':(R.state!=='race'?'N':me.gear);
  $('#rpm i').style.width=`${Math.round((me.rpm||0)*100)}%`;
- $('#nos i').style.width=`${Math.round((me.nitro||0)/(R.st.nCap||1)*100)}%`;
+ $('#nos i').style.width=`${Math.round((me.nitro||0)/(R.st.nCap||1)*100)}%`;gasNos(me,R.st.nCap);
  const t=T.tan[me.idx];const fw=Math.sin(me.h)*t.x+Math.cos(me.h)*t.z;$('#wrong').style.display=(R.state==='race'&&fw<-.4&&Math.abs(me.spd)>4)?'block':'none';
  const cv=$('#mini'),g=cv.getContext('2d'),W=cv.width,pad=18,sc=(W-pad*2)/R.mm.sz;
  const mp=(x,z)=>[pad+(x-R.mm.a+R.mm.ox)*sc,pad+(z-R.mm.c+R.mm.oz)*sc];
@@ -3668,12 +3679,24 @@ $('#restartBtn').onclick=()=>{$('#pauseModal').classList.remove('on');if((R.mode
 $('#quitBtn').onclick=()=>{$('#pauseModal').classList.remove('on');specOff();clearInterval(R.backIv);if(R.opts&&R.opts.net&&NET.party){if((R.mode==='freeride'||R.mode==='earth')&&R.cc>0){S.coins+=R.cc;save();R.cc=0;}R.paused=false;R.state='done';sirenSet(0);modeBar(null);openLobby();return;}if((R.mode==='freeride'||R.mode==='earth')&&R.cc>0){S.coins+=R.cc;save();R.cc=0;}sirenSet(0);modeBar(null);openGarage();};
 
 /* ================= INPUT ================= */
+const NSRC={btn:0,gas:0};let gasUpT=0,gasDnT=0;
 document.querySelectorAll('.cb').forEach(b=>{
- const k=b.dataset.k;const on=e=>{e.preventDefault();keys[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId);}catch(_){}};
- const off=()=>{keys[k]=0;b.classList.remove('dn');};
+ const k=b.dataset.k;let held=false;
+ const on=e=>{e.preventDefault();if(held)return;held=true;b.classList.add('dn');try{b.setPointerCapture(e.pointerId);}catch(_){}
+  if(k==='nitro'){NSRC.btn=1;keys.nitro=1;return;}
+  if(k==='gas'){const now=performance.now();if(now-gasUpT<300&&gasUpT-gasDnT<350){NSRC.gas=1;keys.nitro=1;b.classList.add('boost');try{navigator.vibrate&&navigator.vibrate(25);}catch(_){}gasTipDone();}gasDnT=now;}
+  keys[k]=1;};
+ const off=()=>{if(!held)return;held=false;b.classList.remove('dn');
+  if(k==='nitro'){NSRC.btn=0;keys.nitro=NSRC.gas;return;}
+  if(k==='gas'){gasUpT=performance.now();if(NSRC.gas){NSRC.gas=0;keys.nitro=NSRC.btn;b.classList.remove('boost');}}
+  keys[k]=0;};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
  b.addEventListener('contextmenu',e=>e.preventDefault());
 });
+function ctlReset(){NSRC.btn=NSRC.gas=0;document.querySelectorAll('.cb').forEach(b=>b.classList.remove('dn','boost'));}
+function gasNos(me,cap){const g=document.getElementById('gNos');if(g)g.style.strokeDasharray=`${Math.round(Math.max(0,Math.min(1,(me.nitro||0)/(cap||1)))*100)} 100`;}
+function gasTipDone(){const t=document.getElementById('gasTip');if(t)t.classList.remove('on');try{if(!localStorage.getItem('sh_gasTip'))localStorage.setItem('sh_gasTip','1');}catch(_){}}
+function gasTipShow(){let n=0;try{n=localStorage.getItem('sh_gasTip')?1:0;}catch(_){}if(n)return;const t=document.getElementById('gasTip');if(!t)return;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5000);}
 const PREF_DEF={steer:'buttons',ws:5,wdz:'off',wret:'snap',mm:'tr',mmRot:false,keys:{left:'KeyA',right:'KeyD',gas:'KeyW',brake:'KeyS',drift:'Space',nitro:'ShiftLeft'}};
 function prefs(){if(!S.prefs||!S.prefs.keys)S.prefs=Object.assign({},PREF_DEF,S.prefs||{});S.prefs.keys=Object.assign({},PREF_DEF.keys,S.prefs.keys);return S.prefs;}
 let KM={};function buildKM(){const k=prefs().keys;KM={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake'};for(const a in k)KM[k[a]]=a;}
@@ -4064,12 +4087,12 @@ function startModeNow(id,opts){R.pu=null;R.dco=R.dcr=0;puTray();R.meDone=false;R
  R.smoke=makeSmokePool(sc);
  ({derby:setupDerby,cops:setupCops,stunt:setupStunt,freeride:setupCops,earth:setupEarth})[id](sc,opts);
  if(opts.net)netModeCars(id,opts.net);
- for(const k in keys)keys[k]=0;document.querySelectorAll('.cb').forEach(b=>b.classList.remove('dn'));
+ for(const k in keys)keys[k]=0;ctlReset();
  R.cars.forEach(c=>{c.gyPrev=c.y=R.groundFn?R.groundFn(c.x,c.z):0;syncMesh(c,0);c.braking=false;setLights(c);});
  recStart('mode',{mode:id,role:opts.role});if(id==='freeride')R.rec=null;
  R.headSpot=null;if(R.dark||id==='freeride'){const me=R.me.mesh,L=me.userData.B.l/2;const sl=new THREE.SpotLight(0xfff1d6,4.2,100,.6,.5,1);sl.position.set(0,1.1,L);const tgt=new THREE.Object3D();tgt.position.set(0,0,L+24);me.add(sl);me.add(tgt);sl.target=tgt;if(id==='freeride')R.headSpot=sl;}
  placeCam(true);R.cam.position.copy(R.camPos);R.cam.lookAt(R.camLook);
- mode='race';show('hud');$('#ctl').classList.add('on');['#resModal','#pauseModal'].forEach(s=>$(s).classList.remove('on'));$('#specBar').classList.remove('on');
+ mode='race';show('hud');$('#ctl').classList.add('on');setTimeout(gasTipShow,2500);['#resModal','#pauseModal'].forEach(s=>$(s).classList.remove('on'));$('#specBar').classList.remove('on');
  $('#center').textContent='';$('#cc').textContent='0';R.lastBeep=4;$('#wrong').style.display='none';
  const cond=$('#cond');cond.innerHTML=`${R.dark?'<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> NIGHT':'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg> DAY'} · ${R.rain?'<svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 .8-7.9A6 6 0 0 1 19 9a3.5 3.5 0 0 1-.8 6.9z"/><path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/></svg> RAIN':'CLEAR SKIES'}`;cond.classList.add('on');clearTimeout(cond._t);cond._t=setTimeout(()=>cond.classList.remove('on'),5200);
  setEngine(R.me.cfg.body);engineGain(.03);rainSet(R.rain?.035:0);
@@ -4109,7 +4132,7 @@ function updateFree(dt){
  engineSet(me.rpm||.2,keys.gas?1:.3,me.drifting?1:0);
  // hud
  $('#spd').innerHTML=`${Math.round(Math.abs(me.spd)*3.6)} <small>KM/H</small>`;$('#gear').textContent=me.spd<-.5?'R':(R.state!=='race'?'N':me.gear);
- $('#rpm i').style.width=`${Math.round((me.rpm||0)*100)}%`;$('#nos i').style.width=`${Math.round(me.nitro/R.st.nCap*100)}%`;
+ $('#rpm i').style.width=`${Math.round((me.rpm||0)*100)}%`;$('#nos i').style.width=`${Math.round(me.nitro/R.st.nCap*100)}%`;gasNos(me,R.st.nCap);
  $('#timeBox').textContent=fmt(R.t);
  R.hudFn();
  const cv=$('#mini'),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);R.mmFn(g,cv.width);recFrame(dt);
@@ -4387,7 +4410,7 @@ function frUI(){if($('#actBtn'))return;const mk=(id,css,html)=>{const e=document
  const a=mk('actBtn','position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:40;display:none;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#ff8a3a,#e5501b);color:#fff;font:800 15px Inter,Arial;letter-spacing:.06em;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);cursor:pointer;white-space:nowrap');
  a.onpointerdown=e=>{e.stopPropagation();e.preventDefault();frAct();};
  const b=mk('cityBack','position:fixed;right:14px;bottom:14px;z-index:60;display:none;padding:12px 22px;border-radius:14px;background:#14b86a;color:#fff;font:800 15px Inter,Arial;letter-spacing:.06em;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer','BACK TO THE CITY');
- b.onclick=()=>{b.style.display='none';R.cityVisit=false;mode='race';show('hud');$('#ctl').classList.add('on');frSwapCar();R.paused=false;};
+ b.onclick=()=>{b.style.display='none';R.cityVisit=false;mode='race';show('hud');$('#ctl').classList.add('on');setTimeout(gasTipShow,2500);frSwapCar();R.paused=false;};
  mk('frFade','position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:55;transition:opacity .45s');
  const cn=mk('frCine','position:fixed;inset:0;z-index:54;display:none','<div class="cbT"></div><div class="cbB"></div><div class="cbCap">SUDS CAR WASH<small>TAP TO SKIP</small></div>');cn.onpointerdown=e=>{e.preventDefault();if(R.washCut)R.washCut.skip=true;};
  {const st=document.createElement('style');st.textContent='#frCine .cbT,#frCine .cbB{position:absolute;left:0;right:0;height:0;background:#000;transition:height .45s}#frCine .cbT{top:0}#frCine .cbB{bottom:0}#frCine.on .cbT,#frCine.on .cbB{height:11vh}#frCine .cbCap{position:absolute;left:0;right:0;bottom:1.4vh;text-align:center;color:#fff;font:900 15px "Russo One",Inter,Arial;letter-spacing:.14em;opacity:0;transition:opacity .45s}#frCine.on .cbCap{opacity:.92}#frCine .cbCap small{display:block;font:700 9px Inter,Arial;letter-spacing:.14em;opacity:.6;margin-top:2px}';document.head.appendChild(st);}

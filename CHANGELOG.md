@@ -4,6 +4,10 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.28.0 (2026-12-08)
+- Touch button redesign: glass round buttons with colored rims (--c rgb var), SVG icons + labels, press scale/glow. Gas is a 100px circle with an SVG nitro ring (#gNos, gasNos(me,cap) called next to the #nos meter).
+- Double-tap gas = nitro: a short tap then a press within 300ms sets NSRC.gas (keys.nitro=1, #bGas.boost pulse, vibrate) until gas is released; NOS button (NSRC.btn) still works. ctlReset() replaces the old .cb dn reset. One-time #gasTip (localStorage sh_gasTip) at race start.
+
 ## v1.27.0 (2026-12-06)
 - Thumb wheel sensitivity settings (shown in Settings when steering = Thumb wheel, #stWheelSet): prefs.ws 1-10 (default 5 = old 62px full lock; full = 62*1.25^(5-ws)), prefs.wdz off/small/big centre dead zone (.08/.18, rescaled), prefs.wret snap/smooth (250ms ease back). Try-it wheel #wsTw with a steering bar. wheelOut(dx) + wheelPad(el,setV) replace the old #bWheel handler. Saved in S.prefs (cloud save).
 
