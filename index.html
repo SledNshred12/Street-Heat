@@ -101,6 +101,7 @@ html.rot90 #crFound{font-size:clamp(24px,5vh,40px)}html.rot90 #crMsg.big #crFoun
 .sec b{font-family:'Russo One';font-size:16px;letter-spacing:.04em}
 .sec small{color:var(--mut);font-size:11px;font-weight:700}
 .row3{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sitem .tag.nw{background:linear-gradient(135deg,#22e0b0,#1fb8ff);color:#06121a}
 .sitem{border-radius:14px;padding:8px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden}
 .sitem.ex{border-color:rgba(199,125,255,.55);background:linear-gradient(180deg,rgba(155,77,255,.22),rgba(255,255,255,.03))}
 .sitem canvas,.sitem .sw{width:100%;height:58px;border-radius:9px;display:block}
@@ -841,11 +842,12 @@ const ROT=(()=>{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async></script>
 <script>
 // Game version: bump MINOR for new features/bundles, PATCH for fixes. See CHANGELOG.md
-const VERSION='1.28.0';
+const VERSION='1.29.0';
 const CITY_NAME='Los Ardientes'; // the Free Ride / Cops & Racers city
 document.getElementById('verTxt').textContent='v'+VERSION;
 // What's New list shown in Settings. Newest first; add an entry with every version bump.
 const NEWS=[
+ ['1.29.0','Dec 9, 2026',['28 new cosmetics in the Item Shop: 6 paints, 6 decals, 5 wheels, 5 tire smokes, 3 underglows and 3 nitro flame colors','New animated paints: Aurora shifts colors as you drive, plus Sunset Fade and Carbon Weave','Underglow and nitro colors can now be bought in the shop, not just found in crates','New Aurora Pack bundle','NEW ARRIVALS row in the shop so you can grab the new stuff right away']],
  ['1.28.0','Dec 8, 2026',['New look for all the touch buttons: glass buttons with icons that glow when you press them','Double-tap GAS for nitro: tap, then tap and hold to boost','Blue ring around the GAS button shows how much nitro you have left','The NOS button still works if you like it']],
  ['1.27.0','Dec 6, 2026',['Thumb wheel settings: pick your wheel sensitivity from 1 to 10','Add a small or big centre dead zone so tiny thumb wiggles don\'t steer','Choose if the wheel snaps back or eases back when you let go','Try-it wheel in Settings to feel it before you race']],
  ['1.26.0','Dec 5, 2026',['Campaign missions 1 to 5 are here: Wheelman, Hot Delivery, Armored Run, Clean Getaway and Rail Rush','Missions now play in order. Pass one to unlock the next','Armored Run: ram the Vultures\' armored truck on the freeway until it blows up in slow motion','Clean Getaway: repaint your car at Suds Car Wash and sneak past the cops']],
@@ -964,13 +966,19 @@ const PAINTS=[
  {id:'prism',name:'Prism',c:'#ff3b3b',cost:3000,m:.7,r:.18,anim:'prism',season:1,crate:1},
  {id:'phoenixfire',name:'Phoenix Fire',c:'#ff5a00',cost:5000,m:.6,r:.25,anim:'flamegrad',grad:'linear-gradient(90deg,#5a0600,#ff3b00 50%,#ffa000 78%,#ffe27a)',season:1,crate:1},
  {id:'lava',name:'Lava',c:'#ff5a00',cost:4000,m:.1,r:.7,anim:'lava',season:1,crate:1},
+ {id:'nightshade',name:'Nightshade Pearl',c:'#4a1d8f',cost:1400,m:.75,r:.18,shop:1,nw:1},
+ {id:'copper',name:'Copper Burn',c:'#b8562b',cost:1400,m:.95,r:.22,shop:1,nw:1},
+ {id:'arctic',name:'Arctic Matte',c:'#e3e8ec',cost:1200,m:0,r:.9,shop:1,nw:1},
+ {id:'sunfade',name:'Sunset Fade',c:'#ff5a7a',cost:2200,m:.45,r:.25,anim:'fade',stops:[[0,'#3a1580'],[.4,'#d8307a'],[.72,'#ff7a3a'],[1,'#ffd36a']],grad:'linear-gradient(90deg,#3a1580,#d8307a 40%,#ff7a3a 72%,#ffd36a)',shop:1,nw:1},
+ {id:'carbon',name:'Carbon Weave',c:'#2a2c31',cost:2000,m:.5,r:.3,anim:'carbon',grad:'repeating-linear-gradient(45deg,#16171b 0 5px,#3a3d45 5px 10px)',shop:1,nw:1},
+ {id:'aurora',name:'Aurora',c:'#22e0b0',cost:2600,m:.55,r:.2,anim:'aurora',stops:[[0,'#12d99a'],[.25,'#1fb8ff'],[.5,'#8a4dff'],[.75,'#1fb8ff'],[1,'#12d99a']],grad:'linear-gradient(90deg,#12d99a,#1fb8ff 45%,#8a4dff)',shop:1,bundle:1,nw:1},
  {id:'champgold',name:'Champion Gold',c:'#f2c94c',cost:99999,m:1,r:.1,cup:'Gold Cup'},
 ];
 const DECALS=[
  {id:'none',name:'Clean',cost:0},{id:'custom',name:'Your Decal',cost:0,custom:1},{id:'wrap',name:'Your Wrap',cost:0,custom:1},{id:'stripes',name:'Racing Stripes',cost:250},{id:'number',name:'Race Number',cost:300},
  {id:'checker',name:'Checkered',cost:500},{id:'flames',name:'Flames',cost:700},{id:'lightning',name:'Lightning',cost:900},
  {id:'tiger',name:'Tiger',cost:1200},
- {id:'camo',name:'Camo',cost:1400,shop:1},{id:'champion',name:'Champion',cost:99999,cup:'Silver Cup'},{id:'neongrid',name:'Neon Grid',cost:1600,shop:1},{id:'sakura',name:'Sakura',cost:1500,shop:1},{id:'f1',name:'Formula Livery',cost:1500,shop:1,bundle:1},{id:'rallylive',name:'Rally Legend',cost:1300,shop:1,bundle:1},{id:'pinstripe',name:'Pinstripes',cost:1000,shop:1,bundle:1},{id:'sleighride',name:'Sleigh Ride',cost:1500,season:1},{id:'hazard',name:'Hazard Stripes',cost:1100,shop:1,bundle:1},{id:'district',name:'District Lettering',cost:1100,shop:1,bundle:1},{id:'stencil',name:'Bedrock Stencil',cost:1100,shop:1,bundle:1},{id:'claw',name:'Mauler Claws',cost:1100,shop:1,bundle:1},
+ {id:'camo',name:'Camo',cost:1400,shop:1},{id:'champion',name:'Champion',cost:99999,cup:'Silver Cup'},{id:'neongrid',name:'Neon Grid',cost:1600,shop:1},{id:'sakura',name:'Sakura',cost:1500,shop:1},{id:'f1',name:'Formula Livery',cost:1500,shop:1,bundle:1},{id:'rallylive',name:'Rally Legend',cost:1300,shop:1,bundle:1},{id:'pinstripe',name:'Pinstripes',cost:1000,shop:1,bundle:1},{id:'sleighride',name:'Sleigh Ride',cost:1500,season:1},{id:'hazard',name:'Hazard Stripes',cost:1100,shop:1,bundle:1},{id:'district',name:'District Lettering',cost:1100,shop:1,bundle:1},{id:'stencil',name:'Bedrock Stencil',cost:1100,shop:1,bundle:1},{id:'claw',name:'Mauler Claws',cost:1100,shop:1,bundle:1},{id:'sharkbite',name:'Shark Bite',cost:1500,shop:1,nw:1},{id:'splatter',name:'Paint Splatter',cost:1300,shop:1,nw:1},{id:'retrowave',name:'Retro Sunset',cost:1600,shop:1,nw:1},{id:'hexplate',name:'Hex Plate',cost:1400,shop:1,nw:1},{id:'blades',name:'Tribal Blades',cost:1400,shop:1,nw:1},{id:'comet',name:'Comet Tail',cost:1600,shop:1,bundle:1,nw:1},
 ];
 const WHEELS=[
  {id:'classic',name:'Classic 5',cost:0,rim:'#c9ced6',sp:5,sw:.13},
@@ -989,6 +997,11 @@ const WHEELS=[
  {id:'roller',name:'Track Rollers',cost:1100,rim:'#3a3c40',sp:0,sw:0,roller:1,shop:1,bundle:1},
  {id:'chomper',name:'Mud Chompers',cost:1200,rim:'#1d1f24',sp:0,sw:0,monster:1,cap:'#ff6a1a',shop:1,bundle:1},
  {id:'flamewheel',name:'Flame Wheels',cost:2000,rim:'#ff5a00',sp:5,sw:.12,glow:'#ff7a00',flame:1,season:1,crate:1},
+ {id:'rosegold',name:'Rose Gold',cost:1400,rim:'#e7a68f',sp:10,sw:.05,lip:1,shop:1,nw:1},
+ {id:'blade',name:'Star Blade',cost:1500,rim:'#2a2d33',sp:5,sw:.2,cap:'#ff3b3b',shop:1,nw:1},
+ {id:'triblade',name:'Tri-Blade',cost:1400,rim:'#d8dde3',sp:3,sw:.3,short:0,cap:'#14161b',shop:1,nw:1},
+ {id:'toxicw',name:'Toxic Glow',cost:1600,rim:'#101318',sp:7,sw:.08,glow:'#7dff2b',shop:1,nw:1},
+ {id:'frost',name:'Frost Crystal',cost:1800,rim:'#cfeeff',sp:12,sw:.04,glow:'#6fd8ff',lip:1,shop:1,bundle:1,nw:1},
  {id:'slick',name:'Racing Slicks',cost:1200,rim:'#1a1c20',sp:10,sw:.05,cap:'#ffd23f',shop:1,bundle:1},
 ];
 const SMOKES=[
@@ -996,9 +1009,9 @@ const SMOKES=[
  {id:'blue',name:'Ice',cost:250,c:'#3fa9ff'},{id:'green',name:'Toxic',cost:300,c:'#59ff6a'},
  {id:'purple',name:'Violet',cost:400,c:'#b45cff'},{id:'gold',name:'Gold',cost:800,c:'#ffd23f'},
  {id:'rainbow',name:'Rainbow',cost:2000,c:'rainbow'},
- {id:'fire',name:'Inferno',cost:1600,c:'fire',shop:1},{id:'galaxy',name:'Galaxy',cost:1800,c:'galaxy',shop:1},{id:'diesel',name:'Diesel Soot',cost:900,c:'#3b3d40',shop:1,bundle:1},{id:'chalk',name:'Chalk Dust',cost:1000,c:'chalk',shop:1,bundle:1},{id:'quarrydust',name:'Quarry Dust',cost:1000,c:'#a6845a',shop:1,bundle:1},{id:'mudspray',name:'Mud Spray',cost:1000,c:'mud',shop:1,bundle:1},{id:'snowfall',name:'Snowfall',cost:1500,c:'snow',season:1},
+ {id:'fire',name:'Inferno',cost:1600,c:'fire',shop:1},{id:'galaxy',name:'Galaxy',cost:1800,c:'galaxy',shop:1},{id:'diesel',name:'Diesel Soot',cost:900,c:'#3b3d40',shop:1,bundle:1},{id:'chalk',name:'Chalk Dust',cost:1000,c:'chalk',shop:1,bundle:1},{id:'quarrydust',name:'Quarry Dust',cost:1000,c:'#a6845a',shop:1,bundle:1},{id:'mudspray',name:'Mud Spray',cost:1000,c:'mud',shop:1,bundle:1},{id:'snowfall',name:'Snowfall',cost:1500,c:'snow',season:1},{id:'sunset',name:'Sunset Haze',cost:1400,c:'sunset',shop:1,nw:1},{id:'cotton',name:'Cotton Candy',cost:1400,c:'cotton',shop:1,nw:1},{id:'embers',name:'Ash & Ember',cost:1700,c:'ember',shop:1,nw:1},{id:'ink',name:'Ink Cloud',cost:1200,c:'ink',shop:1,nw:1},{id:'aurorasm',name:'Aurora Mist',cost:1800,c:'aurora',shop:1,bundle:1,nw:1},
 ];
-const SMOKE_MIX={mud:['#5a3b22','#7a5232','#3e2816','#8a6a45','#6b4a2c'],ember:['#ffb02a','#ff6a00','#ffd04a','#ff3b00'],chalk:['#ffffff','#ffd6e7','#cfe8ff','#fff3b0','#d7ffd9'],fire:['#ff3b00','#ff7a00','#ffc300'],galaxy:['#6a3dff','#2f8bff','#ff4fd8','#ffffff']};
+const SMOKE_MIX={sunset:['#ffd36a','#ff7a3a','#ff3b6b','#b03bff'],cotton:['#ffb7d5','#9fd8ff','#ffffff','#ffd0ec'],ink:['#2c1f66','#4a2fa0','#1a1440','#5b3bc4'],aurora:['#12d99a','#1fb8ff','#8a4dff','#7dffd0'],mud:['#5a3b22','#7a5232','#3e2816','#8a6a45','#6b4a2c'],ember:['#ffb02a','#ff6a00','#ffd04a','#ff3b00'],chalk:['#ffffff','#ffd6e7','#cfe8ff','#fff3b0','#d7ffd9'],fire:['#ff3b00','#ff7a00','#ffc300'],galaxy:['#6a3dff','#2f8bff','#ff4fd8','#ffffff']};
 const UPGRADES=[
  {id:'engine',name:'Engine',desc:'Top speed & horsepower',base:300},
  {id:'trans',name:'Transmission',desc:'More gears, quicker shifts',base:250},
@@ -1012,8 +1025,8 @@ const upCost=(u,lv)=>Math.round(u.base*2*Math.pow(1.75,lv)/10)*10;
 const EARN=.5; // coin earnings multiplier (halved 2026-11-27)
 const CAT={body:BODIES,paint:PAINTS,decal:DECALS,wheel:WHEELS,smoke:SMOKES};
 /* ================= CRATE FX COSMETICS (underglow, nitro flames, trails, animated paints, flame wheels, phoenix) ================= */
-const GLOWS=[{id:'none',name:'No Underglow',cost:0},{id:'gcyan',name:'Neon Cyan',c:'#19e6ff',cost:1000,season:1,crate:1},{id:'glime',name:'Neon Lime',c:'#7dff2b',cost:1000,season:1,crate:1},{id:'gpink',name:'Neon Pink',c:'#ff2bd6',cost:1000,season:1,crate:1},{id:'gviolet',name:'Neon Violet',c:'#9b5cff',cost:1000,season:1,crate:1}];
-const NITROS=[{id:'orange',name:'Classic Flame',c:'#ff7a1a',c2:'#ffe08a',cost:0},{id:'nblue',name:'Blue Plasma',c:'#2f7bff',c2:'#d0f2ff',cost:1000,season:1,crate:1},{id:'ngreen',name:'Toxic Flame',c:'#2bff3d',c2:'#eaffcc',cost:1000,season:1,crate:1},{id:'npink',name:'Pink Blaze',c:'#ff2bb0',c2:'#ffd9f2',cost:1000,season:1,crate:1}];
+const GLOWS=[{id:'none',name:'No Underglow',cost:0},{id:'gcyan',name:'Neon Cyan',c:'#19e6ff',cost:1000,season:1,crate:1},{id:'glime',name:'Neon Lime',c:'#7dff2b',cost:1000,season:1,crate:1},{id:'gpink',name:'Neon Pink',c:'#ff2bd6',cost:1000,season:1,crate:1},{id:'gviolet',name:'Neon Violet',c:'#9b5cff',cost:1000,season:1,crate:1},{id:'gsunset',name:'Sunset Orange',c:'#ff6a1a',cost:1500,shop:1,nw:1},{id:'gred',name:'Blood Red',c:'#ff1a2e',cost:1500,shop:1,nw:1},{id:'gice',name:'Ice White',c:'#bfeaff',cost:1500,shop:1,bundle:1,nw:1}];
+const NITROS=[{id:'orange',name:'Classic Flame',c:'#ff7a1a',c2:'#ffe08a',cost:0},{id:'nblue',name:'Blue Plasma',c:'#2f7bff',c2:'#d0f2ff',cost:1000,season:1,crate:1},{id:'ngreen',name:'Toxic Flame',c:'#2bff3d',c2:'#eaffcc',cost:1000,season:1,crate:1},{id:'npink',name:'Pink Blaze',c:'#ff2bb0',c2:'#ffd9f2',cost:1000,season:1,crate:1},{id:'nviolet',name:'Void Flame',c:'#8a2bff',c2:'#f0d8ff',cost:1500,shop:1,nw:1},{id:'ngold',name:'Gold Flame',c:'#ffb800',c2:'#fff3c0',cost:1500,shop:1,nw:1},{id:'nwhite',name:'White Hot',c:'#9fdcff',c2:'#ffffff',cost:1500,shop:1,nw:1}];
 const TRAILS=[{id:'none',name:'No Trail',cost:0},{id:'light',name:'Light Trails',cost:2000,season:1,crate:1},{id:'lightning',name:'Lightning Trail',cost:3000,season:1,crate:1},{id:'ghost',name:'Ghost Mode',cost:4000,season:1,crate:1}];
 CAT.glow=GLOWS;CAT.nitro=NITROS;CAT.trail=TRAILS;
 const ADD=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o??1,blending:THREE.AdditiveBlending,depthWrite:false});
@@ -1025,13 +1038,17 @@ let _lavaT=null;function lavaTex(){if(_lavaT)return _lavaT;const S_=256,a=canvas
   x=nx;y=ny;a0+=(Math.random()-.5)*.9;if(d<2&&Math.random()<.08)crack(x,y,a0+(Math.random()<.5?1:-1)*rnd(.6,1.2),Math.floor(len*.5),w*.6,d+1);}};
  for(let i=0;i<7;i++)crack(Math.random()*S_,Math.random()*S_,Math.random()*6.3,rnd(18,40),rnd(1.5,3),0);
  const m=texFrom(a),em=texFrom(b);for(const t of[m,em]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(.55,.55);}_lavaT={map:m,em};return _lavaT;}
+const _gdT={};function gradTex(stops){const k=JSON.stringify(stops);if(_gdT[k])return _gdT[k];const c=canvasEl(256,4),g=c.getContext('2d'),gr=g.createLinearGradient(0,0,256,0);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,256,4);return _gdT[k]=texFrom(c);}
+let _cbT=null;function paintCarbonTex(){if(_cbT)return _cbT;const S_=64,c=canvasEl(S_,S_),g=c.getContext('2d');g.fillStyle='#0e0f12';g.fillRect(0,0,S_,S_);const h=S_/4;
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=i*h,y=j*h,hor=(i+j)%2===0,gr=hor?g.createLinearGradient(x,y,x,y+h):g.createLinearGradient(x,y,x+h,y);gr.addColorStop(0,'#141519');gr.addColorStop(.5,'#5a5e68');gr.addColorStop(1,'#141519');g.fillStyle=gr;g.fillRect(x+.5,y+.5,h-1,h-1);}
+ const t=texFrom(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.6,1.6);return _cbT=t;}
 let _fgT=null;function flameGradTex(){if(_fgT)return _fgT;const c=canvasEl(256,4),g=c.getContext('2d'),gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'#5a0600');gr.addColorStop(.2,'#a01000');gr.addColorStop(.5,'#ff3b00');gr.addColorStop(.78,'#ffa000');gr.addColorStop(1,'#ffe27a');g.fillStyle=gr;g.fillRect(0,0,256,4);return _fgT=texFrom(c);}
 let _ugT=null;function ugTex(){if(_ugT)return _ugT;const c=canvasEl(128,256),g=c.getContext('2d');g.filter='blur(16px)';g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(30,30,68,196,30):g.rect(30,30,68,196);g.fill();g.filter='none';return _ugT=texFrom(c);}
 function featherTex(){const c=canvasEl(256,64),g=c.getContext('2d');const gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'rgba(255,246,192,1)');gr.addColorStop(.3,'rgba(255,176,32,1)');gr.addColorStop(.7,'rgba(255,74,0,.9)');gr.addColorStop(1,'rgba(200,0,0,0)');
  g.fillStyle=gr;g.beginPath();g.moveTo(0,22);g.quadraticCurveTo(140,0,256,30);g.quadraticCurveTo(140,64,0,42);g.closePath();g.fill();return texFrom(c);}
 let _featT=null;
 function fxBuild(root,cfg,B,W,Pt,paintMat,bodyG,inner,P){const L=B.l/2,fx={t:Math.random()*10,flames:[]};
- if(Pt.anim){fx.paint=paintMat;fx.anim=Pt.anim;if(Pt.anim==='flamegrad'){const t=flameGradTex().clone();t.needsUpdate=true;t.repeat.set(1/B.l,1);t.offset.set(.5,0);paintMat.map=t;paintMat.color.set('#ffffff');paintMat.emissive.set('#ff3000');paintMat.emissiveMap=t;paintMat.emissiveIntensity=.25;paintMat.needsUpdate=true;}if(Pt.anim==='lava'){const t=lavaTex();paintMat.map=t.map;paintMat.emissiveMap=t.em;paintMat.emissive.set('#ff5a00');paintMat.emissiveIntensity=1;paintMat.color.set('#ffffff');paintMat.roughness=.7;paintMat.metalness=.1;paintMat.needsUpdate=true;}}
+ if(Pt.anim){fx.paint=paintMat;fx.anim=Pt.anim;if(Pt.anim==='flamegrad'){const t=flameGradTex().clone();t.needsUpdate=true;t.repeat.set(1/B.l,1);t.offset.set(.5,0);paintMat.map=t;paintMat.color.set('#ffffff');paintMat.emissive.set('#ff3000');paintMat.emissiveMap=t;paintMat.emissiveIntensity=.25;paintMat.needsUpdate=true;}if(Pt.anim==='fade'||Pt.anim==='aurora'){const t=gradTex(Pt.stops).clone();t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(Pt.anim==='aurora'?.8/B.l:1/B.l,1);t.offset.set(.5,0);paintMat.map=t;paintMat.color.set('#ffffff');if(Pt.anim==='aurora'){paintMat.emissive.set('#ffffff');paintMat.emissiveMap=t;paintMat.emissiveIntensity=.18;}paintMat.needsUpdate=true;fx.ptex=t;}if(Pt.anim==='carbon'){const t=paintCarbonTex();paintMat.map=t;paintMat.color.set('#ffffff');paintMat.needsUpdate=true;}if(Pt.anim==='lava'){const t=lavaTex();paintMat.map=t.map;paintMat.emissiveMap=t.em;paintMat.emissive.set('#ff5a00');paintMat.emissiveIntensity=1;paintMat.color.set('#ffffff');paintMat.roughness=.7;paintMat.metalness=.1;paintMat.needsUpdate=true;}}
  const G=cfg.glow&&GLOWS.find(g=>g.id===cfg.glow);
  if(G&&G.c){const m=new THREE.Mesh(new THREE.PlaneGeometry(B.w*3,B.l*1.7),new THREE.MeshBasicMaterial({map:ugTex(),color:G.c,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.13;m.renderOrder=2;inner.add(m);
   for(const s of[-1,1]){const tube=new THREE.Mesh(new THREE.BoxGeometry(.05,.04,B.l*.7),new THREE.MeshBasicMaterial({color:G.c}));tube.position.set(s*(B.w/2-.2),B.yb+.02,0);bodyG.add(tube);}fx.glow=m;}
@@ -1075,6 +1092,7 @@ function fxBuild(root,cfg,B,W,Pt,paintMat,bodyG,inner,P){const L=B.l/2,fx={t:Mat
 function fxTick(root,dt,o){const fx=root.userData.fx;if(!fx)return;fx.t+=dt;const t=fx.t;
  if(fx.anim==='prism')fx.paint.color.setHSL((t*.25)%1,.95,.55);
  if(fx.anim==='flamegrad')fx.paint.emissiveIntensity=.22+.1*Math.sin(t*2.6);
+ if(fx.anim==='aurora'&&fx.ptex){fx.ptex.offset.x=.5+t*.06;fx.paint.emissiveIntensity=.16+.08*Math.sin(t*1.7);}
  if(fx.anim==='lava')fx.paint.emissiveIntensity=.8+.55*Math.sin(t*2.2)+.2*Math.sin(t*7.1);
  if(fx.glow)fx.glow.material.opacity=.85+.15*Math.sin(t*3.2);
  fx.bk=lerp(fx.bk||0,o.boost?1:0,1-Math.exp(-14*dt));
@@ -1126,9 +1144,10 @@ function phoenixCry(){if(!AC||S.muted)return;try{const t=AC.currentTime,o=AC.cre
  const len=.6,b=AC.createBuffer(1,Math.floor(AC.sampleRate*len),AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);
  const n=AC.createBufferSource(),nf=AC.createBiquadFilter(),ng=AC.createGain();n.buffer=b;nf.type='bandpass';nf.frequency.setValueAtTime(350,t);nf.frequency.exponentialRampToValueAtTime(3200,t+.5);ng.gain.value=.2;n.connect(nf);nf.connect(ng);ng.connect(AC.destination);n.start(t);}catch(e){}}
 
-const TYPE_NAME={body:'Body',paint:'Paint',decal:'Decal',wheel:'Wheels',smoke:'Smoke'};
+const TYPE_NAME={body:'Body',paint:'Paint',decal:'Decal',wheel:'Wheels',smoke:'Smoke',glow:'Underglow',nitro:'Nitro',trail:'Trail'};
 const TABS=[['body','Body'],['paint','Paint'],['decal','Decals'],['wheel','Wheels'],['smoke','Smoke'],['glow','Underglow'],['nitro','Nitro'],['trail','Trails'],['upgrade','Upgrades']];
 const BUNDLES=[
+ {id:'aurorapack',col:'#22e0b0',name:'Aurora Pack',items:[['paint','aurora'],['decal','comet'],['wheel','frost'],['smoke','aurorasm'],['glow','gice']]},
  {id:'street',col:'#ffd23f',name:'Street Starter',items:[['body','hatch'],['paint','yellow'],['decal','stripes'],['wheel','black']]},
  {id:'goldpack',col:'#e0b040',name:'Gold Rush Pack',items:[['paint','gold'],['wheel','mesh'],['smoke','gold']]},
  {id:'stilettopack',col:'#a6ff00',name:'Stiletto Pack',items:[['body','stiletto'],['paint','lime'],['wheel','black']],extra:'V12 Twin-Turbo engine'},
@@ -1510,6 +1529,29 @@ function decalArt(g,B,P,decal,paint,num){
   case 'district':{g.fillStyle='#14161b';g.fillRect(0,bb+bh*.1,l,bh*.06);g.fillRect(0,bb+bh*.86,l,bh*.06);
    const m=g.getTransform(),pt=m.transformPoint(new DOMPoint(l*.5,bb+bh*.48)),sc=Math.hypot(m.a,m.b),fs=Math.min(bh*.42,l*.075)*sc;g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle='#14161b';g.font=`900 ${fs}px Inter,Arial`;g.textAlign='center';g.textBaseline='middle';
    g.fillText('HEAT DISTRICT',pt.x,pt.y-fs*.28);g.font=`800 ${fs*.42}px Inter,Arial`;g.fillText('SCHOOLS · ROUTE '+num,pt.x,pt.y+fs*.52);g.restore();}break;
+  case 'sharkbite':{const x0=l*.03,mw=l*.3,my=bb+bh*.3,mh=bh*.56;g.fillStyle='#2a0d12';g.beginPath();g.moveTo(x0,my);g.quadraticCurveTo(x0+mw*.7,my-bh*.08,x0+mw,my+mh*.5);g.quadraticCurveTo(x0+mw*.7,my+mh*1.05,x0,my+mh);g.closePath();g.fill();
+   g.fillStyle='#f4f6f8';const tooth=(x0,y0,dir,n,w,h)=>{for(let i=0;i<n;i++){const x=x0+i*w;g.beginPath();g.moveTo(x,y0);g.lineTo(x+w,y0);g.lineTo(x+w*.5,y0+dir*h*(1-i/n*.45));g.closePath();g.fill();}};
+   tooth(x0,my+mh*.96,-1,7,mw*.12,mh*.36);tooth(x0,my+mh*.04,1,7,mw*.12,mh*.3);
+   g.strokeStyle='#14161b';g.lineWidth=.06;g.lineCap='round';for(let k=0;k<3;k++){const x=l*.4+k*.18;g.beginPath();g.moveTo(x,bb+bh*.82);g.quadraticCurveTo(x-.1,bb+bh*.5,x,bb+bh*.18);g.stroke();}
+   g.fillStyle='#0b0c0e';g.beginPath();g.arc(l*.2,bb+bh*.88,bh*.1,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(l*.2-bh*.03,bb+bh*.91,bh*.03,0,7);g.fill();}break;
+  case 'splatter':{const cols=['#ff2bd6','#19e6ff','#ffe14d','#7dff2b'];for(let i=0;i<14;i++){const x=R()*l,y=bb+R()*(P.maxTop-bb),r=.08+R()*.16;g.fillStyle=cols[i%4];
+    g.beginPath();for(let k=0;k<=14;k++){const a=k/14*Math.PI*2,rr=r*(.7+R()*.5);k?g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();
+    for(let k=0;k<5;k++){const a=R()*6.3,d=r*(1.3+R()*1.2);g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,r*(.08+R()*.14),0,7);g.fill();}
+    if(R()<.6){const dw=r*.18,dl=r*(.8+R()*1.4);g.fillRect(x-dw/2+r*.2,y-dl,dw,dl);g.beginPath();g.arc(x+r*.2,y-dl,dw*.8,0,7);g.fill();}}}break;
+  case 'retrowave':{const cols=['#ffe14d','#ff9a1f','#ff3b6b','#b03bff'],th=bh*.1,gap=bh*.04;
+   for(let i=0;i<4;i++){const y=bb+bh*.18+i*(th+gap);g.fillStyle=cols[i];g.beginPath();g.moveTo(l*.04,y);g.lineTo(l*.62,y);g.lineTo(l*.78+i*.06,P.maxTop+.3);g.lineTo(l*.78+i*.06+th*1.6,P.maxTop+.3);g.lineTo(l*.62+th*1.6,y+th);g.lineTo(l*.04,y+th);g.closePath();g.fill();}
+  }break;
+  case 'comet':{const cx=l*.18,cy=bb+bh*.55,tl=l*.76;g.save();g.shadowColor='#5ff7ff';g.shadowBlur=8;const gr=g.createLinearGradient(cx,0,cx+tl,0);gr.addColorStop(0,'rgba(190,250,255,1)');gr.addColorStop(.25,'rgba(40,240,210,1)');gr.addColorStop(.6,'rgba(70,130,255,.8)');gr.addColorStop(1,'rgba(180,92,255,0)');
+   g.fillStyle=gr;g.beginPath();g.moveTo(cx,cy+bh*.24);g.quadraticCurveTo(cx+tl*.5,cy+bh*.34,cx+tl,cy+bh*.42);g.quadraticCurveTo(cx+tl*.5,cy-bh*.06,cx,cy-bh*.24);g.closePath();g.fill();
+   g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=.018;for(const o of[-.05,.05]){g.beginPath();g.moveTo(cx,cy+o*bh);g.quadraticCurveTo(cx+tl*.45,cy+o*bh*1.6+bh*.08,cx+tl*.85,cy+bh*.2+o*bh*2);g.stroke();}
+   g.fillStyle='#ffffff';g.beginPath();for(let k=0;k<8;k++){const a=k/8*Math.PI*2,r=k%2?bh*.1:bh*.3;k?g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r):g.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}g.closePath();g.fill();g.restore();
+   g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<30;i++){g.beginPath();g.arc(R()*l,bb+R()*(P.maxTop-bb),.006+R()*.014,0,7);g.fill();}}break;
+  case 'hexplate':{const s=.11,h=s*Math.sqrt(3);g.strokeStyle=A;g.lineWidth=.016;
+   for(let r=0;r*h*.5<bh*.75;r++)for(let i=-1;i*s*3<l+s*3;i++){const x=i*s*3+(r%2?s*1.5:0),y=bb+r*h*.5;g.globalAlpha=Math.max(0,1-r*h*.5/(bh*.75));g.beginPath();for(let k=0;k<6;k++){const a=k/6*Math.PI*2;k?g.lineTo(x+Math.cos(a)*s*.92,y+Math.sin(a)*s*.92):g.moveTo(x+Math.cos(a)*s*.92,y+Math.sin(a)*s*.92);}g.closePath();g.stroke();}
+   g.globalAlpha=1;g.fillStyle=A;g.fillRect(0,bb+bh*.78,l,.035);g.fillStyle='#14161b';g.fillRect(0,bb+bh*.78+.035,l,.015);}break;
+  case 'blades':{const blade=(x0,y0,x1,y1,c,w)=>{g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+x1)/2,y0+w*1.6,x1,y1);g.quadraticCurveTo((x0+x1)/2+w,y0-w*.2,x0+w*.6,y0-w*.9);g.closePath();g.fill();g.strokeStyle=A;g.lineWidth=.025;g.stroke();};
+   for(const[lw,col]of[[0,'#14161b']]){g.fillStyle=col;blade(l*.05,bb+bh*.35,l*.7,bb+bh*.9,col,bh*.22);blade(l*.12,bb+bh*.2,l*.55,bb+bh*.45,col,bh*.14);blade(l*.5,bb+bh*.28,l*.96,bb+bh*.62,col,bh*.13);}
+   g.strokeStyle=A;g.lineWidth=.02;g.beginPath();g.moveTo(l*.08,bb+bh*.44);g.quadraticCurveTo(l*.38,bb+bh*.74,l*.7,bb+bh*.9);g.stroke();}break;
   case 'sakura':{g.strokeStyle='#3a2420';g.lineWidth=.05;g.beginPath();g.moveTo(0,bb+bh*.2);g.quadraticCurveTo(l*.4,bb+bh*.9,l,bb+bh*.6);g.stroke();
    for(let i=0;i<26;i++){const x=R()*l,y=bb+R()*bh,r=.045+R()*.04;g.fillStyle=R()<.5?'#ffb7d5':'#ff8cc0';for(let k=0;k<5;k++){const a=k/5*Math.PI*2;g.beginPath();g.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,r*.75,0,7);g.fill();}g.fillStyle='#ffe066';g.beginPath();g.arc(x,y,r*.4,0,7);g.fill();}}break;
  }
@@ -2204,7 +2246,7 @@ function iconFor(type,it,cls){
  if(type==='trail'){const bg={none:'#161a22',light:'linear-gradient(176deg,transparent 38%,#ff2b6a 40%,#ff8ab0 42%,transparent 44%),linear-gradient(184deg,transparent 54%,#ff2b6a 56%,#ff8ab0 58%,transparent 60%),#0d0f16',lightning:'#0d0f16',ghost:'linear-gradient(90deg,#3fd8ff11,#3fd8ff44 40%,#3fd8ff88 70%,#bff4ff),#0d0f16'}[it.id];
   return `<div class="sw" style="background:${bg};position:relative">${it.id==='lightning'?'<svg viewBox="0 0 100 46" style="position:absolute;inset:0;width:100%;height:100%"><path d="M4 22 L22 14 L30 28 L48 12 L58 30 L74 16 L96 24" stroke="#57c8ff" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M4 22 L22 14 L30 28 L48 12 L58 30 L74 16 L96 24" stroke="#fff" stroke-width="1.5" fill="none"/></svg>':''}</div>`;}
  if(type==='paint')return `<div class="sw" style="background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,${it.m>.8?.85:.45}),transparent 45%),linear-gradient(160deg,${it.c},${it.c} 55%,rgba(0,0,0,.5))"></div>`;
- if(type==='smoke'){const bgs={mud:'radial-gradient(circle at 30% 40%,#8a6a45 0,#6b4a2c 22%,transparent 30%),radial-gradient(circle at 62% 58%,#7a5232 0,#5a3b22 30%,transparent 46%),radial-gradient(circle at 50% 50%,#4a3020 0,#3e2816 40%,transparent 70%)',quarrydust:'radial-gradient(circle at 40% 45%,#e8d2ac 0,#b8946a 38%,#8a6a45 56%,transparent 72%)',chalk:'radial-gradient(circle at 35% 40%,#fff 0,#ffd6e7 22%,#cfe8ff 42%,#fff3b0 58%,transparent 72%)',rainbow:'conic-gradient(#ff3b3b,#ffd23f,#59ff6a,#3fa9ff,#b45cff,#ff3b3b)',fire:'radial-gradient(circle at 50% 70%,#ffd000,#ff7a00 40%,#ff3b00 65%,transparent 75%)',galaxy:'radial-gradient(circle at 40% 40%,#fff 0,#ff4fd8 12%,#6a3dff 40%,#2f8bff 60%,transparent 75%)'};
+ if(type==='smoke'){const bgs={sunset:'radial-gradient(circle at 32% 40%,#ffd36a 0,#ff7a3a 24%,transparent 40%),radial-gradient(circle at 64% 58%,#ff3b6b 0,#b03bff 34%,transparent 56%)',cotton:'radial-gradient(circle at 34% 42%,#fff 0,#ffb7d5 26%,transparent 44%),radial-gradient(circle at 64% 56%,#9fd8ff 0,#ffd0ec 36%,transparent 60%)',ember:'radial-gradient(circle at 40% 60%,#ffd04a 0,#ff6a00 12%,transparent 20%),radial-gradient(circle at 66% 36%,#ffb02a 0,transparent 10%),radial-gradient(circle at 50% 50%,#4a4442 0,#2a2624 40%,transparent 70%)',ink:'radial-gradient(circle at 40% 45%,#3a2a80 0,#2c1f66 30%,#1a1440 50%,transparent 72%)',aurora:'radial-gradient(circle at 30% 45%,#7dffd0 0,#12d99a 24%,transparent 40%),radial-gradient(circle at 66% 52%,#1fb8ff 0,#8a4dff 34%,transparent 58%)',mud:'radial-gradient(circle at 30% 40%,#8a6a45 0,#6b4a2c 22%,transparent 30%),radial-gradient(circle at 62% 58%,#7a5232 0,#5a3b22 30%,transparent 46%),radial-gradient(circle at 50% 50%,#4a3020 0,#3e2816 40%,transparent 70%)',quarrydust:'radial-gradient(circle at 40% 45%,#e8d2ac 0,#b8946a 38%,#8a6a45 56%,transparent 72%)',chalk:'radial-gradient(circle at 35% 40%,#fff 0,#ffd6e7 22%,#cfe8ff 42%,#fff3b0 58%,transparent 72%)',rainbow:'conic-gradient(#ff3b3b,#ffd23f,#59ff6a,#3fa9ff,#b45cff,#ff3b3b)',fire:'radial-gradient(circle at 50% 70%,#ffd000,#ff7a00 40%,#ff3b00 65%,transparent 75%)',galaxy:'radial-gradient(circle at 40% 40%,#fff 0,#ff4fd8 12%,#6a3dff 40%,#2f8bff 60%,transparent 75%)'};
   if(it.c==='snow')return `<div class="sw snowsw"><svg viewBox="0 0 24 24" style="left:30%;top:50%;width:30px"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg viewBox="0 0 24 24" style="left:62%;top:36%;width:20px"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg viewBox="0 0 24 24" style="left:76%;top:68%;width:14px"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg></div>`;
   return `<div class="sw" style="background:${bgs[it.c]||`radial-gradient(circle,${it.c} 0,${it.c}88 35%,transparent 70%)`};background-color:#161a22"></div>`;}
  return `<canvas data-ic="${type}:${it.id}" width="200" height="96"></canvas>`;
@@ -2337,8 +2379,9 @@ $('#chalList').addEventListener('click',e=>{const c=e.target.closest('[data-clai
 $('#chalBack').onclick=openGarage;$('#chalBtn').onclick=openChal;
 (()=>{const v=$('#chal');let down=false,lx=0;v.addEventListener('pointerdown',e=>{if(e.target.closest('button,#chalCard,#chalGP'))return;down=true;lx=e.clientX;spinV=0;});
  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-lx;lx=e.clientX;spin+=dx*.012;spinV=dx*.012;});addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);})();
+function newArrivals(){const o=[];for(const t of['paint','decal','wheel','smoke','glow','nitro'])for(const it of CAT[t])if(it.nw&&!it.bundle)o.push({type:t,it,price:it.cost,nw:1});return o;}
 function featured(){
- const r=mulberry(today()*7919+13),pool=allCos().filter(x=>!x.it.bundle);
+ const r=mulberry(today()*7919+13),pool=allCos().filter(x=>!x.it.bundle&&!x.it.nw);
  const ex=pool.filter(x=>x.it.shop),reg=pool.filter(x=>!x.it.shop);
  const take=(arr,n)=>{const a=arr.slice(),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o;};
  return take(ex,3).map(x=>({...x,price:x.it.cost})).concat(take(reg,3).map(x=>({...x,price:Math.round(x.it.cost*.75/10)*10,sale:1})));
@@ -2353,11 +2396,12 @@ function renderShop(){
  h+=`<div class="sec"><b>BUNDLES</b><small>Swipe · tap the car to try it on</small></div><div class="bscroll">`;
  BUNDLES.forEach(b=>{const{left,price}=bundlePrice(b),full=b.items.reduce((t,[ty,id])=>t+find(ty,id).cost,0),own=!left.length,col=b.col||'#ff6b1a';
   h+=`<div class="bcard" style="--bc:${col}"><div class="bhero" data-trybund="${b.id}"><img data-bimg="${b.id}" alt="">${own?'<span class="bown">OWNED ✓</span>':''}<span class="bsave">SAVE 30%</span></div>
-  <div class="bbody"><div class="bname">${b.name}</div><div class="bchips">${b.items.map(([t,id])=>`<span class="bchip ${owns(t,id)?'ok':''}">${find(t,id).custom===1?iconFor(t,find(t,id)):`<img class="shot" data-shot="${t}:${id}" alt="">`}${find(t,id).name}</span>`).join('')}${b.extra?`<span class="bchip"><span class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff;font-size:12px">♪</span>${b.extra}</span>`:''}</div>
+  <div class="bbody"><div class="bname">${b.name}</div><div class="bchips">${b.items.map(([t,id])=>`<span class="bchip ${owns(t,id)?'ok':''}">${find(t,id).custom===1||FXT.includes(t)?iconFor(t,find(t,id)):`<img class="shot" data-shot="${t}:${id}" alt="">`}${find(t,id).name}</span>`).join('')}${b.extra?`<span class="bchip"><span class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff;font-size:12px">♪</span>${b.extra}</span>`:''}</div>
   <div class="bfoot"><button class="tryb" data-trybund="${b.id}">${TRY_IC} TRY ON</button>${own?'<span class="sbuy own" style="margin-left:auto">OWNED <svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></span>':`${left.length===b.items.length?`<s style="margin-left:auto">${full}</s>`:''}<button class="sbuy ${S.coins<price?'no':''}" data-bund="${b.id}" ${left.length===b.items.length?'style="margin-left:0"':''}><span class="coin"><i></i>${price}</span></button>`}</div></div></div>`;});
+ const NA=newArrivals(),nf=FEAT.length;FEAT=FEAT.concat(NA);const NAown=NA.filter(f=>owns(f.type,f.it.id)).length;
  h+=`</div><div class="sec"><b>FEATURED</b><small>Refreshes in ${timeLeft()}</small></div><div class="row3">`;
- FEAT.forEach((f,i)=>{const own=owns(f.type,f.it.id);
-  h+=`<div class="sitem ${f.it.shop?'ex':''}">${f.type!=='smoke'?`<button class="tryb" data-tryfeat="${i}">${TRY_IC}</button>`:''}${f.it.shop?'<span class="tag ex"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></svg> EXCLUSIVE</span>':f.sale?'<span class="tag">-25%</span>':''}<img class="shot" data-shot="${f.type}:${f.it.id}" alt=""><div class="ty">${TYPE_NAME[f.type]}</div><div class="nm">${f.it.name}</div>
+ FEAT.forEach((f,i)=>{if(i===nf)h+=`</div><div class="sec"><b>NEW ARRIVALS</b><small>v${VERSION} drop · ${NAown}/${NA.length} owned</small></div><div class="row3">`;const own=owns(f.type,f.it.id);
+  h+=`<div class="sitem ${f.it.shop?'ex':''}">${f.type!=='smoke'?`<button class="tryb" data-tryfeat="${i}">${TRY_IC}</button>`:''}${f.nw?'<span class="tag nw">NEW</span>':f.it.shop?'<span class="tag ex"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></svg> EXCLUSIVE</span>':f.sale?'<span class="tag">-25%</span>':''}${FXT.includes(f.type)?iconFor(f.type,f.it):`<img class="shot" data-shot="${f.type}:${f.it.id}" alt="">`}<div class="ty">${TYPE_NAME[f.type]}</div><div class="nm">${f.it.name}</div>
   <div class="pr">${f.sale&&!own?`<s>${f.it.cost}</s>`:'<span></span>'}${own?'<span class="sbuy own">OWNED <svg class="ic" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></span>':`<button class="sbuy ${S.coins<f.price?'no':''}" data-feat="${i}"><span class="coin"><i></i>${f.price}</span></button>`}</div></div>`;});
  h+=`</div><div class="sec"><b>CRATES</b><small>Duplicates refund coins</small></div><div class="row3">`;
  CRATES.forEach(c=>{h+=`<div class="sitem crate ${c.id==='prem'?'ex':''}"><div class="cbox" style="background:${c.col}"></div><div class="nm">${c.name}</div><div style="font-size:11px;color:var(--mut);font-weight:600">${c.desc}</div><button class="sbuy ${S.coins<c.cost?'no':''}" data-crate="${c.id}"><span class="coin"><i></i>${c.cost}</span></button></div>`;});
@@ -2392,7 +2436,7 @@ function renderTry(){
  const T=TRY,own=T.items.every(([t,id])=>owns(t,id));
  $('#tryTag').textContent=T.b?'BUNDLE':(T.f.it.shop?'EXCLUSIVE ':'')+TYPE_NAME[T.f.type].toUpperCase();
  $('#tryName').textContent=T.b?T.b.name:T.f.it.name;
- let h=T.items.map(([t,id])=>{const it=find(t,id);return `<div class="ti">${it.custom===1?iconFor(t,it):`<img class="shot" data-shot="${t}:${it.id}" alt="">`}<div>${it.name}<small>${TYPE_NAME[t].toUpperCase()}</small></div>${owns(t,id)?'<span class="ok">OWNED</span>':''}</div>`;}).join('');
+ let h=T.items.map(([t,id])=>{const it=find(t,id);return `<div class="ti">${it.custom===1||FXT.includes(t)?iconFor(t,it):`<img class="shot" data-shot="${t}:${it.id}" alt="">`}<div>${it.name}<small>${TYPE_NAME[t].toUpperCase()}</small></div>${owns(t,id)?'<span class="ok">OWNED</span>':''}</div>`;}).join('');
  const bod=T.items.find(([t])=>t==='body');
  if(bod&&ENG[bod[1]])h+=`<div class="ti"><div class="sw" style="display:grid;place-items:center;background:#161a22;color:#8fd3ff"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><div>${ENG[bod[1]].name}<small>ENGINE SOUND</small></div></div>`;
  $('#tryList').innerHTML=h;drawIcons($('#tryList'));queueShots($('#tryList'));
@@ -7351,7 +7395,7 @@ function carShot(cfg,W,H,view){W=W||640;H=H||320;view=view||'car';cfg=Object.ass
  return _cshot[key]=c.toDataURL('image/png');}
 function smokePuffs(id,B){const g=new THREE.Group(),it=SMOKES.find(x=>x.id===id)||SMOKES[0];let seed=7;const rn=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const cols=it.c==='rainbow'?['#ff3b3b','#ff9a1f','#ffd23f','#59ff6a','#3fa9ff','#b45cff']:it.c==='snow'?['#ffffff','#eaf6ff','#dff0ff']:SMOKE_MIX[it.c]||[it.c];
- const snow=it.c==='snow',glow=it.c==='fire'||it.c==='galaxy',wz=(B.wz||1.3),hx=(B.w||2)/2,N=snow?46:70;
+ const snow=it.c==='snow',glow=it.c==='fire'||it.c==='galaxy'||it.c==='ember'||it.c==='aurora',wz=(B.wz||1.3),hx=(B.w||2)/2,N=snow?46:70;
  for(let i=0;i<N;i++){const t=Math.pow(rn(),.8),side=i%2?1:-1,col=new THREE.Color(cols[Math.floor(rn()*cols.length)]);
   const m=new THREE.SpriteMaterial({map:snow?snowTex:smokeTex,color:col,transparent:true,depthWrite:false,opacity:snow?.9:(.16+.22*(1-t))*(glow?1.25:1)});
   const sp=new THREE.Sprite(m),r=snow?.12+rn()*.14:.55+t*1.5+rn()*.3;sp.scale.setScalar(r);
@@ -7763,7 +7807,7 @@ function loop(now){requestAnimationFrame(loop);musicTick();if(mode!=='race'&&$('
  else if(mode==='lobby'&&LB.sc){lobbyFrame();}
  else if(mode==='title'){/* static title art (SVG) */}
  else if(mode==='prep'){ppTick(dt,now);}
- else{if(PP.rig&&PP.rig.visible)ppOff();spin+=spinV;spinV*=.92;if(Math.abs(spinV)<.0005)spin+=dt*.35;turntable.rotation.y=spin;if(gCar){const nt=mode==='garage'&&tab==='nitro';fxTick(gCar,dt,{spd:nt?20:0,boost:nt});if(preview&&preview.trail&&preview.trail!=='none')fxRevealExtras(gCar,{type:'trail',id:preview.trail},dt,gCar.userData.fxs||(gCar.userData.fxs={}));}ringG.material.color.setHSL(.04,1,.5+Math.sin(now/600)*.06);renderer.render(gScene,gCam);}
+ else{if(PP.rig&&PP.rig.visible)ppOff();spin+=spinV;spinV*=.92;if(Math.abs(spinV)<.0005)spin+=dt*.35;turntable.rotation.y=spin;if(gCar){const nt=(mode==='garage'&&tab==='nitro')||(mode==='tryon'&&TRY&&TRY.items.some(([t])=>t==='nitro'));fxTick(gCar,dt,{spd:nt?20:0,boost:nt});if(preview&&preview.trail&&preview.trail!=='none')fxRevealExtras(gCar,{type:'trail',id:preview.trail},dt,gCar.userData.fxs||(gCar.userData.fxs={}));}ringG.material.color.setHSL(.04,1,.5+Math.sin(now/600)*.06);renderer.render(gScene,gCam);}
 }
 setTimeout(()=>{if(mode!=='title')return;const L=loadReplays();if(!L.length)return;
  try{buildReplay(pick(L),true);document.getElementById('titleArt').classList.add('faded');$('#title').classList.add('live');}catch(e){console.error(e);mode='title';}},5000);

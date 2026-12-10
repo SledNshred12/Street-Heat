@@ -4,6 +4,11 @@ Version rule: bump the MINOR number (1.7.0, 1.8.0) for new features and bundles,
 and the PATCH number (1.6.1, 1.6.2) for fixes. The version lives in one place:
 `const VERSION` near the top of the main script in index.html.
 
+## v1.29.0 (2026-12-09)
+- Shop cosmetics drop (items flagged nw:1): paints nightshade, copper, arctic, sunfade (anim 'fade', stops -> gradTex), carbon (anim 'carbon', paintCarbonTex), aurora (anim 'aurora', scrolling gradient + emissive); decals sharkbite, splatter, retrowave, hexplate, blades, comet; wheels rosegold, blade, triblade, toxicw, frost; smokes sunset, cotton, embers, ink, aurorasm (new SMOKE_MIX entries); shop-buyable underglows gsunset/gred/gice and nitros nviolet/ngold/nwhite.
+- Aurora Pack bundle (aurorapack). TYPE_NAME covers glow/nitro/trail.
+- Shop: NEW ARRIVALS row (newArrivals(), appended to FEAT so buy/try reuse data-feat); featured() skips nw items; FX items use iconFor in shop cards, bundle chips and try-on list; nitro try-on shows flames.
+
 ## v1.28.0 (2026-12-08)
 - Touch button redesign: glass round buttons with colored rims (--c rgb var), SVG icons + labels, press scale/glow. Gas is a 100px circle with an SVG nitro ring (#gNos, gasNos(me,cap) called next to the #nos meter).
 - Double-tap gas = nitro: a short tap then a press within 300ms sets NSRC.gas (keys.nitro=1, #bGas.boost pulse, vibrate) until gas is released; NOS button (NSRC.btn) still works. ctlReset() replaces the old .cb dn reset. One-time #gasTip (localStorage sh_gasTip) at race start.
